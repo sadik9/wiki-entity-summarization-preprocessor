@@ -1,4 +1,13 @@
-from relief.template_checks import agreement_shares, fill, hypothesis_for, premise_for
+from relief.template_checks import agreement_shares, direction_ok, fill, hypothesis_for, premise_for
+
+
+def test_direction_rule_rejects_backwards_readings_and_accepts_ties():
+    # real scores of the 2026-12-02 smoke test (p_true, p_swapped)
+    assert direction_ok(0.998, 0.998)                     # P106 "{subject} is a {object}.": order-blind tie
+    assert not direction_ok(0.224, 0.665)                 # P175 "{subject} is a work by {object}.": wrong meaning
+    assert not direction_ok(0.171, 0.994)                 # P1346 read backwards
+    assert not direction_ok(0.916, 0.927)                 # swapped scores higher
+    assert direction_ok(0.994, 0.995, symmetric=True)     # P26 "{subject} is married to {object}."
 
 PROSE = {"evidence_type": "prose", "evidence": "Presley was born in Tupelo, Mississippi.", "context": "",
          "root_is_subject": True, "mention": "Tupelo"}

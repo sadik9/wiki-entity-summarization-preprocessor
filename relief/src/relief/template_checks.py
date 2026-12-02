@@ -4,8 +4,10 @@
     relief templates review-sheet --bank /runs/bank/<name> --usage-run RUN [--coverage 0.99]
 
 Direction check: premise = the generic sentence of a real example triple ("Elvis Presley's place of birth is
-Tupelo."); a template must be entailed by it (P >= ENTAIL) and lose at least DIRECTION_MARGIN when subject and object
-are swapped. Symmetric properties (symmetric_share >= SYMMETRIC) skip the swap test.
+Tupelo."); a template must be entailed by it (P >= ENTAIL) and must not score higher when subject and object are
+swapped (it would then read the property backwards). Symmetric properties (symmetric_share >= SYMMETRIC) skip the swap
+comparison. Decision 2026-12-03: no required margin; the NLI model barely reacts to argument order (smoke test: a 0.3
+margin rejected 52 of 107 templates, mostly correct ones, e.g. "{subject} won the {object}." 0.998 vs 0.997 swapped).
 Agreement check: on real evidence from the usage run (R5 premises), each template's yes/no (P >= ENTAIL) must equal
 the majority of its direction's templates on >= AGREEMENT of the instances (only with >= MIN_INSTANCES instances).
 A template that fails any check is not used; a (property, direction) without a passing template uses the generic one.
@@ -20,12 +22,16 @@ from pathlib import Path
 from relief.templates import BANK_COLUMNS, DIRECTIONS, generic_template, load_properties
 
 ENTAIL = 0.5
-DIRECTION_MARGIN = 0.3
 SYMMETRIC = 0.5
 AGREEMENT = 0.7
 MIN_INSTANCES = 5
 PER_DIRECTION = 20            # real instances scored per (property, direction)
 CHECK_COLUMNS = ["p_true", "p_swapped", "direction_ok", "instances_scored", "agreement", "agreement_ok", "usable"]
+
+
+def direction_ok(p_true: float, p_swapped: float, symmetric: bool = False) -> bool:
+    """Entailed by the definition premise, and not read backwards (swapped no better than as written)."""
+    return p_true >= ENTAIL and (symmetric or p_true >= p_swapped)
 
 
 def fill(template: str, subject: str, obj: str) -> str:
@@ -86,10 +92,8 @@ def check(pg, scorer, bank: Path, instances: list[dict] | None) -> dict:
         row["p_swapped"] = "" if p_swap is None else round(p_swap, 3)
         if p_true is None:
             row["direction_ok"] = "n/a"
-        elif symmetric.get(row["property_id"]):
-            row["direction_ok"] = p_true >= ENTAIL
         else:
-            row["direction_ok"] = p_true >= ENTAIL and p_true - p_swap >= DIRECTION_MARGIN
+            row["direction_ok"] = direction_ok(p_true, p_swap, symmetric.get(row["property_id"], False))
 
     # agreement check on real evidence
     for row in rows:
@@ -147,7 +151,7 @@ def check(pg, scorer, bank: Path, instances: list[dict] | None) -> dict:
                    if not any(r["usable"] is True and r["property_id"] == p and r["direction"] == d for r in generated))}
     manifest_path = bank / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    manifest["checks"] = summary | {"thresholds": {"entail": ENTAIL, "direction_margin": DIRECTION_MARGIN,
+    manifest["checks"] = summary | {"thresholds": {"entail": ENTAIL, "direction": "p_true >= p_swapped",
                                                    "symmetric": SYMMETRIC, "agreement": AGREEMENT,
                                                    "min_instances": MIN_INSTANCES}}
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
