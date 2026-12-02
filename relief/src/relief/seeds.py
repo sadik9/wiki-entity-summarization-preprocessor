@@ -50,6 +50,29 @@ def select_pilot(seed_sets: dict[str, list[dict]], per_set: dict[str, int], rng_
     return chosen
 
 
+def usage_roots(seed_sets: dict[str, list[dict]], article_qids: list[str], classes_of, n_random: int = 1000,
+                rng_seed: int = 2026, excluded_classes: frozenset = frozenset()) -> list[dict]:
+    """Roots for the template-bank usage weights (Phase 2, A7): every unique seed of the WikES seed sets, plus
+    n_random random articles that aren't seeds and aren't Wikimedia-internal or list-like pages (policy §5).
+    classes_of(qids) -> {qid: P31 classes}; drawn in rounds until n_random are found."""
+    rows, taken = [], set()
+    for set_name, seeds in seed_sets.items():
+        for row in seeds:
+            if row["qid"] not in taken:
+                taken.add(row["qid"])
+                rows.append({"qid": row["qid"], "name": row["name"], "seed_set": set_name, "category": row["category"]})
+    pool = sorted(set(article_qids) - taken)
+    random.Random(rng_seed).shuffle(pool)
+    found, start = [], 0
+    while len(found) < n_random and start < len(pool):
+        batch = pool[start:start + 2 * (n_random - len(found))]
+        start += len(batch)
+        classes = classes_of(batch)
+        found += [q for q in batch if not (classes.get(q, set()) & excluded_classes)]
+    rows += [{"qid": q, "name": "", "seed_set": "random", "category": ""} for q in found[:n_random]]
+    return rows
+
+
 def write_pilot(rows: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:

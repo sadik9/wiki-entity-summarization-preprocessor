@@ -37,6 +37,51 @@ def _anchors_build(args, settings: Settings) -> int:
     return 0
 
 
+def _properties_build(args, settings: Settings) -> int:
+    from relief.properties import build
+
+    print(json.dumps(build(settings, args.sample, args.limit, args.seed), indent=2))
+    return 0
+
+
+def _infobox_stats_build(args, settings: Settings) -> int:
+    from relief.infobox_stats import build
+
+    print(json.dumps(build(settings, args.workers, args.pages_per_task, args.every, args.max_pages), indent=2))
+    return 0
+
+
+def _seeds_usage(args, settings: Settings) -> int:
+    from collections import Counter
+    from pathlib import Path
+
+    from relief.candidates import KnowledgeBase
+    from relief.db import neo4j_driver, pg_connect
+    from relief.policy import INTERNAL_LABEL_PREFIXES, LIST_LIKE, WIKIMEDIA_INTERNAL
+    from relief.seeds import SEED_SETS, read_seed_set, usage_roots, write_pilot
+
+    seed_dir = Path(args.seed_dir)
+    seed_sets = {name: read_seed_set(seed_dir / str(n) / f"{n}.csv") for n, name in SEED_SETS.items()}
+    with pg_connect(settings) as pg, neo4j_driver(settings) as neo4j:
+        kb = KnowledgeBase(pg, neo4j)
+        with pg.cursor() as cursor:
+            cursor.execute("SELECT DISTINCT wikidata_id FROM relief_titles WHERE is_article")
+            articles = [row[0] for row in cursor.fetchall()]
+
+        def classes_of(qids):
+            classes = kb.classes(qids)
+            internal = {c for c, (label, _) in kb.labels({c for cs in classes.values() for c in cs}).items()
+                        if label and label.startswith(INTERNAL_LABEL_PREFIXES)}
+            return {q: cs | ({"internal"} if cs & internal else set()) for q, cs in classes.items()}
+
+        rows = usage_roots(seed_sets, articles, classes_of, args.random, args.seed,
+                           frozenset(WIKIMEDIA_INTERNAL | LIST_LIKE | {"internal"}))
+    write_pilot(rows, Path(args.out))
+    print(json.dumps({"roots": len(rows), "articles_in_pool": len(articles),
+                      "per_set": Counter(r["seed_set"] for r in rows), "out": args.out}, indent=2))
+    return 0
+
+
 def _extract(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -99,6 +144,35 @@ def build_parser() -> argparse.ArgumentParser:
                                help="Postgres parallel workers for the final aggregation (needs shared memory)")
     anchors_build.add_argument("--aggregate-mem", default="256MB", help="Postgres work_mem for the aggregation")
     anchors_build.set_defaults(handler=_anchors_build)
+
+    properties = commands.add_parser("properties", help="property statistics for the template bank (relief_properties)")
+    properties_commands = properties.add_subparsers(dest="properties_command", required=True)
+    properties_build = properties_commands.add_parser(
+        "build", help="edge counts, metadata and symmetric/inverse shares of every HAS_TYPE property (one pass)")
+    properties_build.add_argument("--sample", type=int, default=300, help="sampled edges per property")
+    properties_build.add_argument("--limit", type=int, help="only the first N edges (smoke test)")
+    properties_build.add_argument("--seed", type=int, default=2026)
+    properties_build.set_defaults(handler=_properties_build)
+
+    infobox = commands.add_parser("infobox-stats", help="infobox field statistic (diagnostic; relief_infobox_* tables)")
+    infobox_commands = infobox.add_subparsers(dest="infobox_command", required=True)
+    infobox_build = infobox_commands.add_parser("build", help="field links vs Wikidata edges over the articles")
+    infobox_build.add_argument("--workers", type=int, default=16)
+    infobox_build.add_argument("--pages-per-task", type=int, default=20_000)
+    infobox_build.add_argument("--every", type=int, default=1, help="only pages whose id is divisible by N (sample)")
+    infobox_build.add_argument("--max-pages", type=int, help="only the first N pages (smoke test)")
+    infobox_build.set_defaults(handler=_infobox_stats_build)
+
+    seeds = commands.add_parser("seeds", help="root lists")
+    seeds_commands = seeds.add_subparsers(dest="seeds_command", required=True)
+    seeds_usage = seeds_commands.add_parser(
+        "usage", help="all WikES seeds + random articles: the roots whose instances weight the template review")
+    seeds_usage.add_argument("--seed-dir", required=True,
+                             help="wiki-entity-summarization/data/seed_nodes (holds 1/1.csv ... 4/4.csv)")
+    seeds_usage.add_argument("--random", type=int, default=1000, help="random non-seed articles")
+    seeds_usage.add_argument("--seed", type=int, default=2026)
+    seeds_usage.add_argument("--out", default="pilot/usage_roots.csv")
+    seeds_usage.set_defaults(handler=_seeds_usage)
 
     extract = commands.add_parser("extract", help="R1-R4: candidate instances (edge x evidence) for a list of roots")
     extract.add_argument("--seeds", default="pilot/pilot_seeds.csv", help="CSV with a `qid` column")

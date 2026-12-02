@@ -1,6 +1,23 @@
 from relief.anchors import page_anchor_counts
 from relief.policy import exclusion_reason
-from relief.seeds import allocate, select_pilot
+from relief.seeds import allocate, select_pilot, usage_roots
+
+
+def test_usage_roots_dedups_seeds_and_skips_internal_random_pages():
+    seed_sets = {"WikiLitArt": [{"qid": "Q1", "name": "A", "category": "writer"},
+                                {"qid": "Q2", "name": "B", "category": "poet"}],
+                 "WikiPro": [{"qid": "Q2", "name": "B", "category": "poet"}]}          # Q2 in two sets: kept once
+    articles = ["Q1", "Q2", "Q10", "Q11", "Q12", "Q13"]
+    classes = {"Q10": {"Q4167410"}, "Q11": {"Q5"}, "Q12": {"Q5"}, "Q13": {"Q5"}}     # Q10: disambiguation page
+
+    def run():
+        return usage_roots(seed_sets, articles, lambda qids: {q: classes.get(q, set()) for q in qids}, n_random=2,
+                           rng_seed=7, excluded_classes=frozenset({"Q4167410"}))
+    rows = run()
+    assert [r["qid"] for r in rows[:2]] == ["Q1", "Q2"]
+    random_qids = [r["qid"] for r in rows if r["seed_set"] == "random"]
+    assert len(random_qids) == 2 and not {"Q1", "Q2", "Q10"} & set(random_qids)
+    assert rows == run()
 
 
 def test_anchor_counts_keep_the_visible_text():
