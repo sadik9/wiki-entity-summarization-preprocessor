@@ -61,6 +61,7 @@ the other side, the triple is expressed: *Francesca Eastwood — father → Clin
 
 ## 3a. Rules of thumb
 - **Judge only the evidence shown**, plus the article title for "he/she/it". Don't use what you know about the entity.
+- **The `context` column (the previous sentence) counts as evidence together with the `evidence` column:** a fact that is clear only from both together is `yes`.
 - **Accept paraphrase and demonyms:** "American singer" expresses *country of citizenship: United States*; "his wife Priscilla" expresses *spouse*.
 - **Infobox fields count as statements:** `Instruments: guitar` expresses *instrument: guitar*. `Labels: RCA Victor` expresses *record label: RCA Victor*.
 - **Names:** "Elvis Aaron Presley" expresses *given name: Aaron* and *family name: Presley*.
