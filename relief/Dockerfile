@@ -10,6 +10,10 @@ ENV PYTHONUNBUFFERED=1 \
     RELIEF_RUNS_DIR=/runs
 WORKDIR /app/relief
 
+# A C compiler: Triton builds a small helper module at run time (the FP8 kernels of the template generator need it).
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+
 # Dependencies first, so code changes don't reinstall the ~5 GB of CUDA wheels.
 COPY relief/requirements.lock ./requirements.lock
 RUN pip install -r requirements.lock

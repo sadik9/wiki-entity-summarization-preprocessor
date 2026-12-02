@@ -14,6 +14,8 @@ dependencies = [
     "sentencepiece",
     "protobuf",
     "accelerate",
+    "kernels",                  # FP8 kernels for the template generator (Qwen3.8-27B-FP8)
+    "flash-linear-attention",   # fast linear-attention layers of Qwen3.5/3.8 models (optional speed-up)
     "psycopg2-binary",
     "neo4j",
     "python-dotenv",

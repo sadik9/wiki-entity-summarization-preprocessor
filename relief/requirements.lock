@@ -13,7 +13,10 @@ cloudpickle==3.1.2
 cuda-bindings==12.9.7
 cuda-pathfinder==1.6.0
 cuda-toolkit==12.6.3
+einops==0.8.2
 filelock==4.2.4
+fla-core==0.6.0
+flash-linear-attention==0.6.0
 fsspec==2026.9.0
 h11==0.16.0
 hf-xet==1.8.0
@@ -25,6 +28,7 @@ idna==3.20
 iniconfig==2.3.1
 Jinja2==3.1.6
 jsonlines==4.0.0
+kernels==0.18.2
 markdown-it-py==4.3.0
 MarkupSafe==3.0.3
 mdurl==0.1.2
@@ -74,6 +78,7 @@ sentencepiece==0.2.3
 shellingham==1.5.4
 sympy==1.14.0
 tokenizers==0.23.3
+tomlkit==0.15.3
 torch==2.14.1+cu126
 tqdm==4.70.1
 transformers==5.23.0
