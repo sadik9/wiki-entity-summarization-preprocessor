@@ -162,18 +162,28 @@ def build(settings: Settings, workers: int = 16, pages_per_task: int = 20_000, e
     with pg_connect(settings) as pg, pg.cursor() as cursor:
         cursor.execute("CREATE TEMP TABLE agg AS SELECT kind, template, field, a, b, sum(n)::bigint AS n "
                        "FROM relief_infobox_raw GROUP BY kind, template, field, a, b")
+        # temp tables are never auto-analyzed: without statistics the planner picked nested loops over millions of
+        # rows (the first full run sat > 35 min in the next statement)
+        cursor.execute("CREATE INDEX ON agg (kind, template, field)")
+        cursor.execute("ANALYZE agg")
         cursor.execute("DROP TABLE IF EXISTS relief_infobox_fields")
         cursor.execute(
             "CREATE TABLE relief_infobox_fields AS "
-            "SELECT f.template, f.field, "
-            " (SELECT r.a FROM agg r WHERE r.kind = 'raw' AND r.template = f.template AND r.field = f.field "
-            "  ORDER BY r.n DESC, r.a LIMIT 1) AS field_example, "
-            " f.n AS pages, coalesce(l.n, 0) AS pages_with_link, coalesce(k.n, 0) AS links, coalesce(s.n, 0) AS links_resolved "
+            "WITH example AS (SELECT DISTINCT ON (template, field) template, field, a FROM agg WHERE kind = 'raw' "
+            "                 ORDER BY template, field, n DESC, a), "
+            " linked AS (SELECT template, field, n FROM agg WHERE kind = 'linked'), "
+            " links AS (SELECT template, field, n FROM agg WHERE kind = 'links'), "
+            " resolved AS (SELECT template, field, n FROM agg WHERE kind = 'resolved') "
+            "SELECT f.template, f.field, e.a AS field_example, f.n AS pages, coalesce(l.n, 0) AS pages_with_link, "
+            " coalesce(k.n, 0) AS links, coalesce(s.n, 0) AS links_resolved "
             "FROM agg f "
-            "LEFT JOIN agg l ON l.kind = 'linked' AND l.template = f.template AND l.field = f.field "
-            "LEFT JOIN agg k ON k.kind = 'links' AND k.template = f.template AND k.field = f.field "
-            "LEFT JOIN agg s ON s.kind = 'resolved' AND s.template = f.template AND s.field = f.field "
+            "LEFT JOIN example e ON e.template = f.template AND e.field = f.field "
+            "LEFT JOIN linked l ON l.template = f.template AND l.field = f.field "
+            "LEFT JOIN links k ON k.template = f.template AND k.field = f.field "
+            "LEFT JOIN resolved s ON s.template = f.template AND s.field = f.field "
             "WHERE f.kind = 'field'")
+        cursor.execute("CREATE INDEX ON relief_infobox_fields (template, field)")
+        cursor.execute("ANALYZE relief_infobox_fields")
         cursor.execute("DROP TABLE IF EXISTS relief_infobox_field_stats")
         cursor.execute(
             "CREATE TABLE relief_infobox_field_stats AS "
@@ -181,8 +191,8 @@ def build(settings: Settings, workers: int = 16, pages_per_task: int = 20_000, e
             " coalesce(ml.n, 0) AS links_match, f.pages_with_link, "
             " CASE WHEN f.pages_with_link > 0 THEN m.n::real / f.pages_with_link END AS share, 0::real AS wilson_lb "
             "FROM agg m JOIN relief_infobox_fields f ON f.template = m.template AND f.field = m.field "
-            "LEFT JOIN agg ml ON ml.kind = 'match_links' AND ml.template = m.template AND ml.field = m.field "
-            " AND ml.a = m.a AND ml.b = m.b "
+            "LEFT JOIN (SELECT template, field, a, b, n FROM agg WHERE kind = 'match_links') ml "
+            " ON ml.template = m.template AND ml.field = m.field AND ml.a = m.a AND ml.b = m.b "
             "WHERE m.kind = 'match_pages'")
         # Wilson score interval, lower end, z = 1.96 (same formula as wilson_lower())
         cursor.execute(
