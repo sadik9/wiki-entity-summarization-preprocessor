@@ -1477,7 +1477,7 @@ P1885	WikibaseItem	is cathedral of|is cathedral of diocese
 P1886	ExternalId	Global Volcanism Program ID|GVP ID|Smithsonian volcano identifier
 P1887	WikibaseItem	Praeger vice-county|Watsonian vice-county|vice county
 P1888	ExternalId	DMNES
-P1889	WikibaseItem	â|is not|confused with|differ from|different entity from|different entity than|different than|different thing from|different thing than|different to|differs from|disambiguated from|distinct from|distinguished from|do not confuse with|is different from|is not same as|is not the same as|isn't|mistakenly taken for|not equal to|not identical to|not same as|not the same as|not to be confused with|often confused with|rejected match|to be distinguished from
+P1889	WikibaseItem	≠|is not|confused with|differ from|different entity from|different entity than|different than|different thing from|different thing than|different to|differs from|disambiguated from|distinct from|distinguished from|do not confuse with|is different from|is not same as|is not the same as|isn't|mistakenly taken for|not equal to|not identical to|not same as|not the same as|not to be confused with|often confused with|rejected match|to be distinguished from
 P1890	ExternalId	Collective Catalog of Bibliographic Authorities of Chile ID
 P1891	WikibaseItem	ratified by|first signatories|signatories|signed by
 P1893	ExternalId	Open Plaques plaque ID|OpenPlaques ID|OpenPlaques plaque identifier
@@ -9346,7 +9346,7 @@ P10085	ExternalId
 P10086	ExternalId	Australian Prints + Printmaking artist identifier|Australian Prints and Printmaking artist ID|Australian Prints and Printmaking artist identifier|APP artist ID|AP&P artist ID|AP&P person ID|APP person ID
 P10087	ExternalId	Australian Prints + Printmaking work identifier|Australian Prints and Printmaking work identifier|Australian Prints andPrintmaking work ID|APP work ID|AP&P print ID|AP&P work ID|APP print ID
 P10088	ExternalId	Dissernet institution identifier
-P10090	ExternalId	DHAC identifier|Diccionari d'historiadors de l'art catalÃ|valenciÃ i balear ID|Diccionari d'historiadors de l'art catalÃ|valenciÃ i balear identifier
+P10090	ExternalId	DHAC identifier|Diccionari d'historiadors de l'art català|valenciÃ i balear ID|Diccionari d'historiadors de l'art català|valenciÃ i balear identifier
 P10091	Quantity	mortality rate
 P10092	ExternalId	Bildatlas Kunst in der DDR ID
 P10093	CommonsMedia	image with color correction chart|image and color correction chart|image and color chart|image with colour chart

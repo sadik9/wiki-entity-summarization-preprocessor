@@ -1,0 +1,28 @@
+from relief.template_checks import agreement_shares, fill, hypothesis_for, premise_for
+
+PROSE = {"evidence_type": "prose", "evidence": "Presley was born in Tupelo, Mississippi.", "context": "",
+         "root_is_subject": True, "mention": "Tupelo"}
+INFOBOX = {"evidence_type": "infobox", "evidence": "instruments: Vocals; guitar; piano", "context": "",
+           "root_is_subject": True, "mention": "guitar"}
+FILM = {"evidence_type": "prose", "evidence": "He starred in Jailhouse Rock.", "context": "He moved to Hollywood.",
+        "root_is_subject": False, "mention": "Jailhouse Rock"}
+
+
+def test_fill_and_r5_premises():
+    assert fill("{subject} was born in {object}.", "A", "B") == "A was born in B."
+    assert premise_for(PROSE, "Elvis Presley") == "Elvis Presley: Presley was born in Tupelo, Mississippi."
+    assert premise_for(INFOBOX, "Elvis Presley") == "Elvis Presley's instruments: Vocals; guitar; piano."
+    assert premise_for(FILM, "Elvis Presley") == "Elvis Presley: He moved to Hollywood. He starred in Jailhouse Rock."
+
+
+def test_hypothesis_puts_the_root_label_and_the_surface_form_in_place():
+    assert hypothesis_for("{subject} plays the {object}.", INFOBOX, "Elvis Presley") == "Elvis Presley plays the guitar."
+    assert hypothesis_for("{object} acts in {subject}.", FILM, "Elvis Presley") == "Elvis Presley acts in Jailhouse Rock."
+
+
+def test_agreement_shares_against_the_majority():
+    shares = agreement_shares({"a": [True, True, False, True], "b": [True, True, False, False],
+                               "c": [False, False, True, True]})
+    # majority: [T, T, F, T]
+    assert shares == {"a": 1.0, "b": 0.75, "c": 0.25}
+    assert agreement_shares({}) == {}

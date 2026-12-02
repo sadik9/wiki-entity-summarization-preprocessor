@@ -28,8 +28,8 @@ def main() -> None:
     with open(SOURCE / "wikipedia_predicates.tsv", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             aliases = []
-            for alias in (a.strip() for a in (row["aliases"] or "").split(",")):
-                alias = repair_title(alias)
+            # repair before stripping: a garbled character can end in \xa0 ("≠" -> "â\x89\xa0"), which strip() eats
+            for alias in (repair_title(a).strip() for a in (row["aliases"] or "").split(",")):
                 if not alias:
                     continue
                 if "�" in alias:

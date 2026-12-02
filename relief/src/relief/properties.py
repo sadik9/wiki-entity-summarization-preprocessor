@@ -22,8 +22,10 @@ import io
 import json
 import random
 import time
+import zlib
 from collections import Counter, defaultdict
 from importlib import resources
+from multiprocessing import Pool
 
 from more_itertools import chunked
 
@@ -39,10 +41,10 @@ def clean_text(text: str | None) -> str | None:
     """Undo the 2023 load's damage: CSV quoting left in the value ('"a ""b"" c"') and UTF-8 read as Latin-1."""
     if text is None:
         return None
-    text = text.strip()
+    text = repair_title(text).strip()          # repair first: a garbled character can end in \xa0, which strip() eats
     if len(text) >= 2 and text[0] == text[-1] == '"':
         text = text[1:-1].replace('""', '"')
-    return repair_title(text)
+    return text
 
 
 def load_resource() -> dict[str, tuple[str, list[str]]]:
@@ -89,13 +91,51 @@ def relation_shares(samples: dict[str, list[tuple[str, str]]],
     return result
 
 
-def stream_edges(driver, limit: int | None = None, fetch_size: int = 20_000):
-    query = "MATCH (a:WikiEntity)-[e:HAS_TYPE]->(b:WikiEntity) RETURN a.entityName AS s, e.type AS p, b.entityName AS o"
-    if limit:
-        query += f" LIMIT {int(limit)}"
-    with driver.session(database="neo4j", fetch_size=fetch_size) as session:
-        for record in session.run(query):
-            yield record[0], record[1], record[2]
+def name_ranges(digits: int = 3) -> list[tuple[str | None, str | None]]:
+    """Ranges of entityName that together cover every string: boundaries Q1..Q9, Q10..Q99, Q100..Q999 (for 3 digits),
+    sorted as strings. Each range is an index seek on WikiEntity.entityName, so ranges can be scanned in parallel."""
+    bounds = sorted(f"Q{n}" for d in range(1, digits + 1) for n in range(10 ** (d - 1), 10 ** d))
+    edges = [None] + bounds + [None]
+    return list(zip(edges[:-1], edges[1:]))
+
+
+def merge_weighted(heap: list, items: list, weight: float, k: int, rng: random.Random) -> None:
+    """Efraimidis-Spirakis weighted sampling without replacement, streaming: keep the k largest u^(1/w) keys.
+    A worker's reservoir item stands for weight = (edges it saw) / (items it kept) edges."""
+    import heapq
+
+    for item in items:
+        key = rng.random() ** (1.0 / weight)
+        if len(heap) < k:
+            heapq.heappush(heap, (key, item))
+        elif key > heap[0][0]:
+            heapq.heapreplace(heap, (key, item))
+
+
+def _scan_range(task) -> tuple[Counter, dict[str, list], int]:
+    """Exact counts and a reservoir per property for the edges whose start node's name lies in [lo, hi)."""
+    lo, hi, sample, seed = task
+    settings = Settings.from_env()
+    where = " AND ".join(c for c in ("a.entityName >= $lo" if lo else "", "a.entityName < $hi" if hi else "") if c)
+    query = (f"MATCH (a:WikiEntity) WHERE {where or 'true'} MATCH (a)-[e:HAS_TYPE]->(b) "
+             "RETURN a.entityName AS s, e.type AS p, elementId(b) AS o")
+    reservoir = Reservoir(sample, zlib.crc32(f"{seed}|{lo}|{hi}".encode()))     # reproducible across processes
+    n = 0
+    with neo4j_driver(settings) as driver, driver.session(database="neo4j", fetch_size=20_000) as session:
+        for s, p, o in session.run(query, lo=lo, hi=hi):
+            n += 1
+            reservoir.add(p, (s, o))
+    return reservoir.counts, dict(reservoir.samples), n
+
+
+def resolve_element_ids(driver, element_ids, batch: int = 5000) -> dict[str, str]:
+    result = {}
+    with driver.session(database="neo4j") as session:
+        for chunk in chunked(sorted(set(element_ids)), batch):
+            for r in session.run("UNWIND $ids AS i MATCH (n) WHERE elementId(n) = i RETURN i, n.entityName AS name",
+                                 ids=chunk):
+                result[r["i"]] = r["name"]
+    return result
 
 
 def reverse_types(driver, pairs, batch: int = 5000) -> dict[tuple[str, str], set[str]]:
@@ -111,24 +151,36 @@ def reverse_types(driver, pairs, batch: int = 5000) -> dict[tuple[str, str], set
     return result
 
 
-def build(settings: Settings, sample: int = 300, limit: int | None = None, seed: int = 2026,
-          progress_every: int = 10_000_000) -> dict:
+def build(settings: Settings, sample: int = 300, workers: int = 16, max_ranges: int | None = None, seed: int = 2026) -> dict:
+    """max_ranges: scan only the first N name ranges (smoke test)."""
     start = time.time()
-    reservoir = Reservoir(sample, seed)
+    ranges = name_ranges()
+    tasks = [(lo, hi, sample, seed) for lo, hi in ranges][:max_ranges]
+    counts: Counter = Counter()
+    heaps: dict[str, list] = defaultdict(list)
+    rng = random.Random(seed)
     n = 0
+    print(f"{len(tasks)} name ranges, {workers} workers", flush=True)
+    with Pool(workers) as pool:
+        # imap (ordered), so the merge consumes random numbers in the same order on every run
+        for done, (range_counts, range_samples, range_n) in enumerate(pool.imap(_scan_range, tasks), 1):
+            n += range_n
+            counts.update(range_counts)
+            for p, items in range_samples.items():
+                merge_weighted(heaps[p], items, range_counts[p] / len(items), sample, rng)
+            if done % 50 == 0 or done == len(tasks):
+                print(f"  {done}/{len(tasks)} ranges, {n:,} edges, {len(counts):,} properties, "
+                      f"{time.time() - start:.0f}s", flush=True)
+    scan_seconds = time.time() - start
     with neo4j_driver(settings) as driver:
-        for s, p, o in stream_edges(driver, limit):
-            n += 1
-            if s != o:
-                reservoir.add(p, (s, o))
-            else:
-                reservoir.counts[p] += 1
-            if n % progress_every == 0:
-                print(f"  {n:,} edges, {len(reservoir.counts):,} properties, {time.time() - start:.0f}s", flush=True)
-        scan_seconds = time.time() - start
-        print(f"scan: {n:,} edges, {len(reservoir.counts):,} properties in {scan_seconds:.0f}s", flush=True)
-        pairs = [pair for pairs in reservoir.samples.values() for pair in pairs]
+        names = resolve_element_ids(driver, {o for h in heaps.values() for _, (_, o) in h})
+        samples = {p: [(s, names[o]) for _, (s, o) in sorted(h, reverse=True) if o in names and names[o] != s]
+                   for p, h in heaps.items()}
+        pairs = [pair for pairs in samples.values() for pair in pairs]
         reverse = reverse_types(driver, pairs)
+    reservoir = Reservoir(sample, seed)          # the merged result, in the shape the rest of build() reads
+    reservoir.counts, reservoir.samples = counts, samples
+    limit = max_ranges
     shares = relation_shares(reservoir.samples, reverse)
     snapshot = load_resource()
 
@@ -161,6 +213,7 @@ def build(settings: Settings, sample: int = 300, limit: int | None = None, seed:
         cursor.execute("CREATE INDEX relief_property_samples_pid ON relief_property_samples (property_id)")
         datatypes = Counter(snapshot.get(p, ("missing", []))[0] for p in pids)
         stats = {"edges": n, "properties": len(pids), "sample_per_property": sample, "seed": seed,
+                 "name_ranges": len(tasks), "workers": workers,
                  "sampled_edges": len(pairs), "sampled_with_reverse_edge": sum(bool(v) for v in reverse.values()),
                  "datatypes": dict(datatypes), "without_label": sum(1 for p in pids if not meta.get(p, (None,))[0]),
                  "scan_seconds": round(scan_seconds), "seconds": round(time.time() - start),

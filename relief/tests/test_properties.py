@@ -1,4 +1,26 @@
-from relief.properties import Reservoir, clean_text, load_resource, relation_shares
+import random
+
+from relief.properties import Reservoir, clean_text, load_resource, merge_weighted, name_ranges, relation_shares
+
+
+def test_name_ranges_cover_every_name_exactly_once():
+    ranges = name_ranges(digits=3)
+    assert len(ranges) == 1000
+    for name in ["Q1", "Q5", "Q57", "Q5734", "Q99", "Q100", "Q118000000", "Q999", "L12", "P31", "", "Z"]:
+        inside = [(lo, hi) for lo, hi in ranges if (lo is None or name >= lo) and (hi is None or name < hi)]
+        assert len(inside) == 1, name
+
+
+def test_merge_weighted_keeps_k_and_prefers_heavier_items():
+    picks = {"heavy": 0, "light": 0}
+    for trial in range(300):
+        rng, heap = random.Random(trial), []
+        merge_weighted(heap, [("heavy", i) for i in range(5)], 100.0, 5, rng)   # stands for 500 edges
+        merge_weighted(heap, [("light", i) for i in range(5)], 1.0, 5, rng)     # stands for 5 edges
+        assert len(heap) == 5
+        for _, (kind, _) in heap:
+            picks[kind] += 1
+    assert picks["heavy"] > 20 * picks["light"]
 
 
 def test_clean_text_repairs_garbling_and_csv_quoting():
@@ -6,6 +28,7 @@ def test_clean_text_repairs_garbling_and_csv_quoting():
     assert clean_text('"actor [use ""character role"" (P453)]"') == 'actor [use "character role" (P453)]'
     assert clean_text("Monuments de mÃ©moire ID") == "Monuments de mémoire ID"
     assert clean_text("place of birth") == "place of birth"
+    assert clean_text("cafÃ© Ã ") == "café à"     # "à" garbles to "Ã\xa0": repair before strip
     assert clean_text(None) is None
 
 

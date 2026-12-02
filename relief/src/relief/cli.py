@@ -40,7 +40,73 @@ def _anchors_build(args, settings: Settings) -> int:
 def _properties_build(args, settings: Settings) -> int:
     from relief.properties import build
 
-    print(json.dumps(build(settings, args.sample, args.limit, args.seed), indent=2))
+    print(json.dumps(build(settings, args.sample, args.workers, args.max_ranges, args.seed), indent=2))
+    return 0
+
+
+def _templates_generate(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.db import pg_connect
+    from relief.templates import generate, usage_from_run
+
+    with pg_connect(settings) as pg:
+        if args.properties:
+            pids = args.properties
+        else:
+            with pg.cursor() as cursor:
+                cursor.execute("SELECT property_id FROM relief_properties ORDER BY edges DESC, property_id")
+                by_edges = [row[0] for row in cursor.fetchall()]
+            if args.usage_run:
+                usage = usage_from_run(Path(settings.runs_dir) / args.usage_run)
+                per_property = {}
+                for (pid, _), n in usage.items():
+                    per_property[pid] = per_property.get(pid, 0) + n
+                # used properties first (by instances), then the rest by graph-wide edge count
+                rank = {p: i for i, p in enumerate(by_edges)}
+                pids = sorted(by_edges, key=lambda p: (-per_property.get(p, 0), rank[p]))
+            else:
+                pids = by_edges
+            pids = pids[:args.top] if args.top else pids
+        manifest = generate(pg, Path(args.out), pids, settings.git_commit, args.batch_size)
+    print(json.dumps(manifest, indent=2))
+    return 0
+
+
+def _read_instances(settings: Settings, run_id: str | None) -> list[dict] | None:
+    from pathlib import Path
+
+    if not run_id:
+        return None
+    with open(Path(settings.runs_dir) / run_id / "instances.jsonl", encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
+
+def _templates_check(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.db import pg_connect
+    from relief.nli import NliScorer
+    from relief.template_checks import check
+
+    scorer = NliScorer(device=settings.device)
+    with pg_connect(settings) as pg:
+        summary = check(pg, scorer, Path(args.bank), _read_instances(settings, args.usage_run))
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def _templates_review_sheet(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.db import pg_connect
+    from relief.template_checks import review_sheet
+    from relief.templates import usage_from_run
+
+    with pg_connect(settings) as pg:
+        summary = review_sheet(pg, Path(args.bank), usage_from_run(Path(settings.runs_dir) / args.usage_run),
+                               args.coverage)
+    print(json.dumps(summary, indent=2))
     return 0
 
 
@@ -150,9 +216,29 @@ def build_parser() -> argparse.ArgumentParser:
     properties_build = properties_commands.add_parser(
         "build", help="edge counts, metadata and symmetric/inverse shares of every HAS_TYPE property (one pass)")
     properties_build.add_argument("--sample", type=int, default=300, help="sampled edges per property")
-    properties_build.add_argument("--limit", type=int, help="only the first N edges (smoke test)")
+    properties_build.add_argument("--workers", type=int, default=16, help="parallel scans of entityName ranges")
+    properties_build.add_argument("--max-ranges", type=int, help="only the first N of the 1,000 ranges (smoke test)")
     properties_build.add_argument("--seed", type=int, default=2026)
     properties_build.set_defaults(handler=_properties_build)
+
+    templates = commands.add_parser("templates", help="template bank for the NLI hypotheses")
+    templates_commands = templates.add_subparsers(dest="templates_command", required=True)
+    templates_generate = templates_commands.add_parser("generate", help="generate templates with the local LLM (GPU)")
+    templates_generate.add_argument("--out", required=True, help="output folder, e.g. /runs/bank/smoke-20")
+    templates_generate.add_argument("--properties", nargs="+", help="these property ids only")
+    templates_generate.add_argument("--top", type=int, help="only the N most used properties")
+    templates_generate.add_argument("--usage-run", help="extract run whose instances define usage (else edge counts)")
+    templates_generate.add_argument("--batch-size", type=int, default=16)
+    templates_generate.set_defaults(handler=_templates_generate)
+    templates_check = templates_commands.add_parser("check", help="NLI direction and paraphrase-agreement checks")
+    templates_check.add_argument("--bank", required=True, help="bank folder from `templates generate`")
+    templates_check.add_argument("--usage-run", help="extract run for the agreement check on real evidence")
+    templates_check.set_defaults(handler=_templates_check)
+    templates_review = templates_commands.add_parser("review-sheet", help="usage-weighted review sheet (CSV)")
+    templates_review.add_argument("--bank", required=True)
+    templates_review.add_argument("--usage-run", required=True)
+    templates_review.add_argument("--coverage", type=float, default=0.99)
+    templates_review.set_defaults(handler=_templates_review_sheet)
 
     infobox = commands.add_parser("infobox-stats", help="infobox field statistic (diagnostic; relief_infobox_* tables)")
     infobox_commands = infobox.add_subparsers(dest="infobox_command", required=True)
