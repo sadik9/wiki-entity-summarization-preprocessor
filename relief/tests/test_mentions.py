@@ -30,6 +30,12 @@ def test_label_and_title_spellings_both_survive():
     assert surfaces("Guitar was his instrument", idx) == ["Guitar"]
 
 
+def test_root_without_usable_neighbour_names_matches_nothing():
+    # regression (usage-v1, root 1462): every neighbour name too short or a stop surface -> empty automaton
+    idx = build_alias_index(ROOT, {"Q1": Entity("Q1", "UK", None, set(), None)}, {}, {})
+    assert surfaces("He moved to the UK in 1950.", idx) == []
+
+
 def test_capitalised_aliases_match_exactly_and_on_word_boundaries():
     idx = index()
     assert surfaces("signed with RCA Victor in 1955", idx) == ["RCA Victor"]

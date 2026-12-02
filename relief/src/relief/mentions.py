@@ -143,6 +143,8 @@ def _case_ok(alias: str, found: str) -> bool:
 def lexical_matches(text: str, index: AliasIndex, taken: list[tuple[int, int]]) -> list[tuple[int, int, tuple]]:
     """Longest non-overlapping alias matches outside the already-linked spans: (start, end, matching aliases)."""
     found = []
+    if not index.surfaces:          # no usable neighbour names: pyahocorasick cannot search an empty automaton
+        return found
     for end_index, (key_length, aliases) in index.automaton.iter(fold(text)):
         end = end_index + 1
         start = end - key_length
