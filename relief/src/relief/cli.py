@@ -96,6 +96,18 @@ def _templates_check(args, settings: Settings) -> int:
     return 0
 
 
+def _templates_phrasings(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.db import pg_connect
+    from relief.phrasings import generate
+
+    with pg_connect(settings) as pg:
+        summary = generate(pg, Path(args.out), _read_instances(settings, args.usage_run), args.batch_size)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
 def _templates_review_sheet(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -234,6 +246,12 @@ def build_parser() -> argparse.ArgumentParser:
     templates_check.add_argument("--bank", required=True, help="bank folder from `templates generate`")
     templates_check.add_argument("--usage-run", help="extract run for the agreement check on real evidence")
     templates_check.set_defaults(handler=_templates_check)
+    templates_phrasings = templates_commands.add_parser(
+        "phrasings", help="reworded infobox premises for unambiguous fields (Plan A; GPU)")
+    templates_phrasings.add_argument("--out", required=True)
+    templates_phrasings.add_argument("--usage-run", required=True, help="extract run: its infobox fields and values")
+    templates_phrasings.add_argument("--batch-size", type=int, default=16)
+    templates_phrasings.set_defaults(handler=_templates_phrasings)
     templates_review = templates_commands.add_parser("review-sheet", help="usage-weighted review sheet (CSV)")
     templates_review.add_argument("--bank", required=True)
     templates_review.add_argument("--usage-run", required=True)
