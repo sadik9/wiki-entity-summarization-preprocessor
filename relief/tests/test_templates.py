@@ -37,3 +37,12 @@ def test_prompt_shows_metadata_and_examples():
     assert "- Elvis Presley -[place of birth]-> Tupelo" in prompt
     assert "{subject}" in prompt and "{{" not in prompt
     assert generic_template("spouse") == "{subject}'s spouse is {object}."
+    assert "(read: Elvis Presley's place of birth is Tupelo.)" in prompt
+    assert "The property describes the subject" in prompt
+
+
+def test_generic_reads_verb_phrase_labels_straight():
+    assert generic_template("participant in") == "{subject} is participant in {object}."
+    assert generic_template("influenced by") == "{subject} is influenced by {object}."
+    assert generic_template("place of birth") == "{subject}'s place of birth is {object}."
+    assert generic_template("winner") == "{subject}'s winner is {object}."

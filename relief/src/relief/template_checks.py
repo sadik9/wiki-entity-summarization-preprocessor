@@ -17,7 +17,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from relief.templates import BANK_COLUMNS, DIRECTIONS, load_properties
+from relief.templates import BANK_COLUMNS, DIRECTIONS, generic_template, load_properties
 
 ENTAIL = 0.5
 DIRECTION_MARGIN = 0.3
@@ -73,7 +73,7 @@ def check(pg, scorer, bank: Path, instances: list[dict] | None) -> dict:
     for i, row in enumerate(rows):
         prop = props.get(row["property_id"])
         for s, o in (prop.examples if prop else []):
-            premise = f"{s}'s {prop.label} is {o}."
+            premise = fill(generic_template(prop.label), s, o)
             pairs += [(premise, fill(row["template"], s, o)), (premise, fill(row["template"], o, s))]
             keys += [(i, "true"), (i, "swapped")]
     sums = defaultdict(list)
@@ -172,7 +172,7 @@ def review_sheet(pg, bank: Path, usage: Counter, coverage: float = 0.99) -> dict
             "usable_templates": " | ".join(r["template"] for r in mine if r["usable"] == "True"),
             "rejected_templates": " | ".join(f"{r['template']} [{r['format_issue'] or 'nli'}]" for r in mine
                                              if r["usable"] != "True"),
-            "generic": f"{{subject}}'s {prop.label} is {{object}}." if prop else "",
+            "generic": generic_template(prop.label) if prop else "",
             "examples": "; ".join(f"{s} -> {o}" for s, o in (prop.examples if prop else [])[:3]),
             "decision": "", "corrected_templates": "", "note": ""})
     with open(bank / "review_sheet.csv", "w", encoding="utf-8-sig", newline="") as f:

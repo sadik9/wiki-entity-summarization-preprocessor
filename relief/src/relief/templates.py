@@ -33,8 +33,8 @@ PROMPT = """You write hypothesis templates for a natural-language-inference mode
 
 Property {pid} "{label}": {description}
 Also called: {aliases}
-A statement reads: subject -[{label}]-> object.
-Real examples:
+A statement reads: subject -[{label}]-> object. The property describes the subject; the object is its value.
+Real examples, each with how to read it:
 {examples}
 
 Write two lists of 3 short, plain English sentences that state exactly this fact and nothing more:
@@ -54,12 +54,22 @@ class PropertyInfo:
 
 
 def prompt_for(prop: PropertyInfo) -> str:
-    examples = "\n".join(f"- {s} -[{prop.label}]-> {o}" for s, o in prop.examples) or "- (none)"
+    generic = generic_template(prop.label)
+    examples = "\n".join(f"- {s} -[{prop.label}]-> {o}   (read: {generic.format(subject=s, object=o)})"
+                         for s, o in prop.examples) or "- (none)"
     return PROMPT.format(pid=prop.pid, label=prop.label, description=prop.description or "(no description)",
                          aliases=", ".join(prop.aliases[:8]) or "(none)", examples=examples)
 
 
+# labels that are verb or prepositional phrases are read straight ("A is influenced by B"), nouns take "'s"
+# ("A's spouse is B"): the triple-reading rule of the annotation guidelines (§3)
+PREPOSITIONS = {"of", "in", "by", "at", "for", "to", "from", "on", "with", "after", "as", "into", "about"}
+
+
 def generic_template(label: str) -> str:
+    words = label.split()
+    if words and words[-1].lower() in PREPOSITIONS:
+        return f"{{subject}} is {label} {{object}}."
     return f"{{subject}}'s {label} is {{object}}."
 
 
