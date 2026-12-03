@@ -108,6 +108,25 @@ def _templates_phrasings(args, settings: Settings) -> int:
     return 0
 
 
+def _templates_phrasings_sheet(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.review import phrasings_sheet
+
+    print(json.dumps(phrasings_sheet(Path(args.bank), _read_instances(settings, args.usage_run)), indent=2))
+    return 0
+
+
+def _templates_apply_review(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.review import apply_review
+
+    result = apply_review(Path(args.bank), _read_instances(settings, args.usage_run))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0 if result["written"] else 1
+
+
 def _templates_review_sheet(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -257,6 +276,16 @@ def build_parser() -> argparse.ArgumentParser:
     templates_review.add_argument("--usage-run", required=True)
     templates_review.add_argument("--coverage", type=float, default=0.99)
     templates_review.set_defaults(handler=_templates_review_sheet)
+    templates_psheet = templates_commands.add_parser(
+        "phrasings-sheet", help="review sheet for the infobox phrasings (phrasings_review.csv)")
+    templates_psheet.add_argument("--bank", required=True)
+    templates_psheet.add_argument("--usage-run", required=True)
+    templates_psheet.set_defaults(handler=_templates_phrasings_sheet)
+    templates_apply = templates_commands.add_parser(
+        "apply-review", help="read the decisions of review_sheet.csv and phrasings_review.csv into the bank")
+    templates_apply.add_argument("--bank", required=True)
+    templates_apply.add_argument("--usage-run", required=True, help="for the reviewed coverage")
+    templates_apply.set_defaults(handler=_templates_apply_review)
 
     infobox = commands.add_parser("infobox-stats", help="infobox field statistic (diagnostic; relief_infobox_* tables)")
     infobox_commands = infobox.add_subparsers(dest="infobox_command", required=True)
