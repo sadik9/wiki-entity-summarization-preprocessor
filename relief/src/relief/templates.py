@@ -166,20 +166,65 @@ class Generator:
                                                                  device_map="auto", max_memory=memory).eval()
         self.name, self.revision = model, revision
 
-    def generate(self, prompts: list[str], batch_size: int = 16, max_new_tokens: int = 320) -> list[str]:
+    def _run(self, texts: list[str], max_new_tokens: int) -> list[str]:
+        """One batch; on CUDA out-of-memory it is split in halves (greedy decoding: same answers either way)."""
+        try:
+            batch = self.tokenizer(texts, return_tensors="pt", padding=True).to(self.model.device)
+            with self.torch.no_grad():
+                out = self.model.generate(**batch, max_new_tokens=max_new_tokens, do_sample=False)
+            return [self.tokenizer.decode(seq, skip_special_tokens=True).strip()
+                    for seq in out[:, batch["input_ids"].shape[1]:]]
+        except self.torch.OutOfMemoryError:
+            if len(texts) == 1:
+                raise
+            batch = out = None
+            self.torch.cuda.empty_cache()
+            half = len(texts) // 2
+            print(f"  out of memory with {len(texts)} prompts: splitting", flush=True)
+            return self._run(texts[:half], max_new_tokens) + self._run(texts[half:], max_new_tokens)
+
+    def generate(self, prompts: list[str], batch_size: int = 16, max_new_tokens: int = 320,
+                 on_answer=None) -> list[str]:
+        """on_answer(i, answer) is called as soon as prompt i is answered (checkpointing)."""
         texts = [self.tokenizer.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
                                                     add_generation_prompt=True, enable_thinking=False) for p in prompts]
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))        # similar lengths -> less padding
         answers: list[str] = [""] * len(texts)
         for start in range(0, len(order), batch_size):
             idx = order[start:start + batch_size]
-            batch = self.tokenizer([texts[i] for i in idx], return_tensors="pt", padding=True).to(self.model.device)
-            with self.torch.no_grad():
-                out = self.model.generate(**batch, max_new_tokens=max_new_tokens, do_sample=False)
-            for i, seq in zip(idx, out[:, batch["input_ids"].shape[1]:]):
-                answers[i] = self.tokenizer.decode(seq, skip_special_tokens=True).strip()
-            print(f"  {min(start + batch_size, len(order))}/{len(order)} properties", flush=True)
+            for i, answer in zip(idx, self._run([texts[i] for i in idx], max_new_tokens)):
+                answers[i] = answer
+                if on_answer:
+                    on_answer(i, answer)
+            print(f"  {min(start + batch_size, len(order))}/{len(order)} prompts", flush=True)
         return answers
+
+
+CACHE = "answers_cache.jsonl"
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def cached_answers(path: Path, props: list[PropertyInfo], prompts: list[str]) -> tuple[list[str], list[int]]:
+    """Answers kept from an interrupted run (same property and same prompt only) and the indices still to do."""
+    cached = {}
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    row = json.loads(line)
+                except ValueError:          # a line cut off by the crash
+                    continue
+                cached[(row["property_id"], row["prompt_sha256"])] = row["answer"]
+    answers, todo = [], []
+    for i, (prop, prompt) in enumerate(zip(props, prompts)):
+        answer = cached.get((prop.pid, _sha(prompt)))
+        answers.append(answer or "")
+        if answer is None:
+            todo.append(i)
+    return answers, todo
 
 
 def write_bank(out: Path, rows: list[dict]) -> None:
@@ -194,9 +239,19 @@ def generate(pg, out: Path, pids: list[str], git_commit: str, batch_size: int = 
     start = time.time()
     props = load_properties(pg, pids)
     prompts = [prompt_for(p) for p in props]
-    generator = Generator()
+    answers, todo = cached_answers(out / CACHE, props, prompts)
+    print(f"{len(props) - len(todo)} answers from {CACHE}, {len(todo)} to generate", flush=True)
+    generator = Generator() if todo else None
     load_seconds = time.time() - start
-    answers = generator.generate(prompts, batch_size)
+    if todo:
+        with open(out / CACHE, "a", encoding="utf-8") as cache:
+            def keep(j, answer):
+                i = todo[j]
+                answers[i] = answer
+                cache.write(json.dumps({"property_id": props[i].pid, "prompt_sha256": _sha(prompts[i]),
+                                        "answer": answer}, ensure_ascii=False) + "\n")
+                cache.flush()
+            generator.generate([prompts[i] for i in todo], batch_size, on_answer=keep)
     rows, parsed_ok = [], 0
     with open(out / "generation.jsonl", "w", encoding="utf-8") as log:
         for prop, prompt, answer in zip(props, prompts, answers):
@@ -207,7 +262,8 @@ def generate(pg, out: Path, pids: list[str], git_commit: str, batch_size: int = 
     write_bank(out, rows)
     generated = [r for r in rows if r["source"] == "generated"]
     manifest = {
-        "model": generator.name, "model_revision": generator.revision, "decoding": "greedy, thinking off",
+        "model": MODEL, "model_revision": MODEL_REVISION, "decoding": "greedy, thinking off",
+        "answers_from_cache": len(props) - len(todo),
         "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest()[:16], "git_commit": git_commit,
         "properties": len(props), "answers_parsed": parsed_ok, "templates_generated": len(generated),
         "format_ok": sum(r["format_ok"] for r in generated),

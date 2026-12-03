@@ -41,6 +41,22 @@ def test_prompt_shows_metadata_and_examples():
     assert "The property describes the subject" in prompt
 
 
+def test_cached_answers_resume_only_unchanged_prompts(tmp_path):
+    import json
+
+    from relief.templates import _sha, cached_answers
+
+    p26 = PropertyInfo("P26", "spouse", "", [], [])
+    prompts = [prompt_for(P19), prompt_for(p26)]
+    cache = tmp_path / "answers_cache.jsonl"
+    cache.write_text(json.dumps({"property_id": "P19", "prompt_sha256": _sha(prompts[0]), "answer": "A19"}) + "\n"
+                     + json.dumps({"property_id": "P26", "prompt_sha256": "old prompt", "answer": "stale"}) + "\n"
+                     + '{"property_id": "P5', encoding="utf-8")                     # line cut off by a crash
+    answers, todo = cached_answers(cache, [P19, p26], prompts)
+    assert answers == ["A19", ""] and todo == [1]
+    assert cached_answers(tmp_path / "missing.jsonl", [P19], prompts[:1]) == ([""], [0])
+
+
 def test_generic_reads_verb_phrase_labels_straight():
     assert generic_template("participant in") == "{subject} is participant in {object}."
     assert generic_template("influenced by") == "{subject} is influenced by {object}."
