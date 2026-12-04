@@ -1,4 +1,14 @@
-from relief.review import apply_phrasing_review, apply_template_review
+from relief.review import _read_csv, apply_template_review
+
+
+def test_sheet_saved_by_excel_with_semicolons_and_bom(tmp_path):
+    for delimiter in (",", ";"):
+        path = tmp_path / f"sheet{delimiter == ';'}.csv"
+        path.write_text(f"property_id{delimiter}direction{delimiter}decision{delimiter}corrected_templates\n"
+                        f"P54{delimiter}forward{delimiter}fix{delimiter}{{subject}} played for {{object}}.\n",
+                        encoding="utf-8-sig")
+        assert _read_csv(path) == [{"property_id": "P54", "direction": "forward", "decision": "fix",
+                                    "corrected_templates": "{subject} played for {object}."}]
 
 
 def bank_row(tid, pid, direction, template, source="generated", usable=True):
@@ -50,19 +60,3 @@ def test_invalid_rows_are_reported_with_their_line():
     assert "line 2" in problems[0] and "unknown decision" in problems[0]
     assert "line 3" in problems[1] and "wrong_start" in problems[1]
     assert "without corrected_templates" in problems[2]
-
-
-def test_phrasing_review():
-    phrasings = [{"template": "infobox person", "field": "birthplace", "phrasing": "{root} was born in {value}.",
-                  "format_ok": "True", "format_issue": "", "reviewed": "False"},
-                 {"template": "infobox album", "field": "label", "phrasing": "{root} was released by {value}.",
-                  "format_ok": "True", "format_issue": "", "reviewed": "False"}]
-    sheet = [{"template": "infobox person", "field": "birthplace", "decision": "ok", "corrected_phrasing": ""},
-             {"template": "infobox album", "field": "label", "decision": "fix",
-              "corrected_phrasing": "{root} was released on the label {value}."}]
-    rows, problems, keys = apply_phrasing_review(phrasings, sheet)
-    assert problems == [] and len(keys) == 2
-    assert rows[1]["phrasing"] == "{root} was released on the label {value}." and rows[1]["reviewed"] is True
-    _, problems, _ = apply_phrasing_review(phrasings, [{"template": "infobox album", "field": "label",
-                                                        "decision": "fix", "corrected_phrasing": "{value} label."}])
-    assert problems and "fails the format check" in problems[0]

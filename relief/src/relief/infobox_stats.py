@@ -1,6 +1,6 @@
 """Infobox field statistic (Phase 2, B): how often a link in infobox field F of template T coincides with a Wikidata
-edge (root, p, link) or (link, p, root). A logged diagnostic only: it never decides acceptance (policy §7). It tells
-which fields have one clear meaning, which is what the Plan-A premise phrasings may reword (decision 2026-12-02).
+edge (root, p, link) or (link, p, root). A logged diagnostic only: it never decides acceptance (policy §7) and does not
+change premises, which stay literal (decision 2026-12-04: the reworded "Plan A" phrasings were dropped).
 
     relief infobox-stats build --workers 32 [--every N] [--max-pages N]
 

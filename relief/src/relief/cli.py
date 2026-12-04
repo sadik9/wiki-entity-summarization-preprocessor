@@ -96,27 +96,6 @@ def _templates_check(args, settings: Settings) -> int:
     return 0
 
 
-def _templates_phrasings(args, settings: Settings) -> int:
-    from pathlib import Path
-
-    from relief.db import pg_connect
-    from relief.phrasings import generate
-
-    with pg_connect(settings) as pg:
-        summary = generate(pg, Path(args.out), _read_instances(settings, args.usage_run), args.batch_size)
-    print(json.dumps(summary, indent=2))
-    return 0
-
-
-def _templates_phrasings_sheet(args, settings: Settings) -> int:
-    from pathlib import Path
-
-    from relief.review import phrasings_sheet
-
-    print(json.dumps(phrasings_sheet(Path(args.bank), _read_instances(settings, args.usage_run)), indent=2))
-    return 0
-
-
 def _templates_apply_review(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -265,24 +244,13 @@ def build_parser() -> argparse.ArgumentParser:
     templates_check.add_argument("--bank", required=True, help="bank folder from `templates generate`")
     templates_check.add_argument("--usage-run", help="extract run for the agreement check on real evidence")
     templates_check.set_defaults(handler=_templates_check)
-    templates_phrasings = templates_commands.add_parser(
-        "phrasings", help="reworded infobox premises for unambiguous fields (Plan A; GPU)")
-    templates_phrasings.add_argument("--out", required=True)
-    templates_phrasings.add_argument("--usage-run", required=True, help="extract run: its infobox fields and values")
-    templates_phrasings.add_argument("--batch-size", type=int, default=16)
-    templates_phrasings.set_defaults(handler=_templates_phrasings)
     templates_review = templates_commands.add_parser("review-sheet", help="usage-weighted review sheet (CSV)")
     templates_review.add_argument("--bank", required=True)
     templates_review.add_argument("--usage-run", required=True)
     templates_review.add_argument("--coverage", type=float, default=0.99)
     templates_review.set_defaults(handler=_templates_review_sheet)
-    templates_psheet = templates_commands.add_parser(
-        "phrasings-sheet", help="review sheet for the infobox phrasings (phrasings_review.csv)")
-    templates_psheet.add_argument("--bank", required=True)
-    templates_psheet.add_argument("--usage-run", required=True)
-    templates_psheet.set_defaults(handler=_templates_phrasings_sheet)
     templates_apply = templates_commands.add_parser(
-        "apply-review", help="read the decisions of review_sheet.csv and phrasings_review.csv into the bank")
+        "apply-review", help="read the decisions of review_sheet.csv into the bank")
     templates_apply.add_argument("--bank", required=True)
     templates_apply.add_argument("--usage-run", required=True, help="for the reviewed coverage")
     templates_apply.set_defaults(handler=_templates_apply_review)

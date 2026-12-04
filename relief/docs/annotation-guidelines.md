@@ -67,6 +67,11 @@ the other side, the triple is expressed: *Francesca Eastwood — father → Clin
 - **Names:** "Elvis Aaron Presley" expresses *given name: Aaron* and *family name: Presley*.
 - **Generic predicates** ("instance of", "part of"): only `yes` if the text actually says it ("X is a band" → instance of: musical group).
 - **Wrong in reality but stated in the text:** `yes`. We measure *expression*, not truth.
+- **Past facts count; the tense does not matter:** a fact that held at some time is `yes`, as Wikidata keeps former
+  spouses, past clubs and earlier employers as ordinary statements. "Presley married Priscilla Beaulieu in 1967; they
+  divorced in 1973" expresses *spouse: Priscilla Beaulieu*; "He played for Napoli from 1984 to 1991" expresses *member
+  of sports team: Napoli*. Facts that are only planned, rumoured or denied are `no` (`not_stated`): "She is set to join
+  Chelsea next season", "He was rumoured to be engaged to …".
 
 ## 4. Examples (Elvis Presley, Q303)
 The evidence wording is shortened for illustration; real rows show the full 2023 sentence.

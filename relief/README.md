@@ -45,8 +45,8 @@ relief check          # reads the repository's .env; DB_HOST/NEO4J_HOST=localhos
 | `src/relief/{text,policy,seeds,anchors,candidates,mentions,align,gold}.py` | Phase 1: candidate extraction (R1–R4) and the gold-set sample |
 | `src/relief/properties.py`, `resources/` | Phase 2: property counts, metadata, symmetric/inverse shares (`relief_properties`) |
 | `src/relief/infobox_stats.py` | Phase 2: infobox field statistic (`relief_infobox_*`) |
-| `src/relief/templates.py`, `phrasings.py` | Phase 2: template bank and infobox premise phrasings (local LLM) |
-| `src/relief/nli.py`, `template_checks.py`, `review.py` | Phase 2: NLI checks, review sheets, review import |
+| `src/relief/templates.py` | Phase 2: template bank (generated with a local LLM) |
+| `src/relief/nli.py`, `template_checks.py`, `review.py` | Phase 2: NLI checks, review sheet, review import |
 | `docs/` | ground-truth policy, annotation guidelines, template-review guidelines |
 | `pilot/` | pilot seeds and gold-set annotation sheets (one folder per sample) |
 | `template-bank/` | template-bank review sheets (one folder per bank, e.g. `full-v1`) |
