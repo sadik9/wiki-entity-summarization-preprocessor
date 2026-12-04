@@ -54,7 +54,7 @@ Their evidence is the first lead sentence and the infobox name fields (`name`, `
 - **2023 dump only:** a *best one per pair* variant (comparable to the original's one-predicate-per-pair rule) is also produced, solely for the comparison with WikES 1.0.x. It isn't produced for newer dumps.
 
 ## 8. Root eligibility
-A root enters a dataset when it has at least `MIN_VALID_SUMMARY_EDGES` (default 10) summary triples, as in the original generator. The rule applies to **every** dataset (decision of 2026-11-17).
+A root enters a dataset when it has at least `MIN_VALID_SUMMARY_EDGES` (default 10; the original generator used 5) summary triples. The rule applies to **every** dataset (decision of 2026-11-17).
 
 The goal is a robust ES benchmark under this policy; comparing with the old ground truth is a secondary analysis. Hence two kinds of dataset, one per dump:
 - **2023 dump, variant A ("relabel"):** the published WikES 1.0.5 graphs with their ground truth replaced by RELIEF's. RELIEF summary edges missing from a graph are added (they're incident to the root). Roots with fewer than 10 RELIEF summaries are **dropped** as roots, and the number dropped is reported. This is also where the comparison with the old ground truth is done.
