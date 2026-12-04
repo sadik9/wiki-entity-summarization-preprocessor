@@ -3,9 +3,12 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
+from functools import lru_cache
+from importlib import resources
 from pathlib import Path
 
 import relief
@@ -15,6 +18,22 @@ from relief.policy import NAMING_PROPERTIES, POLICY_VERSION
 from relief.text import Lead, page_links, prepare
 
 MENTION_PRIORITY = ["link", "name", "label", "title", "redirect", "anchor"]
+FIELD_LABELS = "infobox-field-labels.tsv"
+
+
+@lru_cache(maxsize=1)
+def _field_labels() -> dict[str, str]:
+    text = resources.files("relief.resources").joinpath(FIELD_LABELS).read_text(encoding="utf-8")
+    rows = [line.split("\t") for line in text.splitlines() if line.strip() and not line.startswith("#")]
+    return {field: label for field, label in rows[1:]}
+
+
+def field_label(param: str) -> str:
+    """Readable infobox field name (decision 2026-12-04): birth_place -> "birth place", clubs2 -> "clubs",
+    majorwins -> "major wins" (resources/infobox-field-labels.tsv). The premise stays literal otherwise."""
+    name = re.sub(r"[\s_\-]+", " ", param).strip()
+    name = re.sub(r"\s*\d+$", "", name) or name                       # a purely numeric name stays as it is
+    return _field_labels().get(name.lower(), name)
 
 
 @dataclass
@@ -61,7 +80,7 @@ def align(ctx: RootContext, lead: Lead, mentions, original_gt: set) -> list[Inst
                 evidence, context, kind = sentence.text, previous.text if previous else "", "prose"
             else:
                 field_ = fields[unit]
-                evidence, context, kind = f"{field_.param.replace('_', ' ')}: {field_.text}", "", "infobox"
+                evidence, context, kind = f"{field_label(field_.param)}: {field_.text}", "", "infobox"
             instances.append(Instance(
                 ctx.root.qid, candidate.subject, candidate.predicate, candidate.object, candidate.neighbour,
                 candidate.root_is_subject, unit, kind, evidence, context, mention.surface, mention.source,

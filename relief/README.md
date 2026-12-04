@@ -43,7 +43,7 @@ relief check          # reads the repository's .env; DB_HOST/NEO4J_HOST=localhos
 | `src/relief/db.py` | Postgres (UTF-8) and Neo4j connections |
 | `src/relief/checks.py`, `cli.py` | `relief check` and the command line |
 | `src/relief/{text,policy,seeds,anchors,candidates,mentions,align,gold}.py` | Phase 1: candidate extraction (R1–R4) and the gold-set sample |
-| `src/relief/properties.py`, `resources/` | Phase 2: property counts, metadata, symmetric/inverse shares (`relief_properties`) |
+| `src/relief/properties.py`, `resources/` | Phase 2: property counts, metadata, symmetric/inverse shares (`relief_properties`); `resources/infobox-field-labels.tsv`: readable infobox field names (`majorwins` → "major wins") |
 | `src/relief/infobox_stats.py` | Phase 2: infobox field statistic (`relief_infobox_*`) |
 | `src/relief/templates.py` | Phase 2: template bank (generated with a local LLM) |
 | `src/relief/nli.py`, `template_checks.py`, `review.py` | Phase 2: NLI checks, review sheet, review import |

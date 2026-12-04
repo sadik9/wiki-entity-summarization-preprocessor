@@ -33,7 +33,9 @@ makes every check of that property wrong. A template that reads the fact backwar
 means, produces wrong answers on thousands of articles, so a person checks the most used ones once.
 
 The **template bank** holds templates for all 1,499 properties that occur between entities in the WikES graph, in both
-directions. Infobox evidence needs no review: it stays literal ("{root}'s {field}: {value}.", decision 2026-12-04).
+directions. Infobox evidence needs no review: it stays literal ("{root}'s {field}: {value}.", decision 2026-12-04);
+only the field names are made readable by a fixed table (`birth_place` → "birth place", `clubs2` → "clubs",
+`majorwins` → "major wins").
 
 ## 2. Where the templates come from
 

@@ -1,0 +1,114 @@
+# Readable names for infobox fields in R4 evidence and R5 premises ("{root}'s {field}: {value}.").
+# Lookup key = the field after the general rules (lower case, "_"/"-" -> space, trailing digits removed: clubs2 -> clubs).
+# Fields not listed keep that form (birth_place -> "birth place"). Built 2026-12-04 from the infobox fields of usage-v1
+# (34,501 instances, 541 names after the rules): run-together names, abbreviations and template-internal names whose
+# meaning was checked against their values. Unclear names (1namedata, 1blankname) are left out on purpose.
+field	label
+medaltemplates	medals
+majorwins	major wins
+notableworks	notable works
+notablework	notable work
+nationalteam	national team
+fullname	full name
+managerclubs	clubs managed
+youthclubs	youth clubs
+currentclub	current club
+otherparty	other party
+birthname	birth name
+othername	other name
+spouse(s)	spouse
+mawards	military awards
+proteam	professional team
+repteam	representative team
+amateurteam	amateur team
+debutteam	debut team
+finalteam	final team
+pastteams	past teams
+collegeteam	college team
+originalteam	original team
+teammanager	team manager
+headcoach	head coach
+coachplayers	players coached
+pastcoaching	past coaching
+pastexecutive	past executive
+pastschools	past schools
+suboffice	sub-office
+jr/sr	junior/senior
+minister1pfo	ministry
+restingplace	resting place
+placeofburial	place of burial
+pb	personal best
+nationals	national championships
+champ	champion
+locmapin	location map
+piccap	picture caption
+mapcaption	map caption
+vicepresident	vice president
+serviceyears	years of service
+yearsactive	years active
+termend	term end
+subterm	sub-term
+currentposition	current position
+highestranking	highest ranking
+doublesrecord	doubles record
+ridertype	rider type
+prevseason	previous season
+nextseason	next season
+prev	previous
+s	successor
+p	predecessor
+partof	part of
+lga	local government area
+stategov	state electorate
+fedgov	federal division
+aos	area of search
+staat	country
+soc	system on a chip
+domesticpartner	domestic partner
+eyecolor	eye color
+eyecolour	eye colour
+haircolor	hair color
+haircolour	hair colour
+familycolor	language family
+colorcode	color code
+timezone	time zone
+debutleague	debut league
+finalleague	final league
+statleague	statistics league
+debutfor	debut for
+lastfor	last for
+nationalcompetition	national competition
+governingbody	governing body
+languageorigin	language of origin
+skatingseason	skating season
+comptype	competition type
+assocname	association name
+countryflag	country flag
+whytetype	Whyte type
+maint	maintained by
+owned	owned by
+billed	billed from
+wimbledonresult	Wimbledon result
+usopenresult	US Open result
+frenchopenresult	French Open result
+australianopenresult	Australian Open result
+wimbledondoublesresult	Wimbledon doubles result
+usopendoublesresult	US Open doubles result
+frenchopendoublesresult	French Open doubles result
+australianopendoublesresult	Australian Open doubles result
+wimbledonmixedresult	Wimbledon mixed doubles result
+usopenmixedresult	US Open mixed doubles result
+frenchopenmixedresult	French Open mixed doubles result
+australianopenmixedresult	Australian Open mixed doubles result
+olympicsresult	Olympics result
+olympicsdoublesresult	Olympics doubles result
+olympicmixeddoublesresult	Olympics mixed doubles result
+masterscupresult	Masters Cup result
+wtachampionshipsresult	WTA Championships result
+wtachampionshipsdoublesresult	WTA Championships doubles result
+wctfinalsresult	WCT Finals result
+daviscupresult	Davis Cup result
+fedcupresult	Fed Cup result
+hopmancupresult	Hopman Cup result
+grandslamcupresult	Grand Slam Cup result
+whccresult	World Hard Court Championships result
