@@ -99,7 +99,9 @@ def normalize_title(title: str) -> str | None:
 
 
 def _template_name(template: Template) -> str:
-    return re.sub(r"[\s_]+", " ", str(template.name)).strip().lower()
+    # comments are not part of the name: "{{Infobox writer <!-- see the doc -->" is "infobox writer"
+    name = re.sub(r"<!--.*?(-->|$)", "", str(template.name), flags=re.S)
+    return re.sub(r"[\s_]+", " ", name).strip().lower()
 
 
 def _positional(template: Template) -> list:

@@ -76,6 +76,16 @@ def test_bowie_nested_module_infobox_and_marriage_templates():
                                        "as David Bowie, was an English singer-songwriter and actor.")
 
 
+def test_comments_are_not_part_of_template_names():
+    # regression (full-v1 bank, 2026-12-04): "infobox writer <!-- for more information see ... -->" was its own infobox
+    page = prepare("{{Infobox writer <!-- for more information see [[:Template:Infobox writer/doc]] -->\n"
+                   "| spouse = {{Plainlist <!-- list -->|\n* [[Ted Hughes]]\n}}\n}}\n"
+                   "'''Sylvia Plath''' was an American poet.")
+    spouse = field(page, "spouse")
+    assert spouse.template == "infobox writer"
+    assert [l.target for _, ls in spouse.items for l in ls] == ["Ted_Hughes"]
+
+
 def test_infobox_is_not_part_of_the_prose():
     for name in ["Elvis_Presley", "David_Bowie", "Alfred_Hitchcock", "Oprah_Winfrey"]:
         text = " ".join(s.text for s in lead(name).sentences)
