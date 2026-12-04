@@ -8,13 +8,16 @@ Each row is one **candidate instance**: a Wikidata triple of the root together w
 | Column | Meaning |
 |---|---|
 | `item_id` | stable id of the row |
-| `root`, `root_label` | the entity whose article is shown |
-| `subject_label`, `predicate_label`, `object_label` (+ QIDs) | the triple, with the direction as stored in Wikidata |
+| `root_label` | the entity whose article is shown |
+| `subject_label`, `predicate_label`, `object_label` | the triple, with the direction as stored in Wikidata |
 | `predicate_description` | the property's Wikidata description |
 | `evidence_type` | `prose` or `infobox` |
-| `evidence` | the sentence (with the previous sentence for context) or the infobox field and its value |
-| `mention` | the text span RELIEF matched to the other entity, and how (`link`, `label`, `redirect`, `anchor`, `name_field`) |
+| `evidence` | the sentence, or the infobox field and its value |
+| `context` | the previous sentence (empty for the first sentence and for infobox rows) |
+| `mention` | the text span RELIEF matched to the other entity |
+| `found_by` | how the mention was found: `link`, `label`, `title`, `redirect`, `anchor`, `name` |
 | `wikipedia_url` | the article, for context only (2023 text may differ from today's page) |
+| `label`, `reason`, `note` | your answers (§2) |
 
 What you **don't** see: RELIEF's score, the original WikES decision, or anyone else's label.
 
