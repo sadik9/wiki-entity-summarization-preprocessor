@@ -1,0 +1,122 @@
+{
+  "written": true,
+  "items": 1029,
+  "sources": {
+    "A": 350,
+    "B": 349,
+    "adjudicated": 7,
+    "agreed": 293,
+    "calibration": 30
+  },
+  "labels_in_sample": {
+    "not_about_root": 5,
+    "not_stated": 32,
+    "wrong_entity": 25,
+    "wrong_relation": 199,
+    "yes": 768
+  },
+  "agreement": {
+    "items": 300,
+    "agreement": 0.9767,
+    "kappa": 0.9358,
+    "disagreements": 7,
+    "same_reason_when_both_no": "63/68"
+  },
+  "population_instances": 3048,
+  "estimates": {
+    "expressed_share": {
+      "estimate": 0.7478,
+      "ci95": [
+        0.7218,
+        0.7737
+      ]
+    },
+    "original_gt_precision": {
+      "estimate": 0.7751,
+      "ci95": [
+        0.7388,
+        0.8144
+      ]
+    },
+    "original_gt_recall": {
+      "estimate": 0.4715,
+      "ci95": [
+        0.4461,
+        0.499
+      ]
+    },
+    "wrong_entity_share_link": {
+      "estimate": 0.0083,
+      "ci95": [
+        0.0017,
+        0.0167
+      ]
+    },
+    "wrong_entity_share_unlinked": {
+      "estimate": 0.0452,
+      "ci95": [
+        0.0269,
+        0.0645
+      ]
+    },
+    "recall_gain": {
+      "estimate": 1.1207,
+      "ci95": [
+        1.0042,
+        1.2416
+      ]
+    }
+  },
+  "per_stratum": {
+    "infobox/link/multi/relation": {
+      "items": 154,
+      "population": 497,
+      "yes_share": 0.63
+    },
+    "infobox/link/single/relation": {
+      "items": 105,
+      "population": 312,
+      "yes_share": 0.924
+    },
+    "infobox/unlinked/multi/relation": {
+      "items": 36,
+      "population": 53,
+      "yes_share": 0.417
+    },
+    "infobox/unlinked/single/naming": {
+      "items": 69,
+      "population": 178,
+      "yes_share": 0.942
+    },
+    "infobox/unlinked/single/relation": {
+      "items": 65,
+      "population": 162,
+      "yes_share": 0.646
+    },
+    "prose/link/multi/relation": {
+      "items": 198,
+      "population": 663,
+      "yes_share": 0.631
+    },
+    "prose/link/single/relation": {
+      "items": 146,
+      "population": 465,
+      "yes_share": 0.945
+    },
+    "prose/unlinked/multi/relation": {
+      "items": 76,
+      "population": 204,
+      "yes_share": 0.618
+    },
+    "prose/unlinked/single/naming": {
+      "items": 56,
+      "population": 129,
+      "yes_share": 0.929
+    },
+    "prose/unlinked/single/relation": {
+      "items": 124,
+      "population": 385,
+      "yes_share": 0.726
+    }
+  }
+}

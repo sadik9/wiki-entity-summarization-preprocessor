@@ -197,6 +197,19 @@ def _gold_sample(args, settings: Settings) -> int:
     return 0
 
 
+def _gold_report(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.gold import report
+
+    path = Path(args.instances) if args.instances else Path(settings.runs_dir) / args.run_id / "instances.jsonl"
+    with open(path, encoding="utf-8") as f:
+        instances = [json.loads(line) for line in f]
+    result = report(Path(args.gold_dir), instances)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0 if result["written"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="relief", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -291,6 +304,13 @@ def build_parser() -> argparse.ArgumentParser:
     gold_sample.add_argument("--minimum", type=int, default=30, help="minimum items per stratum")
     gold_sample.add_argument("--seed", type=int, default=2026)
     gold_sample.set_defaults(handler=_gold_sample)
+    gold_report = gold_commands.add_parser(
+        "report", help="final labels (gold_labels.csv), agreement and Phase 1 figures after labelling")
+    gold_report.add_argument("--gold-dir", required=True, help="folder with key.csv and the labelled sheets")
+    source = gold_report.add_mutually_exclusive_group(required=True)
+    source.add_argument("--run-id", help="extract run whose instances give the stratum sizes")
+    source.add_argument("--instances", help="instances.jsonl path, instead of --run-id")
+    gold_report.set_defaults(handler=_gold_report)
     return parser
 
 
