@@ -5,7 +5,7 @@
 
 Settings compared (every combination):
     model        one per --scores file
-    templates    reviewed | reviewed_present (past-tense templates removed) | generated | generic
+    templates    reviewed | reviewed_present (past-tense templates added by the review removed) | generated | generic
     aggregation  max | mean of P(entailment) over the instance's templates
     guard        none | 0.5 (reject when the mean P(contradiction) over the templates is >= 0.5)
 τ per setting: the threshold (0.01 steps) with the highest recall among those with precision >= 0.90 on the dev split.
@@ -75,7 +75,10 @@ def instance_scores(pairs: list[dict]) -> dict:
         for s in p["sets"]:
             out[key][s].append((p["p_entail"], p["p_contra"], p["template"]))
     for key, sets in out.items():
-        present = [x for x in sets.get("reviewed", []) if not is_past(x[2])]
+        # the tense rule's effect: drop only the past-tense templates the review added, not the generator's own
+        # ("{object} directed {subject}" is past tense because directing is a finished act)
+        generated = {x[2] for x in sets.get("generated", [])}
+        present = [x for x in sets.get("reviewed", []) if not (is_past(x[2]) and x[2] not in generated)]
         sets["reviewed_present"] = present or sets.get("generic", [])
     return out
 
@@ -189,7 +192,8 @@ def evaluate(gold_dir: Path, instances: list[dict], score_files: list[Path], out
     for path in score_files:
         with open(path, encoding="utf-8") as f:
             pairs = [json.loads(line) for line in f]
-        past_templates |= {p["template"] for p in pairs if "reviewed" in p["sets"] and is_past(p["template"])}
+        past_templates |= {p["template"] for p in pairs
+                           if p["sets"] == ["reviewed"] and is_past(p["template"])}           # added by the review
         model = json.loads((path.parent / "manifest.json").read_text(encoding="utf-8"))["model"]
         scored = instance_scores(pairs)
         missing = [i for i, k in key.items()

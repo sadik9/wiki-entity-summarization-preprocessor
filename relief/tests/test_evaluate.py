@@ -1,6 +1,18 @@
 import pytest
 
-from relief.evaluate import choose_tau, decide, is_past, metrics, norm_unit
+from relief.evaluate import choose_tau, decide, instance_scores, is_past, metrics, norm_unit
+
+
+def test_present_only_drops_just_the_past_tense_added_by_review():
+    key = {"root": "Q1", "subject": "Q2", "predicate": "P57", "object": "Q1", "unit": "s1"}
+    pairs = [{**key, "template": "{object} directed {subject}.", "sets": ["generated", "reviewed"],
+              "p_entail": 0.9, "p_contra": 0.0},
+             {**key, "template": "{object} was the director of {subject}.", "sets": ["reviewed"],
+              "p_entail": 0.8, "p_contra": 0.0},
+             {**key, "template": "{object} is the director of {subject}.", "sets": ["reviewed"],
+              "p_entail": 0.7, "p_contra": 0.0}]
+    present = [t for _, _, t in instance_scores(pairs)[("Q1", "Q2", "P57", "Q1", "s1")]["reviewed_present"]]
+    assert present == ["{object} directed {subject}.", "{object} is the director of {subject}."]
 
 
 @pytest.mark.parametrize("template, past", [
