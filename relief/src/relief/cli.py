@@ -110,6 +110,18 @@ def _score(args, settings: Settings) -> int:
     return 0 if not manifest["missing_properties"] else 1
 
 
+def _evaluate(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.evaluate import evaluate
+
+    with open(args.instances, encoding="utf-8") as f:
+        instances = [json.loads(line) for line in f]
+    summary = evaluate(Path(args.gold_dir), instances, [Path(s) for s in args.scores], Path(args.out))
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _templates_apply_review(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -309,6 +321,13 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument("--model", choices=["deberta", "roberta"], default="deberta")
     score.add_argument("--batch-size", type=int, default=64)
     score.set_defaults(handler=_score)
+
+    evaluation = commands.add_parser("evaluate", help="R7 on the gold set: τ and settings on dev, figures on test")
+    evaluation.add_argument("--gold-dir", required=True, help="folder with key.csv and gold_labels.csv")
+    evaluation.add_argument("--instances", required=True, help="instances.jsonl of the scored run (stratum sizes)")
+    evaluation.add_argument("--scores", required=True, action="append", help="pairs.jsonl of `relief score`; repeatable")
+    evaluation.add_argument("--out", required=True, help="folder for settings.csv, summary.json")
+    evaluation.set_defaults(handler=_evaluate)
 
     extract = commands.add_parser("extract", help="R1-R4: candidate instances (edge x evidence) for a list of roots")
     extract.add_argument("--seeds", default="pilot/pilot_seeds.csv", help="CSV with a `qid` column")
