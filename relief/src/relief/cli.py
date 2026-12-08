@@ -96,6 +96,20 @@ def _templates_check(args, settings: Settings) -> int:
     return 0
 
 
+def _score(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.db import pg_connect
+    from relief.scoring import score_run
+
+    with pg_connect(settings) as pg:
+        manifest = score_run(pg, Path(settings.runs_dir) / args.run_id, Path(args.bank),
+                             Path(args.baseline_bank) if args.baseline_bank else None, args.model,
+                             settings.git_commit, settings.device, args.batch_size)
+    print(json.dumps(manifest, indent=2))
+    return 0 if not manifest["missing_properties"] else 1
+
+
 def _templates_apply_review(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -287,6 +301,14 @@ def build_parser() -> argparse.ArgumentParser:
     seeds_usage.add_argument("--seed", type=int, default=2026)
     seeds_usage.add_argument("--out", default="pilot/usage_roots.csv")
     seeds_usage.set_defaults(handler=_seeds_usage)
+
+    score = commands.add_parser("score", help="R5-R6: NLI scores for every instance of an extract run (GPU)")
+    score.add_argument("--run-id", required=True, help="extract run under the runs directory")
+    score.add_argument("--bank", required=True, help="reviewed template bank folder (bank.tsv)")
+    score.add_argument("--baseline-bank", help="bank folder before review, for the generated-templates comparison")
+    score.add_argument("--model", choices=["deberta", "roberta"], default="deberta")
+    score.add_argument("--batch-size", type=int, default=64)
+    score.set_defaults(handler=_score)
 
     extract = commands.add_parser("extract", help="R1-R4: candidate instances (edge x evidence) for a list of roots")
     extract.add_argument("--seeds", default="pilot/pilot_seeds.csv", help="CSV with a `qid` column")
