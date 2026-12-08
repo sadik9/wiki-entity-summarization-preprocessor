@@ -1,4 +1,29 @@
-from relief.review import _read_csv, apply_template_review
+from relief.review import _read_csv, apply_template_review, merge_removed, removed_rows
+
+
+def _sheet_row(pid, direction, usable, decision, corrected, note=""):
+    return {"property_id": pid, "label": "x", "description": "d", "direction": direction, "examples": "a -> b",
+            "usable_templates": usable, "decision": decision, "corrected_templates": corrected, "note": note}
+
+
+def test_removed_rows_and_merge_back():
+    sheet = [_sheet_row("P735", "forward", "{subject}'s given name is {object}. | {subject} has the first name {object}.",
+                        "fix", "{subject}'s given name is {object}. | {subject} has the given name {object}."),
+             _sheet_row("P21", "forward", "{subject} is {object}. | {subject} identifies as {object}.", "generic", ""),
+             _sheet_row("P19", "forward", "{subject} was born in {object}.", "ok", "")]
+    removed = removed_rows(sheet)
+    assert [(r["property_id"], r["removed_template"]) for r in removed] == [
+        ("P735", "{subject} has the first name {object}."), ("P21", "{subject} is {object}."),
+        ("P21", "{subject} identifies as {object}.")]
+    assert removed[1]["templates_now"] == "(generic sentence only)"
+    decided = [{**removed[0], "decision": "keep"}, {**removed[1], "decision": "Keep"}, {**removed[2], "decision": "drop"}]
+    rows, problems, restored = merge_removed(sheet, decided)
+    assert problems == [] and restored == 2
+    assert rows[0]["corrected_templates"].endswith("| {subject} has the first name {object}.")
+    assert rows[1]["decision"] == "fix" and rows[1]["corrected_templates"] == "{subject} is {object}."
+    assert rows[2] == sheet[2]
+    _, problems, _ = merge_removed(sheet, [{**removed[0], "decision": ""}])
+    assert problems and "keep or drop" in problems[0]
 
 
 def test_sheet_saved_by_excel_with_semicolons_and_bom(tmp_path):

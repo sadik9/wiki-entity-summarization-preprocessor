@@ -1,12 +1,16 @@
 # RELIEF template bank: review guidelines
 
 Status: **in use** (Phase 2, bank `full-v1`, sheet `template-bank/full-v1/review_sheet.csv`).
+Revised 2026-12-08 after Phase 3 round 1: a template may be **narrower** than the property, as long as it implies it
+(§5, test 3). The earlier rule "too specific is wrong" removed useful templates such as "has the first name".
 Written for a reviewer who has never seen RELIEF. Read sections 1–3 once; afterwards sections 5–7 are enough.
 
 **In one minute.** Each row of the sheet is one Wikidata property in one direction, with a few English sentences
-("templates") that a machine wrote to express it. For every row, check that each sentence says **exactly this fact, in
-this direction, and nothing more**. Then write `ok`, `fix` (and the corrected sentences) or `generic` in the `decision`
-column. Do not change any other column. 200 rows; stop whenever you like, unfinished rows simply stay unreviewed.
+("templates") that a machine wrote to express it. For every row, check that each sentence states **this fact, in this
+direction, and is never true for a pair that does not have it**. A sentence may cover only some cases (a first name is
+one kind of given name) when the other templates cover the rest. Then write `ok`, `fix` (and the corrected sentences)
+or `generic` in the `decision` column. Do not change any other column. 200 rows; stop whenever you like, unfinished
+rows simply stay unreviewed.
 
 ---
 
@@ -54,8 +58,8 @@ only the field names are made readable by a fixed table (`birth_place` → "birt
    wherever no template passes.
 
 **Why a human is still needed.** The checks catch broken sentences, backwards readings and outliers. They do **not**
-reliably catch sentences that are *too specific* ("created the notable work" for *notable work*) or *too loose*
-("is a" for *occupation*), and the NLI model hardly notices which entity comes first. Judging what a property means is
+reliably catch sentences that are *too loose* ("is the parent of" for *father*) or *say something else* ("is
+distributed by" for *record label*), and the NLI model hardly notices which entity comes first. Judging what a property means is
 the reviewer's job.
 
 ## 3. Which rows are in the sheet, and in which order
@@ -186,12 +190,20 @@ Free text: why you decided as you did, doubts, anything to discuss. Optional, bu
 3. **Test each usable template.** Fill it in with each example and read the sentence aloud. Ask:
    - **Right direction?** The sentence must say the property from the subject's side. P19 *place of birth*,
      `Antonio Marchesi -> Rome`: "Antonio Marchesi was born in Rome." ✔; "Rome was born in Antonio Marchesi." ✘.
-   - **Same meaning, not more?** Does the sentence add something the property does not say (a role, a time,
-     exclusivity, creatorship)? P800 *notable work*: "{subject} created the notable work {object}." adds *created*: a
-     notable work can be a role, a building one commissioned, a case one argued. ✘
-   - **Same meaning, not less?** Is it so loose that it would also fit other properties? P106 *occupation*:
-     "{subject} is a {object}." would also fit nationality, religion or any class. ✘
-   - **True for every example?** One example that makes the sentence false is enough to drop it.
+   - **Never true without the fact?** (the main test) Could the sentence be true for a pair that does **not** have
+     this property? Then drop it. P17 *country*: "{subject} belongs to {object}." also fits ownership or membership ✘.
+     P264 *record label*: "{subject} is distributed by {object}." (a distributor is not a label) ✘. P22
+     *father*: "{object} is the parent of {subject}." (a mother is a parent too) ✘. Judge the sentence **with the
+     object filled in**: the object of P106 *occupation* is always an occupation, so "{subject} is a {object}."
+     ("Elvis Presley is a singer.") does state the occupation ✔.
+   - **Narrower is fine.** A sentence may cover only some cases of the property, as long as it **implies** it:
+     P735 *given name*: "{subject} has the first name {object}." misses middle names, but every first name is a given
+     name ✔. P1344 *participant in*: "{subject} competes in {object}." misses exhibitions, but competing is taking part ✔.
+     The templates of a row work together: a fact counts as stated when **any** of them is entailed. So keep narrow
+     templates next to a broader one that covers the rest. (Phase 3 measured it: for first names, the NLI model
+     accepted "has the first name" at 0.99 where it gave "has the given name" 0.003.)
+   - **Covered together?** Look at the examples: does at least one template fit each kind (people and teams,
+     competitions and exhibitions)? If not, add a broader template.
 4. **Apply the past-tense rule (§5.1).**
 5. **Decide** (§5.2) and, for `fix`, write the corrected set.
 
@@ -229,13 +241,13 @@ The decisions below are illustrations of the rules, not instructions; the review
 | Row | Property, direction | Usable templates | Possible decision |
 |---|---|---|---|
 | 2 | P161 cast member, inverse | {object} appears in {subject}. \| {object} is part of the cast of {subject}. | `ok`: both say that the actor was in the cast; casting is not something that ends |
-| 3 | P106 occupation, forward | {subject} is a {object}. \| {subject} works as a {object}. \| {subject} has the occupation of {object}. | `fix`: `{subject} works as a {object}. \| {subject} worked as a {object}. \| {subject} has the occupation of {object}.` ("is a" too loose; occupations can end → past tense) |
+| 3 | P106 occupation, forward | {subject} is a {object}. \| {subject} works as a {object}. \| {subject} has the occupation of {object}. | `fix`: keep all three and add `{subject} worked as a {object}.` (occupations can end → past tense; "is a" is fine because the object is always an occupation) |
 | 7 | P54 member of sports team, forward | {subject} is a member of {object}. \| {subject} plays for {object}. \| {subject} is part of the {object} team. | `fix`: `{subject} plays for {object}. \| {subject} played for {object}. \| {subject} is a member of {object}.` (past tense; "the Taranto Sport team" is clumsy) |
-| 10 | P800 notable work, forward | {subject} is known for the work {object}. \| {subject} created the notable work {object}. | `fix`: `{subject} is known for the work {object}.` (note: "created" adds creatorship) |
+| 10 | P800 notable work, forward | {subject} is known for the work {object}. \| {subject} created the notable work {object}. | `ok`: "created the notable work" is narrower (it misses roles and commissioned works) but implies the property; "is known for the work" covers the rest |
 | 15 | P26 spouse, forward | {subject} is married to {object}. \| {subject} and {object} are spouses. \| {subject} has {object} as their spouse. | `fix`: keep all three, add `{subject} was married to {object}.` |
-| 17 | P1344 participant in, forward | {subject} is a participant in {object}. \| {subject} takes part in {object}. \| {subject} competes in {object}. | `fix`: `{subject} is a participant in {object}. \| {subject} took part in {object}.` ("competes" is too specific: the 2nd example is an exhibition) |
+| 17 | P1344 participant in, forward | {subject} is a participant in {object}. \| {subject} takes part in {object}. \| {subject} competes in {object}. | `fix`: `{subject} is a participant in {object}. \| {subject} took part in {object}. \| {subject} competes in {object}.` ("competes" misses exhibitions such as the 2nd example, but competing implies taking part; the other two cover exhibitions) |
 | 32 | P264 record label, forward | {subject} is signed to {object}. \| {subject} releases music through {object}. \| {subject} is distributed by {object}. | `fix`: `{subject} is signed to {object}. \| {subject} was signed to {object}.` (a distributor is not a label) |
-| 46 | P607 conflict, forward | *(none)*; rejected: {subject} fought in {object}. [nli] \| {subject} participated in {object}. [nli] \| … | `fix`: `{subject} took part in {object}.` ("fought" is too specific: the 1st example, Francine Agazarian, was an agent, not a soldier) |
+| 46 | P607 conflict, forward | *(none)*; rejected: {subject} fought in {object}. [nli] \| {subject} participated in {object}. [nli] \| … | `fix`: `{subject} took part in {object}. \| {subject} fought in {object}.` ("fought" misses non-combatants such as the 1st example, Francine Agazarian, an agent; "took part in" covers them) |
 | 96 | P6379 has works in the collection, forward | *(none)*; rejected: {subject} has works in the collection of {object}. [nli] \| … | `fix`: `{subject} has works in the collection of {object}.` (the rejection came from the broken generic premise, §4.8) |
 | 152 | P1346 winner, forward | *(none)*; all rejected `[placeholders]` | `fix`: `{subject} was won by {object}.` Example `1970 Campeonato Paulista -> São Paulo FC`: the subject is the **competition**, so the sentence must start with it |
 
@@ -261,6 +273,29 @@ The sheet is copied into the bank's run folder on `sol` and imported:
   number and writes **nothing**. Fix the sheet and import again; importing twice is safe.
 - The **reviewed coverage** (the share of the usage run's instances whose row was reviewed) is written to the bank's
   `manifest.json`. Phase 2 is complete at ≥ 99%.
+
+### 8.1 Top-up: templates the review removed (2026-12-08)
+Phase 3 round 1 showed that the old rule "too specific is wrong" removed useful templates (§5, tests 2–3). The sheet
+`template-bank/full-v1/removed_review.csv` lists every generated template that a `fix` or `generic` decision removed
+(189 templates in 126 rows), one per line. Decide each one again with the corrected rule, **without looking at gold-set
+scores**:
+
+| Column | Meaning |
+|---|---|
+| `row`, `property_id`, `label`, `description`, `direction`, `examples` | as in `review_sheet.csv` (§4) |
+| `removed_template` | the template in question |
+| `templates_now` | the row's templates after your review; a kept template is added to these |
+| `original_note` | your note from the review |
+| `suggestion`, `suggestion_reason` | Claude's reading under the corrected rule; only a suggestion |
+| `decision` | **yours:** `keep` (it implies the property) or `drop` (it can be true without the property, or makes no sense) |
+| `note` | optional |
+
+Every line needs a decision. Then:
+
+    relief templates merge-removed --sheet template-bank/full-v1/review_sheet.csv --removed template-bank/full-v1/removed_review.csv
+
+adds the kept templates to `corrected_templates` (a `generic` row becomes `fix`), and the sheet is imported again with
+`apply-review` as above.
 
 ## 9. Questions and answers
 **Does `cumulative_share` say how often a property occurs in the database? Is 0.0804 "8 of 100 properties"?**

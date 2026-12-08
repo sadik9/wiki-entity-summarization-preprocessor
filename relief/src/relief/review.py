@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import csv
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from relief.template_checks import CHECK_COLUMNS, read_bank
@@ -73,6 +73,58 @@ def apply_template_review(bank_rows: list[dict], sheet: list[dict]) -> tuple[lis
                         "rank": rank, "template": t, "source": "reviewed", "format_ok": True, "format_issue": "",
                         "reviewed": True, "usable": True})
     return out, problems, set(decided)
+
+
+REMOVED_COLUMNS = ["row", "property_id", "label", "description", "direction", "examples", "removed_template",
+                   "templates_now", "original_note", "suggestion", "suggestion_reason", "decision", "note"]
+
+
+def removed_rows(sheet: list[dict]) -> list[dict]:
+    """Top-up review (2026-12-08): every generated template that a fix/generic decision removed, one row each, for a
+    keep/drop decision under the corrected rule (docs/template-review-guidelines.md §5, tests 2-3)."""
+    out = []
+    for row in sheet:
+        if row.get("decision", "").lower() not in ("fix", "generic"):
+            continue
+        before = [t.strip() for t in row["usable_templates"].split("|") if t.strip()]
+        now = [t.strip() for t in row.get("corrected_templates", "").split("|") if t.strip()]
+        for template in before:
+            if template not in now:
+                out.append({"row": len(out) + 1, "property_id": row["property_id"], "label": row["label"],
+                            "description": row["description"], "direction": row["direction"],
+                            "examples": row["examples"], "removed_template": template,
+                            "templates_now": " | ".join(now) or "(generic sentence only)",
+                            "original_note": row.get("note", ""), "suggestion": "", "suggestion_reason": "",
+                            "decision": "", "note": ""})
+    return out
+
+
+def merge_removed(sheet: list[dict], removed: list[dict]) -> tuple[list[dict], list[str], int]:
+    """Templates marked `keep` go back into their row's corrected_templates (a `generic` row becomes `fix`).
+    Returns the new sheet, problems (unknown decision, undecided row, format error) and the number restored."""
+    problems, keep = [], defaultdict(list)
+    for n, r in enumerate(removed, 2):
+        decision = r.get("decision", "").lower()
+        if decision not in ("keep", "drop"):
+            problems.append(f"removed_review.csv line {n} ({r['property_id']} {r['direction']}): "
+                            f"decision must be keep or drop, not {decision!r}")
+        elif decision == "keep":
+            issue = format_issue(r["removed_template"], r["direction"])
+            if issue:
+                problems.append(f"removed_review.csv line {n}: {r['removed_template']!r} fails the format check ({issue})")
+            keep[(r["property_id"], r["direction"])].append(r["removed_template"])
+    out, restored = [], 0
+    for row in sheet:
+        row = dict(row)
+        extra = keep.get((row["property_id"], row["direction"]), [])
+        if extra:
+            now = [t.strip() for t in row.get("corrected_templates", "").split("|") if t.strip()]
+            added = [t for t in extra if t not in now]
+            restored += len(added)
+            row["corrected_templates"] = " | ".join(now + added)
+            row["decision"] = "fix"
+        out.append(row)
+    return out, problems, restored
 
 
 def apply_review(bank: Path, instances: list[dict]) -> dict:

@@ -122,6 +122,42 @@ def _evaluate(args, settings: Settings) -> int:
     return 0
 
 
+def _write_sheet(path, rows: list[dict], columns: list[str]) -> None:
+    import csv
+
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:          # BOM: Excel opens it as UTF-8
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _templates_removed_sheet(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.review import REMOVED_COLUMNS, _read_csv, removed_rows
+
+    rows = removed_rows(_read_csv(Path(args.sheet)))
+    _write_sheet(args.out, rows, REMOVED_COLUMNS)
+    print(json.dumps({"removed_templates": len(rows), "rows": len({(r["property_id"], r["direction"]) for r in rows}),
+                      "written": args.out}, indent=2))
+    return 0
+
+
+def _templates_merge_removed(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.review import _read_csv, merge_removed
+
+    sheet = _read_csv(Path(args.sheet))
+    rows, problems, restored = merge_removed(sheet, _read_csv(Path(args.removed)))
+    if problems:
+        print(json.dumps({"written": False, "problems": problems}, indent=2, ensure_ascii=False))
+        return 1
+    _write_sheet(args.sheet, rows, list(sheet[0].keys()))
+    print(json.dumps({"written": True, "restored_templates": restored}, indent=2))
+    return 0
+
+
 def _templates_apply_review(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -288,6 +324,16 @@ def build_parser() -> argparse.ArgumentParser:
     templates_review.add_argument("--usage-run", required=True)
     templates_review.add_argument("--coverage", type=float, default=0.99)
     templates_review.set_defaults(handler=_templates_review_sheet)
+    templates_removed = templates_commands.add_parser(
+        "removed-sheet", help="top-up sheet: the generated templates a review removed, for keep/drop")
+    templates_removed.add_argument("--sheet", required=True, help="reviewed review_sheet.csv")
+    templates_removed.add_argument("--out", required=True, help="removed_review.csv to write")
+    templates_removed.set_defaults(handler=_templates_removed_sheet)
+    templates_merge = templates_commands.add_parser(
+        "merge-removed", help="put the templates marked keep back into review_sheet.csv (then run apply-review)")
+    templates_merge.add_argument("--sheet", required=True, help="review_sheet.csv, updated in place")
+    templates_merge.add_argument("--removed", required=True, help="the decided removed_review.csv")
+    templates_merge.set_defaults(handler=_templates_merge_removed)
     templates_apply = templates_commands.add_parser(
         "apply-review", help="read the decisions of review_sheet.csv into the bank")
     templates_apply.add_argument("--bank", required=True)
