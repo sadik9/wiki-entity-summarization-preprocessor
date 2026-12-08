@@ -105,7 +105,7 @@ def _score(args, settings: Settings) -> int:
     with pg_connect(settings) as pg:
         manifest = score_run(pg, Path(settings.runs_dir) / args.run_id, Path(args.bank),
                              Path(args.baseline_bank) if args.baseline_bank else None, args.model,
-                             settings.git_commit, settings.device, args.batch_size)
+                             settings.git_commit, settings.device, args.batch_size, args.dtype)
     print(json.dumps(manifest, indent=2))
     return 0 if not manifest["missing_properties"] else 1
 
@@ -366,6 +366,8 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument("--baseline-bank", help="bank folder before review, for the generated-templates comparison")
     score.add_argument("--model", choices=["deberta", "roberta"], default="deberta")
     score.add_argument("--batch-size", type=int, default=64)
+    score.add_argument("--dtype", choices=["float32", "float16"], default="float32",
+                       help="float32 (default) gives the same scores on any GPU; float16 output goes to scores/<model>-float16")
     score.set_defaults(handler=_score)
 
     evaluation = commands.add_parser("evaluate", help="R7 on the gold set: τ and settings on dev, figures on test")

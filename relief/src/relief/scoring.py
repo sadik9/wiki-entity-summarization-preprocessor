@@ -80,7 +80,7 @@ def build_pairs(instances: list[dict], labels: dict, sets: dict) -> tuple[list[d
 
 
 def score_run(pg, run_dir: Path, bank: Path, baseline: Path | None, model: str, git_commit: str,
-              device: str = "auto", batch_size: int = 64) -> dict:
+              device: str = "auto", batch_size: int = 64, dtype: str = "float32") -> dict:
     with open(run_dir / "instances.jsonl", encoding="utf-8") as f:
         instances = [json.loads(line) for line in f]
     with pg.cursor() as cursor:
@@ -90,12 +90,12 @@ def score_run(pg, run_dir: Path, bank: Path, baseline: Path | None, model: str, 
     pairs, missing = build_pairs(instances, labels, sets)
 
     name, revision = MODELS[model]
-    scorer = NliScorer(name, revision, device=device)
+    scorer = NliScorer(name, revision, device=device, dtype=dtype)
     start = time.time()
     scores = scorer.score([(p["premise"], p["hypothesis"]) for p in pairs], batch_size)
     seconds = time.time() - start
 
-    out = run_dir / "scores" / model
+    out = run_dir / "scores" / (model if scorer.dtype == "float32" else f"{model}-{scorer.dtype}")
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "pairs.jsonl", "w", encoding="utf-8") as f:
         for pair, (p_e, p_n, p_c) in zip(pairs, scores):
@@ -103,7 +103,7 @@ def score_run(pg, run_dir: Path, bank: Path, baseline: Path | None, model: str, 
                                 "p_contra": round(p_c, 6)}, ensure_ascii=False) + "\n")
     import torch
     manifest = {"relief": relief.__version__, "git_commit": git_commit, "run": run_dir.name,
-                "model": name, "revision": revision, "device": scorer.device,
+                "model": name, "revision": revision, "device": scorer.device, "dtype": scorer.dtype,
                 "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
                 "bank": str(bank), "baseline_bank": str(baseline) if baseline else None,
                 "instances": len(instances), "pairs": len(pairs), "missing_properties": missing,
