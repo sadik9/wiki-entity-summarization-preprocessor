@@ -1,0 +1,129 @@
+import pytest
+
+from relief import relations
+from relief.summaries import collapse, decide_evidence, edges, template_ids
+
+REL = relations.from_rows([("P40", "inverse", "P8810"), ("P22", "subproperty_of", "P8810"), ("P26", "symmetric", ""),
+                           ("P3373", "subproperty_of", "P1038"), ("P1038", "symmetric", "")], "test")
+
+
+def inst(s, p, o, unit="s1", root="Q1"):
+    return {"root": root, "subject": s, "predicate": p, "object": o, "unit": unit, "root_is_subject": s == root,
+            "evidence_type": "prose", "evidence": "x", "mention": "m", "mention_source": "link",
+            "mention_rule": "link", "naming": False}
+
+
+def pair(i, template, p_entail, sets=("reviewed",)):
+    return {**{k: i[k] for k in ("root", "subject", "predicate", "object", "unit")}, "template": template,
+            "sets": list(sets), "p_entail": p_entail, "p_neutral": 0.0, "p_contra": 1 - p_entail}
+
+
+def edge(s, p, o, score, root="Q1"):
+    return {"root": root, "subject": s, "predicate": p, "object": o, "score": score, "collapsed_from": "",
+            "best_per_pair": False}
+
+
+def test_relations_inverse_is_mutual_and_symmetric_needs_same_property():
+    assert REL.same_fact("P22", "P40") and REL.same_fact("P40", "P22")
+    assert REL.same_fact("P26", "P26") and not REL.same_fact("P26", "P451")
+    assert not REL.same_fact("P22", "P22")
+    assert REL.same_fact("P8810", "P40") and not REL.same_fact("P22", "P8810")  # father ⊂ parent; parent inverse child
+    assert not REL.same_fact("P3373", "P1038")                                  # symmetry is not inherited
+    deep = relations.from_rows([("P361", "inverse", "P527"), ("P9001", "subproperty_of", "P9002"),
+                                ("P9002", "subproperty_of", "P361")], "test")
+    assert deep.same_fact("P9002", "P527") and not deep.same_fact("P9001", "P527")       # one level of subproperty only
+
+
+def test_evidence_score_is_the_mean_over_the_set_and_tau_decides():
+    a, b = inst("Q1", "P19", "Q5"), inst("Q1", "P19", "Q5", unit="ib:infobox person|birth_place")
+    pairs = [pair(a, "t1", 0.9), pair(a, "t2", 0.5), pair(a, "g", 0.1, sets=("generated",)),
+             pair(b, "t1", 0.7), pair(b, "t2", 0.6)]
+    ids = {("P19", "forward", "t1"): "P19:forward:r1", ("P19", "forward", "t2"): "P19:forward:r2"}
+    evidence = decide_evidence([a, b, a], pairs, ids, "reviewed", "mean", 0.63)
+    assert [(round(e["score"], 3), e["accepted"], e["template_id"]) for e in evidence] == [
+        (0.7, True, "P19:forward:r1"), (0.65, True, "P19:forward:r1")]           # the duplicate instance counts once
+    best = edges(evidence)
+    assert len(best) == 1 and round(best[0]["score"], 3) == 0.7 and best[0]["unit"] == "s1"
+
+
+def test_collapse_keeps_the_root_as_subject_copy():
+    kept = collapse([edge("Q1", "P40", "Q2", 0.9), edge("Q2", "P22", "Q1", 0.95),   # child / father: one fact
+                     edge("Q1", "P26", "Q3", 0.8), edge("Q3", "P26", "Q1", 0.7),    # spouse both ways
+                     edge("Q4", "P737", "Q1", 0.9), edge("Q1", "P737", "Q4", 0.9)], REL)  # not declared: both stay
+    facts = [(e["subject"], e["predicate"], e["object"], e["collapsed_from"]) for e in kept]
+    assert ("Q1", "P40", "Q2", "Q2|P22|Q1") in facts and ("Q1", "P26", "Q3", "Q3|P26|Q1") in facts
+    assert len(kept) == 4 and ("Q4", "P737", "Q1", "") in facts
+
+
+def test_best_per_pair_marks_one_edge_per_neighbour():
+    kept = collapse([edge("Q1", "P551", "Q2", 0.8), edge("Q1", "P20", "Q2", 0.9), edge("Q1", "P119", "Q2", 0.9),
+                     edge("Q1", "P19", "Q3", 0.5)], REL)
+    best = {(e["predicate"], e["object"]) for e in kept if e["best_per_pair"]}
+    assert best == {("P20", "Q2"), ("P19", "Q3")}                    # tie 0.9: the lower property id wins
+
+
+def test_template_ids_prefer_reviewed_and_cover_generic_in_both_directions():
+    rows = [{"property_id": "P19", "direction": "forward", "template": "t", "template_id": "P19:forward:1",
+             "source": "generated"},
+            {"property_id": "P19", "direction": "forward", "template": "t", "template_id": "P19:forward:r1",
+             "source": "reviewed"},
+            {"property_id": "P19", "direction": "forward", "template": "g", "template_id": "P19:generic",
+             "source": "generic"}]
+    ids = template_ids(rows)
+    assert ids[("P19", "forward", "t")] == "P19:forward:r1" and ids[("P19", "inverse", "g")] == "P19:generic"
+
+
+class FakeCursor:
+    def __init__(self, rows):
+        self.rows, self.result = rows, None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def execute(self, sql, *a):
+        self.result = [(self.rows is not None,)] if "to_regclass" in sql else (self.rows or [])
+
+    def fetchone(self):
+        return self.result[0]
+
+    def fetchall(self):
+        return self.result
+
+
+class FakePg:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def cursor(self):
+        return FakeCursor(self.rows)
+
+
+@pytest.mark.parametrize("dump, bundled, expected", [
+    ([("P22", "inverse", "P40")], True, "dump table"),
+    ([], True, "(bundled)"),                                              # an empty table does not count
+    (None, False, "(fetched now)"),
+])
+def test_source_order_dump_then_snapshot_then_fetch(tmp_path, monkeypatch, dump, bundled, expected):
+    snapshot = tmp_path / "wikidata-property-relations-2026-12-09.tsv"
+    relations.write_snapshot([("P26", "symmetric", "")], snapshot, "2026-12-09")
+    monkeypatch.setattr(relations, "bundled_snapshots", lambda: [snapshot] if bundled else [])
+    loaded = relations.load(FakePg(dump), tmp_path / "runs", fetcher=lambda ids: [("P3373", "symmetric", "")])
+    assert expected in loaded.source
+    if expected == "(fetched now)":
+        assert loaded.symmetric == {"P3373"}
+        again = relations.load(FakePg(None), tmp_path / "runs", fetcher=lambda ids: pytest.fail("fetched twice"))
+        assert "fetched now" not in again.source                          # the saved snapshot is reused
+
+
+def test_entity_rows_read_the_property_page_json():
+    def st(value, rank="normal"):
+        return {"rank": rank, "mainsnak": {"snaktype": "value", "datavalue": {"value": {"id": value}}}}
+    entity = {"id": "P22", "claims": {"P1696": [st("P40"), st("P8810", rank="deprecated")],
+                                      "P2302": [st("Q21503250"), st("Q21510862")]}}
+    entity["claims"]["P1647"] = [st("P8810")]
+    assert relations.entity_rows(entity) == [("P22", "inverse", "P40"), ("P22", "subproperty_of", "P8810"),
+                                             ("P22", "symmetric", "")]
+    assert relations.entity_rows({"id": "P19", "claims": {"P2302": [st("Q21510862", rank="deprecated")]}}) == []

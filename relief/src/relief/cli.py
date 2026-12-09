@@ -110,6 +110,45 @@ def _score(args, settings: Settings) -> int:
     return 0 if not manifest["missing_properties"] else 1
 
 
+def _properties_relations(args, settings: Settings) -> int:
+    import time
+    from pathlib import Path
+
+    from relief import relations
+    from relief.db import pg_connect
+
+    if args.fetch:
+        if not args.out:
+            print("--fetch needs --out", file=sys.stderr)
+            return 2
+        rows = relations.fetch()
+        relations.write_snapshot(rows, Path(args.out), time.strftime("%Y-%m-%d", time.gmtime()))
+        loaded = relations.from_rows(rows, args.out)
+        print(json.dumps({"written": args.out, "rows": len(set(rows))}, indent=2))
+    else:
+        with pg_connect(settings) as pg:
+            loaded = relations.load(pg, settings.runs_dir)
+        print(json.dumps({"source": loaded.source}, indent=2))
+    print(json.dumps({"inverse_properties": len(loaded.inverse), "symmetric_properties": len(loaded.symmetric)},
+                     indent=2))
+    return 0
+
+
+def _summarise(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief import relations
+    from relief.db import pg_connect
+    from relief.summaries import summarise
+
+    with pg_connect(settings) as pg:
+        loaded = relations.load(pg, settings.runs_dir)
+        result = summarise(pg, Path(settings.runs_dir) / args.run_id, Path(args.bank), loaded, settings.git_commit,
+                           model=args.model, tau=args.tau, aggregation=args.aggregation, write_db=not args.no_db)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _evaluate(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -305,6 +344,11 @@ def build_parser() -> argparse.ArgumentParser:
     properties_build.add_argument("--max-ranges", type=int, help="only the first N of the 1,000 ranges (smoke test)")
     properties_build.add_argument("--seed", type=int, default=2026)
     properties_build.set_defaults(handler=_properties_build)
+    properties_relations = properties_commands.add_parser(
+        "relations", help="inverse/symmetric properties for the R7 collapse: which source is used, or --fetch a snapshot")
+    properties_relations.add_argument("--fetch", action="store_true", help="query Wikidata and write a new snapshot")
+    properties_relations.add_argument("--out", help="snapshot file to write with --fetch")
+    properties_relations.set_defaults(handler=_properties_relations)
 
     templates = commands.add_parser("templates", help="template bank for the NLI hypotheses")
     templates_commands = templates.add_subparsers(dest="templates_command", required=True)
@@ -365,6 +409,14 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument("--bank", required=True, help="reviewed template bank folder (bank.tsv)")
     score.add_argument("--baseline-bank", help="bank folder before review, for the generated-templates comparison")
     score.add_argument("--model", choices=["deberta", "roberta"], default="deberta")
+    summarise = commands.add_parser("summarise", help="R7-R8: decide and store the ground truth of a scored run")
+    summarise.add_argument("--run-id", required=True)
+    summarise.add_argument("--bank", required=True, help="bank folder the run was scored with (template ids)")
+    summarise.add_argument("--model", choices=["roberta", "deberta"], default="roberta")
+    summarise.add_argument("--tau", type=float, default=0.63)
+    summarise.add_argument("--aggregation", choices=["mean", "max"], default="mean")
+    summarise.add_argument("--no-db", action="store_true", help="only write <run>/summaries/, not the tables")
+    summarise.set_defaults(handler=_summarise)
     score.add_argument("--batch-size", type=int, default=64)
     score.add_argument("--dtype", choices=["float32", "float16"], default="float32",
                        help="float32 (default) gives the same scores on any GPU; float16 output goes to scores/<model>-float16")
