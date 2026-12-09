@@ -22,6 +22,7 @@ COPY relief/pyproject.toml ./
 COPY relief/src ./src
 COPY relief/tests ./tests
 COPY relief/pilot ./pilot
+COPY relief/seeds ./seeds
 # --no-build-isolation: build with the setuptools already installed above, no second download
 RUN pip install --no-deps --no-build-isolation -e .
 

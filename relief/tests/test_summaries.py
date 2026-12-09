@@ -127,3 +127,30 @@ def test_entity_rows_read_the_property_page_json():
     assert relations.entity_rows(entity) == [("P22", "inverse", "P40"), ("P22", "subproperty_of", "P8810"),
                                              ("P22", "symmetric", "")]
     assert relations.entity_rows({"id": "P19", "claims": {"P2302": [st("Q21510862", rank="deprecated")]}}) == []
+
+
+def test_stats_counts_collapsed_twins_as_covered_and_reports_per_set():
+    from relief.stats import aggregate, per_root
+    instances = [{"root": "Q1", "subject": "Q2", "predicate": "P22", "object": "Q1", "in_original_gt": True},
+                 {"root": "Q1", "subject": "Q1", "predicate": "P19", "object": "Q5", "in_original_gt": True}]
+    reports = [{"root": "Q1", "label": "A", "original_gt_without_evidence": [["Q1", "P27", "Q6"]]},
+               {"root": "Q9", "error": "no English Wikipedia article in the database"}]
+    summaries = [{"root": "Q1", "subject": "Q1", "predicate": "P40", "object": "Q2", "collapsed_from": "Q2|P22|Q1",
+                  "best_per_pair": "True"},
+                 {"root": "Q1", "subject": "Q1", "predicate": "P106", "object": "Q7", "collapsed_from": "",
+                  "best_per_pair": "True"}]
+    rows = per_root(instances, reports, summaries, {"Q1": ["WikiPro"], "Q9": ["WikiPro", "WikiCinema"]})
+    q1 = rows[0]
+    assert (q1["relief"], q1["original"], q1["original_with_evidence"], q1["original_in_relief"]) == (2, 3, 2, 1)
+    agg = aggregate(rows)
+    assert agg["roots"] == 2 and agg["roots_without_article"] == 1 and agg["original_in_relief"] == round(1 / 3, 4)
+    assert dict(agg["top_predicates_only_original"]) == {"P19": 1, "P27": 1}
+
+
+def test_reviewed_coverage_lists_the_most_used_unreviewed_rows():
+    from relief.review import reviewed_coverage
+    bank = [{"property_id": "P19", "direction": "forward", "source": "generated", "reviewed": "True"},
+            {"property_id": "P20", "direction": "forward", "source": "generic", "reviewed": "True"}]
+    inst = [{"predicate": "P19", "root_is_subject": True}] * 3 + [{"predicate": "P20", "root_is_subject": True}]
+    result = reviewed_coverage(bank, inst)
+    assert result["reviewed_coverage"] == 0.75 and result["unreviewed_top"][0]["property_id"] == "P20"

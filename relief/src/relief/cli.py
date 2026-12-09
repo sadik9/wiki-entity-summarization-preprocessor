@@ -207,6 +207,27 @@ def _templates_apply_review(args, settings: Settings) -> int:
     return 0 if result["written"] else 1
 
 
+def _templates_coverage(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.review import reviewed_coverage
+    from relief.template_checks import read_bank
+
+    result = reviewed_coverage(read_bank(Path(args.bank)), _read_instances(settings, args.run_id))
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def _stats(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.stats import seed_set_stats
+
+    result = seed_set_stats(Path(settings.runs_dir) / args.run_id, Path(args.seeds))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _templates_review_sheet(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -383,6 +404,16 @@ def build_parser() -> argparse.ArgumentParser:
     templates_apply.add_argument("--bank", required=True)
     templates_apply.add_argument("--usage-run", required=True, help="for the reviewed coverage")
     templates_apply.set_defaults(handler=_templates_apply_review)
+    templates_coverage = templates_commands.add_parser(
+        "coverage", help="reviewed-template share of a run's instances, and the most used unreviewed rows")
+    templates_coverage.add_argument("--bank", required=True)
+    templates_coverage.add_argument("--run-id", required=True)
+    templates_coverage.set_defaults(handler=_templates_coverage)
+
+    stats = commands.add_parser("stats", help="RELIEF summaries vs the original SUMMARY edges, per root and seed set")
+    stats.add_argument("--run-id", required=True, help="a summarised run")
+    stats.add_argument("--seeds", default="seeds/wikies_seeds.csv", help="CSV with qid and seed_sets columns")
+    stats.set_defaults(handler=_stats)
 
     infobox = commands.add_parser("infobox-stats", help="infobox field statistic (diagnostic; relief_infobox_* tables)")
     infobox_commands = infobox.add_subparsers(dest="infobox_command", required=True)

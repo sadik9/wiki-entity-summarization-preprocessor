@@ -127,6 +127,21 @@ def merge_removed(sheet: list[dict], removed: list[dict]) -> tuple[list[dict], l
     return out, problems, restored
 
 
+def reviewed_coverage(bank_rows: list[dict], instances: list[dict], top: int = 25) -> dict:
+    """Share of a run's instances whose (property, direction) row was reviewed, and the most used unreviewed rows:
+    the top-up review list for new seeds (plan: reviewed share >= 99%)."""
+    reviewed = {(r["property_id"], r["direction"]) for r in bank_rows
+                if r["source"] != "generic" and str(r.get("reviewed")) == "True"}
+    usage = Counter((i["predicate"], "forward" if i["root_is_subject"] else "inverse") for i in instances)
+    total = sum(usage.values()) or 1
+    missing = sorted(((n, k) for k, n in usage.items() if k not in reviewed), reverse=True)
+    return {"instances": sum(usage.values()), "directions": len(usage),
+            "reviewed_coverage": round(sum(n for k, n in usage.items() if k in reviewed) / total, 4),
+            "unreviewed_directions": len(missing),
+            "unreviewed_top": [{"property_id": k[0], "direction": k[1], "instances": n,
+                                "share": round(n / total, 4)} for n, k in missing[:top]]}
+
+
 def apply_review(bank: Path, instances: list[dict]) -> dict:
     usage = Counter((i["predicate"], "forward" if i["root_is_subject"] else "inverse") for i in instances)
     rows, problems, keys = apply_template_review(read_bank(bank), _read_csv(bank / "review_sheet.csv"))
