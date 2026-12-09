@@ -1,0 +1,39 @@
+{
+  "dataset": "WikiProFem-s-test",
+  "seconds": 0.2,
+  "nodes_before": 13642,
+  "edges_before": 18567,
+  "roots_before": 70,
+  "wikes_summaries": 1387,
+  "wikes_published": 1387,
+  "wikes_recovered": 0,
+  "wikes_published_not_in_neo4j": 0,
+  "wikes_not_an_edge": 0,
+  "roots": 68,
+  "roots_dropped": 2,
+  "dropped": [
+    "Q152472",
+    "Q439129"
+  ],
+  "relief_summaries": 1986,
+  "relief_ground_truth": 1986,
+  "relief_best_per_pair": 1845,
+  "placed_on_summary": 1774,
+  "placed_on_twin": 19,
+  "added_edges": 193,
+  "added_nodes": 43,
+  "shared_triples": 0,
+  "nodes": 13685,
+  "edges": 18760,
+  "components_before": 1,
+  "components": 1,
+  "predicates_added": [
+    "P8032"
+  ],
+  "nodes_without_label": 0,
+  "check_a_every_summary_is_an_edge": true,
+  "check_b_min_summaries": true,
+  "check_b_ground_truth_equals_relief": true,
+  "check_d_components_not_grown": true,
+  "check_g_wikes_equals_neo4j": true
+}

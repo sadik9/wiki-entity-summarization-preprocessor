@@ -1,0 +1,42 @@
+{
+  "dataset": "WikiLitArt-s",
+  "seconds": 1.5,
+  "nodes_before": 85346,
+  "edges_before": 136950,
+  "roots_before": 494,
+  "wikes_summaries": 10442,
+  "wikes_published": 10416,
+  "wikes_recovered": 26,
+  "wikes_published_not_in_neo4j": 0,
+  "wikes_not_an_edge": 0,
+  "roots": 490,
+  "roots_dropped": 4,
+  "dropped": [
+    "Q163366",
+    "Q192062",
+    "Q47551",
+    "Q7349"
+  ],
+  "relief_summaries": 15376,
+  "relief_ground_truth": 15376,
+  "relief_best_per_pair": 13993,
+  "placed_on_summary": 11183,
+  "placed_on_twin": 701,
+  "added_edges": 3492,
+  "added_nodes": 650,
+  "shared_triples": 15,
+  "nodes": 85996,
+  "edges": 140442,
+  "components_before": 1,
+  "components": 1,
+  "predicates_added": [
+    "P2358",
+    "P3150"
+  ],
+  "nodes_without_label": 0,
+  "check_a_every_summary_is_an_edge": true,
+  "check_b_min_summaries": true,
+  "check_b_ground_truth_equals_relief": true,
+  "check_d_components_not_grown": true,
+  "check_g_wikes_equals_neo4j": true
+}

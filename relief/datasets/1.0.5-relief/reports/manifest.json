@@ -1,0 +1,10 @@
+{
+  "version": "1.0.5-relief",
+  "created_at": "2026-12-09T12:30:37+00:00",
+  "relief_run": "seeds-v1",
+  "min_summaries": 10,
+  "generator_commit": "d9d3269",
+  "source": "/home/sadik/.wikes_data/1.0.5",
+  "files": 48,
+  "checks_passed": true
+}

@@ -1,0 +1,38 @@
+{
+  "dataset": "WikiCinema-m-val",
+  "seconds": 0.4,
+  "nodes_before": 19674,
+  "edges_before": 30152,
+  "roots_before": 73,
+  "wikes_summaries": 1651,
+  "wikes_published": 1650,
+  "wikes_recovered": 1,
+  "wikes_published_not_in_neo4j": 0,
+  "wikes_not_an_edge": 0,
+  "roots": 72,
+  "roots_dropped": 1,
+  "dropped": [
+    "Q152272"
+  ],
+  "relief_summaries": 2350,
+  "relief_ground_truth": 2350,
+  "relief_best_per_pair": 2140,
+  "placed_on_summary": 2163,
+  "placed_on_twin": 33,
+  "added_edges": 154,
+  "added_nodes": 29,
+  "shared_triples": 1,
+  "nodes": 19703,
+  "edges": 30306,
+  "components_before": 1,
+  "components": 1,
+  "predicates_added": [
+    "P1299"
+  ],
+  "nodes_without_label": 0,
+  "check_a_every_summary_is_an_edge": true,
+  "check_b_min_summaries": true,
+  "check_b_ground_truth_equals_relief": true,
+  "check_d_components_not_grown": true,
+  "check_g_wikes_equals_neo4j": true
+}
