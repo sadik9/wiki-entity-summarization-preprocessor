@@ -1,0 +1,85 @@
+{object} authored {subject}.
+{object} captained {subject}.
+{object} chaired {subject}.
+{object} collaborated professionally with {subject}.
+{object} created the work that {subject} is based on.
+{object} discovered or invented {subject}.
+{object} hosted {subject}.
+{object} inspired the name of {subject}.
+{object} owned {subject}.
+{object} participated in {subject}.
+{object} presented {subject}.
+{object} served as the head of government of {subject}.
+{object} served as the head of state of {subject}.
+{object} was a business or sports partner of {subject}.
+{object} was a candidate in {subject}.
+{object} was a successful candidate in {subject}.
+{object} was associated with {subject}.
+{object} was in a relationship with {subject}.
+{object} was listed in the general classification of {subject}.
+{object} was listed in the mountains classification of {subject}.
+{object} was listed in the points classification of {subject}.
+{object} was married to {subject}.
+{object} was part of {subject}.
+{object} was ranked in the combination classification of {subject}.
+{object} was ranked in the general classification of {subject}.
+{object} was ranked in the mountains classification of {subject}.
+{object} was ranked in the points classification of {subject}.
+{object} was taught by {subject}.
+{object} was the captain of {subject}.
+{object} was the chairperson of {subject}.
+{object} was the head of government of {subject}.
+{object} was the head of state of {subject}.
+{object} was the owner of {subject}.
+{object} was the winner of {subject}.
+{subject} belonged to the military branch {object}.
+{subject} belonged to {object}.
+{subject} collaborated professionally with {object}.
+{subject} competed for {object}.
+{subject} competed in the discipline of {object}.
+{subject} competed in {object}.
+{subject} earned the degree of {object}.
+{subject} had an allegiance to {object}.
+{subject} had the medical condition {object}.
+{subject} had the political ideology of {object}.
+{subject} had {object} as its head coach.
+{subject} lived in {object}.
+{subject} owned {object}.
+{subject} participated in {object}.
+{subject} played as a {object}.
+{subject} played for {object}.
+{subject} played the {object}.
+{subject} represented {object} in sports.
+{subject} served as {object}.
+{subject} served {object}.
+{subject} studied at {object}.
+{subject} used {object} as a language.
+{subject} was a business or sports partner of {object}.
+{subject} was a citizen of {object}.
+{subject} was a member of {object}.
+{subject} was affiliated with {object}.
+{subject} was associated with the significant event {object}.
+{subject} was associated with the sport of {object}.
+{subject} was associated with the {object} movement.
+{subject} was associated with {object}.
+{subject} was buried at {object}.
+{subject} was coached by {object}.
+{subject} was detained in {object}.
+{subject} was employed by {object}.
+{subject} was formed in {object}.
+{subject} was in a relationship with {object}.
+{subject} was married to {object}.
+{subject} was part of {object}.
+{subject} was released on {object}.
+{subject} was signed to {object}.
+{subject} was sponsored by {object}.
+{subject} was the owner of {object}.
+{subject} worked as a {object}.
+{subject} worked for {object}.
+{subject} worked in the field of {object}.
+{subject} worked in {object}.
+{subject}'s father was {object}.
+{subject}'s mother was {object}.
+{subject}'s playing hand was {object}.
+{subject}'s record label was {object}.
+{subject}'s religion or worldview was {object}.

@@ -1,0 +1,34 @@
+{
+  "gold_items": 1029,
+  "dev": 618,
+  "test": 411,
+  "precision_target": 0.9,
+  "settings": 32,
+  "without_tau": 0,
+  "past_tense_templates": 85,
+  "best_on_dev": {
+    "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "templates": "reviewed",
+    "aggregation": "max",
+    "guard": "none",
+    "tau": 0.97864,
+    "dev_precision": 0.9011,
+    "dev_recall": 0.9583,
+    "dev_f1": 0.9289,
+    "test_precision": 0.8876,
+    "test_recall": 0.9366,
+    "test_f1": 0.9115,
+    "test_precision_ci95": [
+      0.8511,
+      0.9199
+    ],
+    "test_recall_ci95": [
+      0.9099,
+      0.9624
+    ],
+    "test_f1_ci95": [
+      0.8871,
+      0.9326
+    ]
+  }
+}
