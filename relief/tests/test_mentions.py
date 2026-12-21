@@ -30,6 +30,23 @@ def test_label_and_title_spellings_both_survive():
     assert surfaces("Guitar was his instrument", idx) == ["Guitar"]
 
 
+def test_equally_frequent_link_texts_are_chosen_the_same_way_in_every_run():
+    # regression (vital3-v1b): the order the database returned decided which texts made the cut
+    texts = [(f"text {i:03}", 5) for i in range(80)] + [("frequent", 9)]
+    chosen = [set(index({"Q30": order}).surfaces) for order in (texts, texts[::-1])]
+    assert chosen[0] == chosen[1]
+    assert "frequent" in chosen[0] and "text 000" in chosen[0] and "text 079" not in chosen[0]
+
+
+def test_anchor_query_breaks_ties_by_text():
+    from relief.candidates import KnowledgeBase
+    asked = []
+    kb = KnowledgeBase(None, None)
+    kb._query = lambda sql, values: asked.append(sql) or []
+    kb.anchors_for(["Q30"])
+    assert 'ORDER BY n DESC, surface COLLATE "C"' in asked[0]
+
+
 def test_root_without_usable_neighbour_names_matches_nothing():
     # regression (usage-v1, root 1462): every neighbour name too short or a stop surface -> empty automaton
     idx = build_alias_index(ROOT, {"Q1": Entity("Q1", "UK", None, set(), None)}, {}, {})

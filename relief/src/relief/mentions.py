@@ -120,7 +120,8 @@ def build_alias_index(root: Entity, neighbours: dict[str, Entity], anchors: dict
             candidates.append((strip_disambiguation(entity.article_title), "title"))
         candidates += [(strip_disambiguation(t), "redirect") for t in entity.redirect_titles
                        if strip_disambiguation(t) in confirmed]
-        top = sorted(confirmed.items(), key=lambda x: -x[1])[:max_anchor_surfaces]
+        # the text decides between equally frequent ones, never the order the database returned them in
+        top = sorted(confirmed.items(), key=lambda x: (-x[1], x[0]))[:max_anchor_surfaces]
         candidates += [(s, "anchor") for s, n in top
                        if n >= min_anchor and n / max(anchor_totals.get(s, n), 1) >= min_share]
         for surface, source in candidates:

@@ -6,6 +6,7 @@ RElation extraction via LexIcal-matching and Entailment-based Filtering: a new g
 - What counts as ground truth: [`docs/ground-truth-policy.md`](docs/ground-truth-policy.md)
 - Gold-set labelling: [`docs/annotation-guidelines.md`](docs/annotation-guidelines.md)
 - Template-bank review: [`docs/template-review-guidelines.md`](docs/template-review-guidelines.md)
+- What changed in the code since the published ground truth, and its effect (3 of 39,154 facts): [`docs/rebuilding-the-ground-truth.md`](docs/rebuilding-the-ground-truth.md)
 
 ## Running it (Docker)
 RELIEF runs as the `relief` service of this repository's `compose.yaml`, next to Postgres and Neo4j, with GPU access.
@@ -75,7 +76,7 @@ relief check          # reads the repository's .env; DB_HOST/NEO4J_HOST=localhos
 | `src/relief/nli.py`, `template_checks.py`, `review.py` | Phase 2: NLI checks, review sheet, review import |
 | `src/relief/{scoring,evaluate,summaries,relations,stats}.py` | Phases 3–4: NLI scores, τ on the gold set, ground truth, statistics |
 | `src/relief/seed_check.py`, `seeds.py` | Phase 7: is a new seed set usable, seed files from titles |
-| `docs/` | ground-truth policy, annotation guidelines, template-review guidelines |
+| `docs/` | ground-truth policy, annotation guidelines, template-review guidelines, effect of later code changes on the published ground truth |
 | `pilot/` | pilot seeds and gold-set annotation sheets (one folder per sample) |
 | `template-bank/` | template-bank review sheets (one folder per bank, e.g. `full-v1`) |
 | `seeds/` | seed files (`wikies_seeds.csv`) and the titles of the Phase 7 seed set (`vital3_titles.csv`) |

@@ -137,11 +137,12 @@ class KnowledgeBase:
             return dict(cursor.fetchall())
 
     def anchors_for(self, qids, per_entity: int = 200) -> dict[str, list[tuple[str, int]]]:
-        """qid -> its most frequent link texts [(surface, n)]."""
+        """qid -> its most frequent link texts [(surface, n)]; equally frequent ones in alphabetical order, so that the
+        cut at per_entity is the same in every run (docs/rebuilding-the-ground-truth.md)."""
         result: dict[str, list[tuple[str, int]]] = {}
         for qid, surface, n in self._query(
                 "SELECT wikidata_id, surface, n FROM (SELECT wikidata_id, surface, n, row_number() OVER "
-                f"(PARTITION BY wikidata_id ORDER BY n DESC) AS rank FROM relief_anchors WHERE wikidata_id = ANY(%s)) t "
+                f"(PARTITION BY wikidata_id ORDER BY n DESC, surface COLLATE \"C\") AS rank FROM relief_anchors WHERE wikidata_id = ANY(%s)) t "
                 f"WHERE rank <= {int(per_entity)}", qids):
             result.setdefault(qid, []).append((surface, n))
         return result
