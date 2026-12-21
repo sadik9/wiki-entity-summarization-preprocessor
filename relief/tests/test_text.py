@@ -113,6 +113,12 @@ def test_flag_templates_link_their_country():
     assert text == "Great Britain" and links[0].target == "Great_Britain"
 
 
+def test_infobox_footnotes_are_no_evidence():
+    code = prepare("{{Infobox country|currency=[[Euro]]|footnote_a=Before 2002, the [[Italian lira]].|footnotes=[[X]]"
+                   "|footnote2=[[Y]]|sovereignty_note=from the [[United Kingdom]]}}\nText.")
+    assert [f.param for f in code.infobox] == ["currency", "sovereignty_note"]
+
+
 def test_image_flag_map_and_caption_fields_are_no_evidence():
     from relief.text import is_image_field
 

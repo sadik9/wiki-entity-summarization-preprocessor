@@ -66,6 +66,14 @@ IMAGE_FIELD = re.compile(
 NOT_IMAGE = re.compile(r"_(format|editors?|artists?|leaders?|directors?)$")
 
 
+# footnotes of the infobox: footnote_a, footnotes2 (a sovereignty_note or dst_note is shown in the box itself)
+FOOTNOTE_FIELD = re.compile(r"^footnotes?(_|\d|$)")
+
+
+def is_footnote_field(key: str) -> bool:
+    return bool(FOOTNOTE_FIELD.search(key))
+
+
 def is_image_field(key: str) -> bool:
     return key in INFOBOX_SKIP_FIELDS or bool(IMAGE_FIELD.search(key) and not NOT_IMAGE.search(key))
 
@@ -309,7 +317,7 @@ def _infobox_fields(template: Template) -> list[InfoboxField]:
             fields.extend(_infobox_fields(child))
         # display-only fields: e.g. embed_title = "Military service", branch_label = "Branch"
         layout = key == "embed_title" or (key.endswith("_label") and key != "label")
-        if is_image_field(key) or layout or nested or not param.showkey:
+        if is_image_field(key) or is_footnote_field(key) or layout or nested or not param.showkey:
             continue
         items = []
         for item_code in _field_items(param.value):

@@ -1,0 +1,888 @@
+qid,name,seed_sets,categories
+Q309,History,Vital3,History
+Q200325,Human_history,Vital3,History
+Q8432,Civilization,Vital3,History
+Q23498,Archaeology,Vital3,History
+Q149813,History_of_Africa,Vital3,History
+Q627531,History_of_Asia,Vital3,History
+Q831198,History_of_East_Asia,Vital3,History
+Q133136,History_of_India,Vital3,History
+Q51615,History_of_the_Middle_East,Vital3,History
+Q7787,History_of_Europe,Vital3,History
+Q149527,History_of_North_America,Vital3,History
+Q149509,History_of_Oceania,Vital3,History
+Q912852,History_of_South_America,Vital3,History
+Q201486,History_of_science,Vital3,History
+Q50641,History_of_art,Vital3,History
+Q952080,History_of_agriculture,Vital3,History
+Q8180985,History_of_architecture,Vital3,History
+Q107478,History_of_film,Vital3,History
+Q6497044,History_of_literature,Vital3,History
+Q185264,History_of_mathematics,Vital3,History
+Q380274,History_of_medicine,Vital3,History
+Q846047,History_of_music,Vital3,History
+Q465352,History_of_technology,Vital3,History
+Q192781,Military_history,Vital3,History
+Q11756,Prehistory,Vital3,History
+Q11759,Stone_Age,Vital3,History
+Q858288,Early_human_migrations,Vital3,History
+Q180548,Neolithic_Revolution,Vital3,History
+Q41493,Ancient_history,Vital3,History
+Q11761,Bronze_Age,Vital3,History
+Q11768,Ancient_Egypt,Vital3,History
+Q42534,Indus_Valley_Civilisation,Vital3,History
+Q11767,Mesopotamia,Vital3,History
+Q35355,Sumer,Vital3,History
+Q41642,Phoenicia,Vital3,History
+Q11764,Iron_Age,Vital3,History
+Q11772,Ancient_Greece,Vital3,History
+Q1747689,Ancient_Rome,Vital3,History
+Q389688,Achaemenid_Empire,Vital3,History
+Q11774,Gupta_Empire,Vital3,History
+Q7209,Han_dynasty,Vital3,History
+Q36288,Silk_Road,Vital3,History
+Q202390,Pre-Columbian_era,Vital3,History
+Q3122657,Andean_civilizations,Vital3,History
+Q13703,Mesoamerica,Vital3,History
+Q28567,Maya_civilization,Vital3,History
+Q7234117,Post-classical_history,Vital3,History
+Q12542,Aztecs,Vital3,History
+Q28573,Inca_Empire,Vital3,History
+Q745799,Islamic_Golden_Age,Vital3,History
+Q12554,Middle_Ages,Vital3,History
+Q42005,Black_Death,Vital3,History
+Q12544,Byzantine_Empire,Vital3,History
+Q12546,Crusades,Vital3,History
+Q12548,Holy_Roman_Empire,Vital3,History
+Q213649,Viking_Age,Vital3,History
+Q12557,Mongol_Empire,Vital3,History
+Q12560,Ottoman_Empire,Vital3,History
+Q9683,Tang_dynasty,Vital3,History
+Q5308718,Early_modern_period,Vital3,History
+Q4692,Renaissance,Vital3,History
+Q133641,Age_of_Discovery,Vital3,History
+Q184716,European_colonization_of_the_Americas,Vital3,History
+Q3234208,Western_imperialism_in_Asia,Vital3,History
+Q80702,Spanish_Empire,Vital3,History
+Q12562,Reformation,Vital3,History
+Q33296,Mughal_Empire,Vital3,History
+Q214078,Scientific_Revolution,Vital3,History
+Q12539,Age_of_Enlightenment,Vital3,History
+Q6495391,Late_modern_period,Vital3,History
+Q8680,British_Empire,Vital3,History
+Q192769,American_Revolution,Vital3,History
+Q6534,French_Revolution,Vital3,History
+Q2269,Industrial_Revolution,Vital3,History
+Q179848,Scramble_for_Africa,Vital3,History
+Q361,World_War_I,Vital3,History
+Q15180,Soviet_Union,Vital3,History
+Q8698,Great_Depression,Vital3,History
+Q362,World_War_II,Vital3,History
+Q186075,Contemporary_history,Vital3,History
+Q230533,Decolonization,Vital3,History
+Q8683,Cold_War,Vital3,History
+Q186050,Green_Revolution,Vital3,History
+Q956129,Information_Age,Vital3,History
+Q1071,Geography,Vital3,Geography
+Q5107,Continent,Vital3,Geography
+Q15,Africa,Vital3,Geography
+Q51,Antarctica,Vital3,Geography
+Q48,Asia,Vital3,Geography
+Q46,Europe,Vital3,Geography
+Q49,North_America,Vital3,Geography
+Q18,South_America,Vital3,Geography
+Q25322,Arctic,Vital3,Geography
+Q664609,Caribbean,Vital3,Geography
+Q7204,Middle_East,Vital3,Geography
+Q55643,Oceania,Vital3,Geography
+Q11081619,Land,Vital3,Geography
+Q8514,Desert,Vital3,Geography
+Q6583,Sahara,Vital3,Geography
+Q4421,Forest,Vital3,Geography
+Q177567,Amazon_rainforest,Vital3,Geography
+Q1006733,Grassland,Vital3,Geography
+Q23442,Island,Vital3,Geography
+Q8502,Mountain,Vital3,Geography
+Q1286,Alps,Vital3,Geography
+Q5456,Andes,Vital3,Geography
+Q5451,Himalayas,Vital3,Geography
+Q5463,Rocky_Mountains,Vital3,Geography
+Q165,Sea,Vital3,Geography
+Q788,Arctic_Ocean,Vital3,Geography
+Q97,Atlantic_Ocean,Vital3,Geography
+Q4918,Mediterranean_Sea,Vital3,Geography
+Q1239,Indian_Ocean,Vital3,Geography
+Q98,Pacific_Ocean,Vital3,Geography
+Q7343,Great_Barrier_Reef,Vital3,Geography
+Q7354,Southern_Ocean,Vital3,Geography
+Q23397,Lake,Vital3,Geography
+Q5484,Caspian_Sea,Vital3,Geography
+Q7347,Great_Lakes,Vital3,Geography
+Q5505,Lake_Victoria,Vital3,Geography
+Q4022,River,Vital3,Geography
+Q3783,Amazon_River,Vital3,Geography
+Q5089,Ganges,Vital3,Geography
+Q1497,Mississippi_River,Vital3,Geography
+Q3392,Nile,Vital3,Geography
+Q5413,Yangtze,Vital3,Geography
+Q35666,Glacier,Vital3,Geography
+Q6256,Country,Vital3,Geography
+Q262,Algeria,Vital3,Geography
+Q974,Democratic_Republic_of_the_Congo,Vital3,Geography
+Q79,Egypt,Vital3,Geography
+Q115,Ethiopia,Vital3,Geography
+Q114,Kenya,Vital3,Geography
+Q1033,Nigeria,Vital3,Geography
+Q258,South_Africa,Vital3,Geography
+Q924,Tanzania,Vital3,Geography
+Q902,Bangladesh,Vital3,Geography
+Q148,China,Vital3,Geography
+Q668,India,Vital3,Geography
+Q252,Indonesia,Vital3,Geography
+Q794,Iran,Vital3,Geography
+Q801,Israel,Vital3,Geography
+Q17,Japan,Vital3,Geography
+Q833,Malaysia,Vital3,Geography
+Q836,Myanmar,Vital3,Geography
+Q843,Pakistan,Vital3,Geography
+Q928,Philippines,Vital3,Geography
+Q851,Saudi_Arabia,Vital3,Geography
+Q884,South_Korea,Vital3,Geography
+Q865,Taiwan,Vital3,Geography
+Q869,Thailand,Vital3,Geography
+Q878,United_Arab_Emirates,Vital3,Geography
+Q881,Vietnam,Vital3,Geography
+Q159,Russia,Vital3,Geography
+Q43,Turkey,Vital3,Geography
+Q142,France,Vital3,Geography
+Q183,Germany,Vital3,Geography
+Q38,Italy,Vital3,Geography
+Q55,Netherlands,Vital3,Geography
+Q36,Poland,Vital3,Geography
+Q29,Spain,Vital3,Geography
+Q212,Ukraine,Vital3,Geography
+Q145,United_Kingdom,Vital3,Geography
+Q16,Canada,Vital3,Geography
+Q96,Mexico,Vital3,Geography
+Q30,United_States,Vital3,Geography
+Q408,Australia,Vital3,Geography
+Q414,Argentina,Vital3,Geography
+Q155,Brazil,Vital3,Geography
+Q739,Colombia,Vital3,Geography
+Q515,City,Vital3,Geography
+Q85,Cairo,Vital3,Geography
+Q8673,Lagos,Vital3,Geography
+Q956,Beijing,Vital3,Geography
+Q8646,Hong_Kong,Vital3,Geography
+Q1490,Tokyo,Vital3,Geography
+Q3630,Jakarta,Vital3,Geography
+Q334,Singapore,Vital3,Geography
+Q1353,Delhi,Vital3,Geography
+Q1156,Mumbai,Vital3,Geography
+Q406,Istanbul,Vital3,Geography
+Q1218,Jerusalem,Vital3,Geography
+Q5806,Mecca,Vital3,Geography
+Q84,London,Vital3,Geography
+Q649,Moscow,Vital3,Geography
+Q90,Paris,Vital3,Geography
+Q220,Rome,Vital3,Geography
+Q1489,Mexico_City,Vital3,Geography
+Q60,New_York_City,Vital3,Geography
+Q174,São_Paulo,Vital3,Geography
+Q2018526,The_arts,Vital3,Arts
+Q735,Art,Vital3,Arts
+Q1842924,Prehistoric_art,Vital3,Arts
+Q12684,Fashion,Vital3,Arts
+Q33506,Museum,Vital3,Arts
+Q128115,Abstract_art,Vital3,Arts
+Q878985,Modernism,Vital3,Arts
+Q10857409,Realism_(arts),Vital3,Arts
+Q37068,Romanticism,Vital3,Arts
+Q12271,Architecture,Vital3,Arts
+Q37200,Great_Pyramid_of_Giza,Vital3,Arts
+Q12501,Great_Wall_of_China,Vital3,Arts
+Q8242,Literature,Vital3,Arts
+Q186579,English_literature,Vital3,Arts
+Q8253,Fiction,Vital3,Arts
+Q8261,Novel,Vital3,Arts
+Q49084,Short_story,Vital3,Arts
+Q699,Fairy_tale,Vital3,Arts
+Q482,Poetry,Vital3,Arts
+Q37484,Epic_poetry,Vital3,Arts
+Q638,Music,Vital3,Arts
+Q34379,Musical_instrument,Vital3,Arts
+Q5994,Piano,Vital3,Arts
+Q27939,Singing,Vital3,Arts
+Q9730,Classical_music,Vital3,Arts
+Q43343,Folk_music,Vital3,Arts
+Q8341,Jazz,Vital3,Arts
+Q37073,Pop_music,Vital3,Arts
+Q11399,Rock_music,Vital3,Arts
+Q184485,Performing_arts,Vital3,Arts
+Q11639,Dance,Vital3,Arts
+Q1344,Opera,Vital3,Arts
+Q42998,Orchestra,Vital3,Arts
+Q11635,Theatre,Vital3,Arts
+Q36649,Visual_arts,Vital3,Arts
+Q11424,Film,Vital3,Arts
+Q11425,Animation,Vital3,Arts
+Q12681,Calligraphy,Vital3,Arts
+Q1004,Comics,Vital3,Arts
+Q82604,Design,Vital3,Arts
+Q93184,Drawing,Vital3,Arts
+Q11629,Painting,Vital3,Arts
+Q11633,Photography,Vital3,Arts
+Q11642,Pottery,Vital3,Arts
+Q11634,Sculpture,Vital3,Arts
+Q5891,Philosophy,Vital3,Philosophy and religion
+Q59115,Philosophy_of_science,Vital3,Philosophy and religion
+Q35986,Aesthetics,Vital3,Philosophy and religion
+Q9471,Epistemology,Vital3,Philosophy and religion
+Q9081,Knowledge,Vital3,Philosophy and religion
+Q34394,Belief,Vital3,Philosophy and religion
+Q178354,Reason,Vital3,Philosophy and religion
+Q7949,Truth,Vital3,Philosophy and religion
+Q9465,Ethics,Vital3,Philosophy and religion
+Q10797504,Good_and_evil,Vital3,Philosophy and religion
+Q8078,Logic,Vital3,Philosophy and religion
+Q35277,Metaphysics,Vital3,Philosophy and religion
+Q9476,Free_will,Vital3,Philosophy and religion
+Q44325,Ontology,Vital3,Philosophy and religion
+Q307043,Eastern_philosophy,Vital3,Philosophy and religion
+Q9581,Confucianism,Vital3,Philosophy and religion
+Q842333,Western_philosophy,Vital3,Philosophy and religion
+Q12827256,Myth,Vital3,Philosophy and religion
+Q34726,Greek_mythology,Vital3,Philosophy and religion
+Q9174,Religion,Vital3,Philosophy and religion
+Q623282,Afterlife,Vital3,Philosophy and religion
+Q178885,Deity,Vital3,Philosophy and religion
+Q190,God,Vital3,Philosophy and religion
+Q108458,Meditation,Vital3,Philosophy and religion
+Q477544,New_religious_movement,Vital3,Philosophy and religion
+Q40953,Prayer,Vital3,Philosophy and religion
+Q189819,Ritual,Vital3,Philosophy and religion
+Q42042,Shamanism,Vital3,Philosophy and religion
+Q9165,Soul,Vital3,Philosophy and religion
+Q168796,Spirituality,Vital3,Philosophy and religion
+Q216920,Secularism,Vital3,Philosophy and religion
+Q7066,Atheism,Vital3,Philosophy and religion
+Q5043,Christianity,Vital3,Philosophy and religion
+Q1845,Bible,Vital3,Philosophy and religion
+Q9592,Catholic_Church,Vital3,Philosophy and religion
+Q35032,Eastern_Orthodox_Church,Vital3,Philosophy and religion
+Q23540,Protestantism,Vital3,Philosophy and religion
+Q432,Islam,Vital3,Philosophy and religion
+Q9585,Shia_Islam,Vital3,Philosophy and religion
+Q483654,Sunni_Islam,Vital3,Philosophy and religion
+Q428,Quran,Vital3,Philosophy and religion
+Q9268,Judaism,Vital3,Philosophy and religion
+Q43290,Talmud,Vital3,Philosophy and religion
+Q1074275,Chinese_folk_religion,Vital3,Philosophy and religion
+Q812767,Shinto,Vital3,Philosophy and religion
+Q9598,Taoism,Vital3,Philosophy and religion
+Q748,Buddhism,Vital3,Philosophy and religion
+Q48362,Mahayana,Vital3,Philosophy and religion
+Q132265,Theravada,Vital3,Philosophy and religion
+Q9089,Hinduism,Vital3,Philosophy and religion
+Q39950,Vedas,Vital3,Philosophy and religion
+Q46802,Bhagavad_Gita,Vital3,Philosophy and religion
+Q9232,Jainism,Vital3,Philosophy and religion
+Q9316,Sikhism,Vital3,Philosophy and religion
+Q386498,Traditional_African_religions,Vital3,Philosophy and religion
+Q11460,Clothing,Vital3,Everyday life
+Q7743,Home,Vital3,Everyday life
+Q14745,Furniture,Vital3,Everyday life
+Q161439,Jewellery,Vital3,Everyday life
+Q41710,Ethnicity,Vital3,Everyday life
+Q8436,Family,Vital3,Everyday life
+Q80994,Adult,Vital3,Everyday life
+Q131774,Adolescence,Vital3,Everyday life
+Q7569,Child,Vital3,Everyday life
+Q998,Infant,Vital3,Everyday life
+Q8445,Marriage,Vital3,Everyday life
+Q191089,Old_age,Vital3,Everyday life
+Q1217379,Parenting,Vital3,Everyday life
+Q491,Friendship,Vital3,Everyday life
+Q154136,Human_sexuality,Vital3,Everyday life
+Q5873,Sexual_intercourse,Vital3,Everyday life
+Q17888,Sexual_orientation,Vital3,Everyday life
+Q48277,Gender,Vital3,Everyday life
+Q8441,Man,Vital3,Everyday life
+Q467,Woman,Vital3,Everyday life
+Q38695,Cooking,Vital3,Everyday life
+Q2095,Food,Vital3,Everyday life
+Q7802,Bread,Vital3,Everyday life
+Q12117,Cereal,Vital3,Everyday life
+Q15645384,Wheat,Vital3,Everyday life
+Q11575,Maize,Vital3,Everyday life
+Q5090,Rice,Vital3,Everyday life
+Q10943,Cheese,Vital3,Everyday life
+Q1364,Fruit,Vital3,Everyday life
+Q10990,Meat,Vital3,Everyday life
+Q11254,Salt,Vital3,Everyday life
+Q42527,Spice,Vital3,Everyday life
+Q11002,Sugar,Vital3,Everyday life
+Q11004,Vegetable,Vital3,Everyday life
+Q10998,Potato,Vital3,Everyday life
+Q11006,Soybean,Vital3,Everyday life
+Q40050,Drink,Vital3,Everyday life
+Q154,Alcoholic_beverage,Vital3,Everyday life
+Q8486,Coffee,Vital3,Everyday life
+Q7892,Drinking_water,Vital3,Everyday life
+Q8495,Milk,Vital3,Everyday life
+Q6097,Tea,Vital3,Everyday life
+Q173799,Entertainment,Vital3,Everyday life
+Q1150958,Play_(activity),Vital3,Everyday life
+Q11410,Game,Vital3,Everyday life
+Q131436,Board_game,Vital3,Everyday life
+Q142714,Card_game,Vital3,Everyday life
+Q11416,Gambling,Vital3,Everyday life
+Q7889,Video_game,Vital3,Everyday life
+Q349,Sport,Vital3,Everyday life
+Q2736,Association_football,Vital3,Everyday life
+Q542,Sport_of_athletics,Vital3,Everyday life
+Q5389,Olympic_Games,Vital3,Everyday life
+Q11422,Toy,Vital3,Everyday life
+Q11417,Martial_arts,Vital3,Everyday life
+Q6388,Swimming,Vital3,Everyday life
+Q49389,Tourism,Vital3,Everyday life
+Q11042,Culture,Vital3,Society and social sciences
+Q36192,Folklore,Vital3,Society and social sciences
+Q132241,Festival,Vital3,Society and social sciences
+Q209815,Oral_tradition,Vital3,Society and social sciences
+Q131265,Popular_culture,Vital3,Society and social sciences
+Q8425,Society,Vital3,Society and social sciences
+Q177634,Community,Vital3,Society and social sciences
+Q25107,Power_(social_and_political),Vital3,Society and social sciences
+Q187588,Social_class,Vital3,Society and social sciences
+Q11024,Communication,Vital3,Society and social sciences
+Q34749,Social_science,Vital3,Society and social sciences
+Q23404,Anthropology,Vital3,Society and social sciences
+Q21201,Sociology,Vital3,Society and social sciences
+Q7163,Politics,Vital3,Society and social sciences
+Q7278,Political_party,Vital3,Society and social sciences
+Q36442,Political_science,Vital3,Society and social sciences
+Q7167,Colonialism,Vital3,Society and social sciences
+Q7260,Imperialism,Vital3,Society and social sciences
+Q7188,Government,Vital3,Society and social sciences
+Q7174,Democracy,Vital3,Society and social sciences
+Q317,Dictatorship,Vital3,Society and social sciences
+Q7269,Monarchy,Vital3,Society and social sciences
+Q7257,Ideology,Vital3,Society and social sciences
+Q6199,Anarchism,Vital3,Society and social sciences
+Q6206,Capitalism,Vital3,Society and social sciences
+Q6186,Communism,Vital3,Society and social sciences
+Q7169,Conservatism,Vital3,Society and social sciences
+Q6223,Fascism,Vital3,Society and social sciences
+Q6216,Liberalism,Vital3,Society and social sciences
+Q6235,Nationalism,Vital3,Society and social sciences
+Q7272,Socialism,Vital3,Society and social sciences
+Q7275,State_(polity),Vital3,Society and social sciences
+Q1889,Diplomacy,Vital3,Society and social sciences
+Q8473,Military,Vital3,Society and social sciences
+Q458,European_Union,Vital3,Society and social sciences
+Q7178,International_Red_Cross_and_Red_Crescent_Movement,Vital3,Society and social sciences
+Q7184,NATO,Vital3,Society and social sciences
+Q1065,United_Nations,Vital3,Society and social sciences
+Q198,War,Vital3,Society and social sciences
+Q41397,Genocide,Vital3,Society and social sciences
+Q454,Peace,Vital3,Society and social sciences
+Q7283,Terrorism,Vital3,Society and social sciences
+Q8434,Education,Vital3,Society and social sciences
+Q3914,School,Vital3,Society and social sciences
+Q7075,Library,Vital3,Society and social sciences
+Q3918,University,Vital3,Society and social sciences
+Q4830453,Business,Vital3,Society and social sciences
+Q167037,Corporation,Vital3,Society and social sciences
+Q2920921,Management,Vital3,Society and social sciences
+Q39809,Marketing,Vital3,Society and social sciences
+Q126793,Retail,Vital3,Society and social sciences
+Q178790,Trade_union,Vital3,Society and social sciences
+Q8134,Economics,Vital3,Society and social sciences
+Q601401,Trade,Vital3,Society and social sciences
+Q166656,Supply_and_demand,Vital3,Society and social sciences
+Q656365,Employment,Vital3,Society and social sciences
+Q43015,Finance,Vital3,Society and social sciences
+Q22687,Bank,Vital3,Society and social sciences
+Q1368,Money,Vital3,Society and social sciences
+Q43183,Insurance,Vital3,Society and social sciences
+Q8161,Tax,Vital3,Society and social sciences
+Q159810,Economy,Vital3,Society and social sciences
+Q11451,Agriculture,Vital3,Society and social sciences
+Q187939,Manufacturing,Vital3,Society and social sciences
+Q3875186,Construction,Vital3,Society and social sciences
+Q14373,Fishing,Vital3,Society and social sciences
+Q36963,Hunting,Vital3,Society and social sciences
+Q44497,Mining,Vital3,Society and social sciences
+Q8452,Abortion,Vital3,Society and social sciences
+Q12131,Disability,Vital3,Society and social sciences
+Q169207,Discrimination,Vital3,Society and social sciences
+Q8461,Racism,Vital3,Society and social sciences
+Q93200,Sexism,Vital3,Society and social sciences
+Q2855609,Environmentalism,Vital3,Society and social sciences
+Q58734,Pollution,Vital3,Society and social sciences
+Q168247,Famine,Vital3,Society and social sciences
+Q7252,Feminism,Vital3,Society and social sciences
+Q7181,Globalization,Vital3,Society and social sciences
+Q177626,Human_migration,Vital3,Society and social sciences
+Q8458,Human_rights,Vital3,Society and social sciences
+Q2979,Liberty,Vital3,Society and social sciences
+Q188728,Privacy,Vital3,Society and social sciences
+Q8463,Slavery,Vital3,Society and social sciences
+Q13416790,Social_equality,Vital3,Society and social sciences
+Q185387,Suffrage,Vital3,Society and social sciences
+Q103817,Indigenous_peoples,Vital3,Society and social sciences
+Q10294,Poverty,Vital3,Society and social sciences
+Q124490,Violence,Vital3,Society and social sciences
+Q12002092,Welfare,Vital3,Society and social sciences
+Q7748,Law,Vital3,Society and social sciences
+Q83267,Crime,Vital3,Society and social sciences
+Q7755,Constitution,Vital3,Society and social sciences
+Q13189320,Justice,Vital3,Society and social sciences
+Q35535,Police,Vital3,Society and social sciences
+Q1400881,Property,Vital3,Society and social sciences
+Q9418,Psychology,Vital3,Society and social sciences
+Q9415,Emotion,Vital3,Society and social sciences
+Q79871,Anger,Vital3,Society and social sciences
+Q44619,Fear,Vital3,Society and social sciences
+Q8,Happiness,Vital3,Society and social sciences
+Q35874,Humour,Vital3,Society and social sciences
+Q316,Love,Vital3,Society and social sciences
+Q450,Mind,Vital3,Society and social sciences
+Q7087,Consciousness,Vital3,Society and social sciences
+Q36348,Dream,Vital3,Society and social sciences
+Q492,Memory,Vital3,Society and social sciences
+Q9420,Thought,Vital3,Society and social sciences
+Q3769299,Human_behavior,Vital3,Society and social sciences
+Q83500,Intelligence,Vital3,Society and social sciences
+Q133500,Learning,Vital3,Society and social sciences
+Q641118,Personality,Vital3,Society and social sciences
+Q315,Language,Vital3,Society and social sciences
+Q19860,Indo-European_languages,Vital3,Society and social sciences
+Q9610,Bengali_language,Vital3,Society and social sciences
+Q1860,English_language,Vital3,Society and social sciences
+Q150,French_language,Vital3,Society and social sciences
+Q188,German_language,Vital3,Society and social sciences
+Q9129,Greek_language,Vital3,Society and social sciences
+Q11051,Hindustani_language,Vital3,Society and social sciences
+Q397,Latin,Vital3,Society and social sciences
+Q5146,Portuguese_language,Vital3,Society and social sciences
+Q7737,Russian_language,Vital3,Society and social sciences
+Q1321,Spanish_language,Vital3,Society and social sciences
+Q13955,Arabic,Vital3,Society and social sciences
+Q7850,Chinese_language,Vital3,Society and social sciences
+Q5287,Japanese_language,Vital3,Society and social sciences
+Q9237,Malay_language,Vital3,Society and social sciences
+Q7838,Swahili_language,Vital3,Society and social sciences
+Q8162,Linguistics,Vital3,Society and social sciences
+Q8091,Grammar,Vital3,Society and social sciences
+Q8171,Word,Vital3,Society and social sciences
+Q1071027,Personal_name,Vital3,Society and social sciences
+Q52946,Speech,Vital3,Society and social sciences
+Q37260,Writing,Vital3,Society and social sciences
+Q9779,Alphabet,Vital3,Society and social sciences
+Q1828555,Arabic_script,Vital3,Society and social sciences
+Q467037,Brahmic_scripts,Vital3,Society and social sciences
+Q8209,Cyrillic_script,Vital3,Society and social sciences
+Q8216,Greek_alphabet,Vital3,Society and social sciences
+Q8229,Latin_script,Vital3,Society and social sciences
+Q29961325,Arabic_numerals,Vital3,Society and social sciences
+Q8201,Chinese_characters,Vital3,Society and social sciences
+Q11033,Mass_media,Vital3,Society and social sciences
+Q15078788,Broadcasting,Vital3,Society and social sciences
+Q38926,News,Vital3,Society and social sciences
+Q3972943,Publishing,Vital3,Society and social sciences
+Q12136,Disease,Vital3,"Health, medicine and disease"
+Q42982,Allergy,Vital3,"Health, medicine and disease"
+Q35869,Asthma,Vital3,"Health, medicine and disease"
+Q12078,Cancer,Vital3,"Health, medicine and disease"
+Q389735,Cardiovascular_disease,Vital3,"Health, medicine and disease"
+Q12202,Stroke,Vital3,"Health, medicine and disease"
+Q12206,Diabetes,Vital3,"Health, medicine and disease"
+Q156103,Gastroenteritis,Vital3,"Health, medicine and disease"
+Q166231,Infection,Vital3,"Health, medicine and disease"
+Q12125,Common_cold,Vital3,"Health, medicine and disease"
+Q2840,Influenza,Vital3,"Health, medicine and disease"
+Q12156,Malaria,Vital3,"Health, medicine and disease"
+Q12192,Pneumonia,Vital3,"Health, medicine and disease"
+Q12198,Sexually_transmitted_infection,Vital3,"Health, medicine and disease"
+Q12199,HIV/AIDS,Vital3,"Health, medicine and disease"
+Q12214,Smallpox,Vital3,"Health, medicine and disease"
+Q12204,Tuberculosis,Vital3,"Health, medicine and disease"
+Q12135,Mental_disorder,Vital3,"Health, medicine and disease"
+Q193078,Injury,Vital3,"Health, medicine and disease"
+Q11190,Medicine,Vital3,"Health, medicine and disease"
+Q12128,Dentistry,Vital3,"Health, medicine and disease"
+Q16917,Hospital,Vital3,"Health, medicine and disease"
+Q121176,Nursing,Vital3,"Health, medicine and disease"
+Q40821,Surgery,Vital3,"Health, medicine and disease"
+Q332154,Ageing,Vital3,"Health, medicine and disease"
+Q219067,Exercise,Vital3,"Health, medicine and disease"
+Q12147,Health,Vital3,"Health, medicine and disease"
+Q317309,Mental_health,Vital3,"Health, medicine and disease"
+Q162297,Hygiene,Vital3,"Health, medicine and disease"
+Q949149,Sanitation,Vital3,"Health, medicine and disease"
+Q2138622,Nutrition,Vital3,"Health, medicine and disease"
+Q12174,Obesity,Vital3,"Health, medicine and disease"
+Q8386,Drug,Vital3,"Health, medicine and disease"
+Q12140,Medication,Vital3,"Health, medicine and disease"
+Q131130,Anesthesia,Vital3,"Health, medicine and disease"
+Q12187,Antibiotic,Vital3,"Health, medicine and disease"
+Q122224,Birth_control,Vital3,"Health, medicine and disease"
+Q134808,Vaccine,Vital3,"Health, medicine and disease"
+Q12029,Addiction,Vital3,"Health, medicine and disease"
+Q15326,Alcoholism,Vital3,"Health, medicine and disease"
+Q662860,Smoking,Vital3,"Health, medicine and disease"
+Q336,Science,Vital3,Science
+Q46857,Scientific_method,Vital3,Science
+Q12453,Measurement,Vital3,Science
+Q12457,International_System_of_Units,Vital3,Science
+Q7860,Nature,Vital3,Science
+Q333,Astronomy,Vital3,Science
+Q1,Universe,Vital3,Science
+Q544,Solar_System,Vital3,Science
+Q525,Sun,Vital3,Science
+Q308,Mercury_(planet),Vital3,Science
+Q313,Venus,Vital3,Science
+Q2,Earth,Vital3,Science
+Q405,Moon,Vital3,Science
+Q111,Mars,Vital3,Science
+Q319,Jupiter,Vital3,Science
+Q193,Saturn,Vital3,Science
+Q324,Uranus,Vital3,Science
+Q332,Neptune,Vital3,Science
+Q3863,Asteroid,Vital3,Science
+Q323,Big_Bang,Vital3,Science
+Q589,Black_hole,Vital3,Science
+Q3559,Comet,Vital3,Science
+Q318,Galaxy,Vital3,Science
+Q321,Milky_Way,Vital3,Science
+Q2537,Natural_satellite,Vital3,Science
+Q4130,Orbit,Vital3,Science
+Q4169,Outer_space,Vital3,Science
+Q18346,Physical_cosmology,Vital3,Science
+Q634,Planet,Vital3,Science
+Q523,Star,Vital3,Science
+Q3937,Supernova,Vital3,Science
+Q413,Physics,Vital3,Science
+Q11379,Energy,Vital3,Science
+Q11471,Time,Vital3,Science
+Q573,Day,Vital3,Science
+Q577,Year,Vital3,Science
+Q11397,Classical_mechanics,Vital3,Science
+Q11423,Mass,Vital3,Science
+Q41273,Momentum,Vital3,Science
+Q79782,Motion,Vital3,Science
+Q38433,Newton's_laws_of_motion,Vital3,Science
+Q11402,Force,Vital3,Science
+Q11406,Electromagnetism,Vital3,Science
+Q11412,Gravity,Vital3,Science
+Q11415,Strong_interaction,Vital3,Science
+Q11418,Weak_interaction,Vital3,Science
+Q3294789,Magnetism,Vital3,Science
+Q35758,Matter,Vital3,Science
+Q11430,State_of_matter,Vital3,Science
+Q9121,Atom,Vital3,Science
+Q18334,Particle_physics,Vital3,Science
+Q18338,Standard_Model,Vital3,Science
+Q177013,Subatomic_particle,Vital3,Science
+Q2225,Electron,Vital3,Science
+Q2348,Neutron,Vital3,Science
+Q3198,Photon,Vital3,Science
+Q2294,Proton,Vital3,Science
+Q944,Quantum_mechanics,Vital3,Science
+Q11448,Radioactive_decay,Vital3,Science
+Q107,Space,Vital3,Science
+Q11475,Vacuum,Vital3,Science
+Q11473,Thermodynamics,Vital3,Science
+Q44432,Heat,Vital3,Science
+Q11466,Temperature,Vital3,Science
+Q43514,Theory_of_relativity,Vital3,Science
+Q2111,Speed_of_light,Vital3,Science
+Q37172,Wave,Vital3,Science
+Q12969754,Electromagnetic_radiation,Vital3,Science
+Q9128,Light,Vital3,Science
+Q1075,Color,Vital3,Science
+Q14620,Optics,Vital3,Science
+Q11461,Sound,Vital3,Science
+Q420,Biology,Vital3,Science
+Q3,Life,Vital3,Science
+Q7868,Cell_(biology),Vital3,Science
+Q4,Death,Vital3,Science
+Q10737,Suicide,Vital3,Science
+Q231218,Abiogenesis,Vital3,Science
+Q1063,Evolution,Vital3,Science
+Q83944,Human_evolution,Vital3,Science
+Q43478,Natural_selection,Vital3,Science
+Q7239,Organism,Vital3,Science
+Q10872,Archaea,Vital3,Science
+Q10876,Bacteria,Vital3,Science
+Q19088,Eukaryote,Vital3,Science
+Q729,Animal,Vital3,Science
+Q431,Zoology,Vital3,Science
+Q10908,Amphibian,Vital3,Science
+Q1360,Arthropod,Vital3,Science
+Q25364,Crustacean,Vital3,Science
+Q1390,Insect,Vital3,Science
+Q5113,Bird,Vital3,Science
+Q780,Chicken,Vital3,Science
+Q152,Fish,Vital3,Science
+Q7377,Mammal,Vital3,Science
+Q146,Cat,Vital3,Science
+Q830,Cattle,Vital3,Science
+Q144,Dog,Vital3,Science
+Q726,Horse,Vital3,Science
+Q787,Pig,Vital3,Science
+Q7380,Primate,Vital3,Science
+Q5,Human,Vital3,Science
+Q10850,Rodent,Vital3,Science
+Q7368,Sheep,Vital3,Science
+Q25326,Mollusca,Vital3,Science
+Q10811,Reptile,Vital3,Science
+Q430,Dinosaur,Vital3,Science
+Q756,Plant,Vital3,Science
+Q37868,Algae,Vital3,Science
+Q441,Botany,Vital3,Science
+Q506,Flower,Vital3,Science
+Q40763,Seed,Vital3,Science
+Q10884,Tree,Vital3,Science
+Q764,Fungus,Vital3,Science
+Q808,Virus,Vital3,Science
+Q514,Anatomy,Vital3,Science
+Q23852,Human_body,Vital3,Science
+Q11068,Circulatory_system,Vital3,Science
+Q7873,Blood,Vital3,Science
+Q1072,Heart,Vital3,Science
+Q7886,Lung,Vital3,Science
+Q11978,Digestion,Vital3,Science
+Q9368,Liver,Vital3,Science
+Q1059,Immune_system,Vital3,Science
+Q1048687,Skeletal_muscle,Vital3,Science
+Q9404,Nervous_system,Vital3,Science
+Q1073,Brain,Vital3,Science
+Q7362,Ear,Vital3,Science
+Q7364,Eye,Vital3,Science
+Q173253,Sense,Vital3,Science
+Q7881,Skeleton,Vital3,Science
+Q265868,Bone,Vital3,Science
+Q1074,Skin,Vital3,Science
+Q7150,Ecology,Vital3,Science
+Q47041,Biodiversity,Vital3,Science
+Q37813,Ecosystem,Vital3,Science
+Q123509,Extinction,Vital3,Science
+Q7162,Genetics,Vital3,Science
+Q7430,DNA,Vital3,Science
+Q7187,Gene,Vital3,Science
+Q178694,Heredity,Vital3,Science
+Q11053,RNA,Vital3,Science
+Q1057,Metabolism,Vital3,Science
+Q7202,Molecular_biology,Vital3,Science
+Q11364,Hormone,Vital3,Science
+Q8054,Protein,Vital3,Science
+Q7205,Paleontology,Vital3,Science
+Q11982,Photosynthesis,Vital3,Science
+Q11990,Reproduction,Vital3,Science
+Q290,Sex,Vital3,Science
+Q11995,Pregnancy,Vital3,Science
+Q35831,Sleep,Vital3,Science
+Q8269924,Taxonomy_(biology),Vital3,Science
+Q7432,Species,Vital3,Science
+Q2329,Chemistry,Vital3,Science
+Q7094,Biochemistry,Vital3,Science
+Q11165,Inorganic_chemistry,Vital3,Science
+Q11351,Organic_chemistry,Vital3,Science
+Q11372,Physical_chemistry,Vital3,Science
+Q11344,Chemical_element,Vital3,Science
+Q10693,Periodic_table,Vital3,Science
+Q663,Aluminium,Vital3,Science
+Q623,Carbon,Vital3,Science
+Q753,Copper,Vital3,Science
+Q897,Gold,Vital3,Science
+Q556,Hydrogen,Vital3,Science
+Q677,Iron,Vital3,Science
+Q627,Nitrogen,Vital3,Science
+Q629,Oxygen,Vital3,Science
+Q674,Phosphorus,Vital3,Science
+Q670,Silicon,Vital3,Science
+Q1090,Silver,Vital3,Science
+Q682,Sulfur,Vital3,Science
+Q11173,Chemical_compound,Vital3,Science
+Q283,Water,Vital3,Science
+Q1997,Carbon_dioxide,Vital3,Science
+Q44424,Chemical_bond,Vital3,Science
+Q11369,Molecule,Vital3,Science
+Q36534,Chemical_reaction,Vital3,Science
+Q378751,Acid–base_reaction,Vital3,Science
+Q82264,Catalysis,Vital3,Science
+Q82682,Redox,Vital3,Science
+Q11426,Metal,Vital3,Science
+Q37756,Alloy,Vital3,Science
+Q34095,Bronze,Vital3,Science
+Q11427,Steel,Vital3,Science
+Q8008,Earth_science,Vital3,Science
+Q156312,History_of_Earth,Vital3,Science
+Q3230,Atmosphere_of_Earth,Vital3,Science
+Q1664027,Internal_structure_of_Earth,Vital3,Science
+Q24384,Season,Vital3,Science
+Q8068,Flood,Vital3,Science
+Q7937,Climate,Vital3,Science
+Q7942,Climate_change,Vital3,Science
+Q11663,Weather,Vital3,Science
+Q8074,Cloud,Vital3,Science
+Q7925,Rain,Vital3,Science
+Q7561,Snow,Vital3,Science
+Q8081,Tornado,Vital3,Science
+Q8092,Tropical_cyclone,Vital3,Science
+Q8094,Wind,Vital3,Science
+Q1069,Geology,Vital3,Science
+Q7944,Earthquake,Vital3,Science
+Q80026,Erosion,Vital3,Science
+Q7946,Mineral,Vital3,Science
+Q7950,Plate_tectonics,Vital3,Science
+Q8063,Rock_(geology),Vital3,Science
+Q36133,Soil,Vital3,Science
+Q8072,Volcano,Vital3,Science
+Q11016,Technology,Vital3,Technology
+Q11023,Engineering,Vital3,Technology
+Q77590,Civil_engineering,Vital3,Technology
+Q101333,Mechanical_engineering,Vital3,Technology
+Q12725,Electricity,Vital3,Technology
+Q267298,Electric_battery,Vital3,Technology
+Q3196,Fire,Vital3,Technology
+Q12870,Explosive,Vital3,Technology
+Q12861,Gunpowder,Vital3,Technology
+Q12748,Fossil_fuel,Vital3,Technology
+Q24489,Coal,Vital3,Technology
+Q40858,Natural_gas,Vital3,Technology
+Q22656,Petroleum,Vital3,Technology
+Q12739,Nuclear_power,Vital3,Technology
+Q12705,Renewable_energy,Vital3,Technology
+Q170196,Hydropower,Vital3,Technology
+Q40015,Solar_energy,Vital3,Technology
+Q43302,Wind_power,Vital3,Technology
+Q80962,Animal_husbandry,Vital3,Technology
+Q11395,Domestication,Vital3,Technology
+Q7108,Biotechnology,Vital3,Technology
+Q159236,Genetic_engineering,Vital3,Technology
+Q83323,Fertilizer,Vital3,Technology
+Q173514,Food_preservation,Vital3,Technology
+Q1107656,Garden,Vital3,Technology
+Q931309,Medical_imaging,Vital3,Technology
+Q747713,Refrigeration,Vital3,Technology
+Q203789,Stove,Vital3,Technology
+Q728,Weapon,Vital3,Technology
+Q20793164,Armour,Vital3,Technology
+Q19827042,Bow_and_arrow,Vital3,Technology
+Q12796,Firearm,Vital3,Technology
+Q32489,Knife,Vital3,Technology
+Q12802,Nuclear_weapon,Vital3,Technology
+Q39546,Tool,Vital3,Technology
+Q186713,Simple_machine,Vital3,Technology
+Q446,Wheel,Vital3,Technology
+Q44167,Engine,Vital3,Technology
+Q72313,Electric_motor,Vital3,Technology
+Q12757,Internal_combustion_engine,Vital3,Technology
+Q178777,Jet_engine,Vital3,Technology
+Q12760,Steam_engine,Vital3,Technology
+Q170978,Robotics,Vital3,Technology
+Q11034,Printing,Vital3,Technology
+Q571,Book,Vital3,Technology
+Q49845,Mail,Vital3,Technology
+Q418,Telecommunications,Vital3,Technology
+Q75,Internet,Vital3,Technology
+Q872,Radio,Vital3,Technology
+Q11035,Telephone,Vital3,Technology
+Q17517,Mobile_phone,Vital3,Technology
+Q34508,Video,Vital3,Technology
+Q289,Television,Vital3,Technology
+Q21198,Computer_science,Vital3,Technology
+Q68,Computer,Vital3,Technology
+Q11660,Artificial_intelligence,Vital3,Technology
+Q8789,Cryptography,Vital3,Technology
+Q11650,Electronics,Vital3,Technology
+Q1326621,Electric_light,Vital3,Technology
+Q80831,Integrated_circuit,Vital3,Technology
+Q175805,Semiconductor_device,Vital3,Technology
+Q41291,Rocket,Vital3,Technology
+Q26540,Satellite,Vital3,Technology
+Q180046,Space_exploration,Vital3,Technology
+Q5916,Spaceflight,Vital3,Technology
+Q25956,Space_station,Vital3,Technology
+Q7590,Transport,Vital3,Technology
+Q11436,Aircraft,Vital3,Technology
+Q11442,Bicycle,Vital3,Technology
+Q1420,Car,Vital3,Technology
+Q3565868,Rail_transport,Vital3,Technology
+Q11446,Ship,Vital3,Technology
+Q102066,Navigation,Vital3,Technology
+Q34735,Compass,Vital3,Technology
+Q4006,Map,Vital3,Technology
+Q47528,Radar,Vital3,Technology
+Q12132,Calendar,Vital3,Technology
+Q376,Clock,Vital3,Technology
+Q57821,Fortification,Vital3,Technology
+Q121359,Infrastructure,Vital3,Technology
+Q12280,Bridge,Vital3,Technology
+Q12284,Canal,Vital3,Technology
+Q12323,Dam,Vital3,Technology
+Q34442,Road,Vital3,Technology
+Q22657,Concrete,Vital3,Technology
+Q11469,Glass,Vital3,Technology
+Q272999,Masonry,Vital3,Technology
+Q11467,Metallurgy,Vital3,Technology
+Q131877,Natural_rubber,Vital3,Technology
+Q11472,Paper,Vital3,Technology
+Q11474,Plastic,Vital3,Technology
+Q28823,Textile,Vital3,Technology
+Q11457,Cotton,Vital3,Technology
+Q287,Wood,Vital3,Technology
+Q15328,Camera,Vital3,Technology
+Q38867,Laser,Vital3,Technology
+Q768575,Lens,Vital3,Technology
+Q196538,Microscope,Vital3,Technology
+Q4213,Telescope,Vital3,Technology
+Q395,Mathematics,Vital3,Mathematics
+Q8366,Algorithm,Vital3,Mathematics
+Q11538,Mathematical_proof,Vital3,Mathematics
+Q36161,Set_(mathematics),Vital3,Mathematics
+Q11348,Function_(mathematics),Vital3,Mathematics
+Q76592,Combinatorics,Vital3,Mathematics
+Q11563,Number,Vital3,Mathematics
+Q12916,Real_number,Vital3,Mathematics
+Q82435,E_(mathematical_constant),Vital3,Mathematics
+Q167,Pi,Vital3,Mathematics
+Q66055,Fraction,Vital3,Mathematics
+Q12503,Integer,Vital3,Mathematics
+Q204,0,Vital3,Mathematics
+Q21199,Natural_number,Vital3,Mathematics
+Q49008,Prime_number,Vital3,Mathematics
+Q11567,Complex_number,Vital3,Mathematics
+Q12479,Number_theory,Vital3,Mathematics
+Q3968,Algebra,Vital3,Mathematics
+Q11345,Equation,Vital3,Mathematics
+Q50701,Variable_(mathematics),Vital3,Mathematics
+Q82571,Linear_algebra,Vital3,Mathematics
+Q159943,Abstract_algebra,Vital3,Mathematics
+Q7754,Mathematical_analysis,Vital3,Mathematics
+Q149972,Calculus,Vital3,Mathematics
+Q205,Infinity,Vital3,Mathematics
+Q177239,Limit_(mathematics),Vital3,Mathematics
+Q170198,Series_(mathematics),Vital3,Mathematics
+Q11205,Arithmetic,Vital3,Mathematics
+Q33456,Exponentiation,Vital3,Mathematics
+Q11197,Logarithm,Vital3,Mathematics
+Q601053,Nth_root,Vital3,Mathematics
+Q8087,Geometry,Vital3,Mathematics
+Q11352,Angle,Vital3,Mathematics
+Q8084,Trigonometry,Vital3,Mathematics
+Q11500,Area,Vital3,Mathematics
+Q124255,Conic_section,Vital3,Mathematics
+Q17278,Circle,Vital3,Mathematics
+Q37105,Line_(geometry),Vital3,Mathematics
+Q37555,Polygon,Vital3,Mathematics
+Q19821,Triangle,Vital3,Mathematics
+Q34929,Three-dimensional_space,Vital3,Mathematics
+Q39297,Volume,Vital3,Mathematics
+Q42989,Topology,Vital3,Mathematics
+Q9492,Probability,Vital3,Mathematics
+Q12483,Statistics,Vital3,Mathematics

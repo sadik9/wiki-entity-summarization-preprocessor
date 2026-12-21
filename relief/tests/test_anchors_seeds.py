@@ -50,6 +50,35 @@ def test_policy_exclusions():
     assert exclusion_reason("Elvis Presley", "P26", "Q303", set(), True) == "self_loop"
 
 
+def test_sub_articles_about_a_region_are_excluded_through_any_property():
+    aspects = {"Q74817647", "Q1"}
+    def reason(root, neighbour, classes, title=""):
+        return exclusion_reason(root, "P17", neighbour, classes, False, set(), aspects, title)
+    assert reason("Australia", "Islam in Australia", {"Q1"}) == "regional_aspect"
+    assert reason("People's Republic of China", "time in China", {"Q1"}, "China") == "regional_aspect"
+    assert reason("Italy", "Italian cuisine", {"Q1"}, "Italy") is None              # the name isn't in it
+    assert reason("Singapore", "Parliament of Singapore", {"Q35749"}, "Singapore") is None      # a real entity
+    assert reason("", "Islam in Australia", {"Q1"}) is None                          # a root without a name
+
+
+def test_subclasses_are_followed_to_any_depth_and_read_once():
+    from relief.candidates import KnowledgeBase
+    below = {"A": ["B", "C"], "B": ["D"], "D": ["A"]}                                # a cycle, as in Wikidata
+    calls = []
+
+    class Session:
+        def __enter__(self): return self
+        def __exit__(self, *_): return False
+        def run(self, _query, ids):
+            calls.append(ids)
+            return [{"c": c} for i in ids for c in below.get(i, [])]
+
+    kb = KnowledgeBase(None, type("Driver", (), {"session": lambda self, database: Session()})())
+    assert kb.subclasses("A") == {"A", "B", "C", "D"}
+    n = len(calls)
+    assert kb.subclasses("A") == {"A", "B", "C", "D"} and len(calls) == n
+
+
 def test_repair_title_undoes_utf8_read_as_latin1_and_leaves_good_titles_alone():
     from relief.anchors import repair_title
     assert repair_title("AssociaÃ§Ã£o_Desportiva_SÃ£o_Caetano") == "Associação_Desportiva_São_Caetano"

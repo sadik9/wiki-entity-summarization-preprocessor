@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from more_itertools import chunked
 
-from relief.policy import INTERNAL_LABEL_PREFIXES, exclusion_reason
+from relief.policy import INTERNAL_LABEL_PREFIXES, REGIONAL_ASPECT, exclusion_reason
 
 
 @dataclass(frozen=True)
@@ -51,8 +51,23 @@ class KnowledgeBase:
         self.pg = pg
         self.neo4j = neo4j_driver
         self.batch = batch
+        self._subclasses: dict[str, set[str]] = {}
 
     # ---- Neo4j
+    def subclasses(self, qid: str) -> set[str]:
+        """The class itself and every class below it (P279, any depth). Read once per class."""
+        if qid not in self._subclasses:
+            found, level = {qid}, {qid}
+            with self.neo4j.session(database="neo4j") as session:
+                while level:
+                    rows = session.run(
+                        "UNWIND $ids AS id MATCH (c:WikiEntity)-[e:HAS_TYPE]->(:WikiEntity {entityName: id}) "
+                        "WHERE e.type = 'P279' RETURN DISTINCT c.entityName AS c", ids=sorted(level))
+                    level = {r["c"] for r in rows} - found
+                    found |= level
+            self._subclasses[qid] = found
+        return self._subclasses[qid]
+
     def edges(self, qid: str) -> list[tuple[str, str, str]]:
         with self.neo4j.session(database="neo4j") as session:
             return [(r["s"], r["p"], r["o"]) for r in session.run(
@@ -170,12 +185,14 @@ class KnowledgeBase:
         all_classes = {c for e in entities.values() for c in e.classes}
         internal = {c for c, (label, _) in self.labels(all_classes).items()
                     if label and label.startswith(INTERNAL_LABEL_PREFIXES)}
+        aspects = self.subclasses(REGIONAL_ASPECT)
+        root_title = strip_disambiguation(root.article_title) if root.article_title else ""
         candidates = []
         for s, p, o in edges:
             neighbour = o if s == qid else s
             reason = exclusion_reason(root.label or "", p, entities[neighbour].label if neighbour in entities else None,
                                       entities[neighbour].classes if neighbour in entities else set(), s == o,
-                                      internal)
+                                      internal, aspects, root_title)
             candidates.append(Candidate(s, p, o, neighbour, s == qid, reason))
         page_id, wikitext = self.article(qid)
         return RootContext(root, page_id, wikitext, candidates, entities,
