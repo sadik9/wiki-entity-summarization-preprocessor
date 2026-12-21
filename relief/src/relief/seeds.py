@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import csv
 import random
+import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -71,6 +73,45 @@ def usage_roots(seed_sets: dict[str, list[dict]], article_qids: list[str], class
         found += [q for q in batch if not (classes.get(q, set()) & excluded_classes)]
     rows += [{"qid": q, "name": "", "seed_set": "random", "category": ""} for q in found[:n_random]]
     return rows
+
+
+SEED_COLUMNS = ["qid", "name", "seed_sets", "categories"]          # the columns of seeds/wikies_seeds.csv
+
+
+def clean_title(title: str) -> str:
+    """A Wikipedia title as relief_titles stores it: no invisible characters, underscores, first letter upper case."""
+    title = "".join(c for c in title if unicodedata.category(c) != "Cf")
+    title = re.sub(r"[\s_]+", "_", title.strip()).strip("_")
+    return title[:1].upper() + title[1:]
+
+
+def from_titles(rows: list[dict], resolve, seed_set: str) -> tuple[list[dict], dict]:
+    """Seed rows from Wikipedia titles. rows: {title, category?, qid?}; resolve(titles) -> {title: qid} (articles and
+    redirects). A qid given in the row wins, for titles the lookup can't find. A repeated root is kept once."""
+    titles = [clean_title(r["title"]) for r in rows]
+    found = resolve([t for t, r in zip(titles, rows) if not (r.get("qid") or "").strip()])
+    seeds, unresolved, duplicates = {}, [], []
+    for title, row in zip(titles, rows):
+        qid = (row.get("qid") or "").strip() or found.get(title)
+        category = (row.get("category") or "").strip()
+        if not qid:
+            unresolved.append(title)
+        elif qid in seeds:
+            duplicates.append({"title": title, "qid": qid, "kept": seeds[qid]["name"]})
+            if category and category not in seeds[qid]["categories"].split("|"):
+                seeds[qid]["categories"] = "|".join(filter(None, [seeds[qid]["categories"], category]))
+        else:
+            seeds[qid] = {"qid": qid, "name": title, "seed_sets": seed_set, "categories": category}
+    return list(seeds.values()), {"titles": len(rows), "seeds": len(seeds), "unresolved": unresolved,
+                                  "duplicates": duplicates}
+
+
+def write_seeds(rows: list[dict], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=SEED_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def write_pilot(rows: list[dict], path: Path) -> None:

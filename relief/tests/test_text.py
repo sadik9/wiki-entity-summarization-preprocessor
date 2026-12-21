@@ -111,3 +111,16 @@ def test_infobox_templates_keep_their_links_but_dates_and_notes_do_not():
 def test_flag_templates_link_their_country():
     text, links = render("{{flagu|Great Britain}}", infobox=True)
     assert text == "Great Britain" and links[0].target == "Great_Britain"
+
+
+def test_image_flag_map_and_caption_fields_are_no_evidence():
+    from relief.text import is_image_field
+
+    code = prepare("{{Infobox country|name=Israel|image_coat=Emblem of Israel.svg|flag_p1=Flag of X.svg"
+                   "|pushpin_map_caption=Location within [[Mexico]]|mapcaption=A map|symbol_type=[[Emblem of Israel|Emblem]]"
+                   "|capital=[[Jerusalem]]|flag_anthem=[[Hymn]]|alt_names=Zion}}\nText.")
+    assert [f.param for f in code.infobox] == ["name", "capital", "flag_anthem", "alt_names"]
+    assert all(is_image_field(k) for k in ("image", "caption2", "alt_coat", "map_alt", "flag_s12", "map_caption1",
+                                           "photo_caption", "seal_link", "image_map2_caption", "flag_type_article"))
+    assert not any(is_image_field(k) for k in ("other_symbol", "symbol", "coat_colour", "flagship", "sealed", "mapper",
+                                               "picture_format", "photo_editor", "photo_artist", "map_leader"))

@@ -144,7 +144,8 @@ def _summarise(args, settings: Settings) -> int:
     with pg_connect(settings) as pg:
         loaded = relations.load(pg, settings.runs_dir)
         result = summarise(pg, Path(settings.runs_dir) / args.run_id, Path(args.bank), loaded, settings.git_commit,
-                           model=args.model, tau=args.tau, aggregation=args.aggregation, write_db=not args.no_db)
+                           model=args.model, tau=args.tau, aggregation=args.aggregation, write_db=not args.no_db,
+                           variant=args.variant)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
@@ -152,11 +153,24 @@ def _summarise(args, settings: Settings) -> int:
 def _evaluate(args, settings: Settings) -> int:
     from pathlib import Path
 
+    from relief.csvio import read_csv
     from relief.evaluate import evaluate
 
     with open(args.instances, encoding="utf-8") as f:
         instances = [json.loads(line) for line in f]
-    summary = evaluate(Path(args.gold_dir), instances, [Path(s) for s in args.scores], Path(args.out))
+    roots, topics = {}, {}
+    reports = Path(args.instances).with_name("roots.jsonl")
+    if reports.exists():
+        with open(reports, encoding="utf-8") as f:
+            roots = {r["root"]: r for r in map(json.loads, f)}
+    if args.seeds:
+        topics = {r["qid"]: r["categories"].split("|")[0] for r in read_csv(args.seeds)}
+    else:
+        print("no --seeds: the results by topic stay empty", file=sys.stderr)
+    templates, aggregation, guard = args.setting.split("/")
+    summary = evaluate(Path(args.gold_dir), instances, [Path(s) for s in args.scores], Path(args.out),
+                       args.precision_target, args.min_recall, tuple(args.tau), args.final, roots, topics,
+                       (templates, aggregation, None if guard == "none" else float(guard)))
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 
@@ -168,6 +182,15 @@ def _write_sheet(path, rows: list[dict], columns: list[str]) -> None:
         writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _templates_new_version(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.review import new_version
+
+    print(json.dumps(new_version(Path(args.source), Path(args.to)), indent=2))
+    return 0
 
 
 def _templates_removed_sheet(args, settings: Settings) -> int:
@@ -202,7 +225,8 @@ def _templates_apply_review(args, settings: Settings) -> int:
 
     from relief.review import apply_review
 
-    result = apply_review(Path(args.bank), _read_instances(settings, args.usage_run))
+    result = apply_review(Path(args.bank), _read_instances(settings, args.usage_run),
+                          Path(args.sheet) if args.sheet else None)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["written"] else 1
 
@@ -223,7 +247,7 @@ def _stats(args, settings: Settings) -> int:
 
     from relief.stats import seed_set_stats
 
-    result = seed_set_stats(Path(settings.runs_dir) / args.run_id, Path(args.seeds))
+    result = seed_set_stats(Path(settings.runs_dir) / args.run_id, Path(args.seeds), args.variant)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
@@ -232,12 +256,16 @@ def _templates_review_sheet(args, settings: Settings) -> int:
     from pathlib import Path
 
     from relief.db import pg_connect
-    from relief.template_checks import review_sheet
+    from relief.template_checks import acceptance, review_sheet
     from relief.templates import usage_from_run
 
+    accepted = None
+    if args.scores:
+        with open(args.scores, encoding="utf-8") as f:
+            accepted = acceptance([json.loads(line) for line in f], _read_instances(settings, args.usage_run), args.tau)
     with pg_connect(settings) as pg:
         summary = review_sheet(pg, Path(args.bank), usage_from_run(Path(settings.runs_dir) / args.usage_run),
-                               args.coverage)
+                               args.coverage, accepted)
     print(json.dumps(summary, indent=2))
     return 0
 
@@ -280,6 +308,43 @@ def _seeds_usage(args, settings: Settings) -> int:
     return 0
 
 
+def _seeds_from_titles(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.candidates import KnowledgeBase
+    from relief.csvio import read_csv
+    from relief.db import pg_connect
+    from relief.seeds import from_titles, write_seeds
+
+    titles = read_csv(args.titles)
+    with pg_connect(settings) as pg:                                      # titles only need Postgres
+        seeds, report = from_titles(titles, KnowledgeBase(pg, None).resolve_titles, args.seed_set)
+    write_seeds(seeds, Path(args.out))
+    print(json.dumps(report | {"out": args.out}, indent=2, ensure_ascii=False))
+    return 0 if not report["unresolved"] else 1
+
+
+def _seeds_check(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief import relations
+    from relief.candidates import KnowledgeBase
+    from relief.db import pg_connect
+    from relief.seed_check import check, write_run
+    from relief.template_checks import read_bank
+
+    runs = Path(settings.runs_dir)
+    with pg_connect(settings) as pg:
+        kb = KnowledgeBase(pg, None)
+        result, usable = check(runs / args.run_id, read_bank(Path(args.bank)), relations.load(pg, settings.runs_dir),
+                               runs / args.reference if args.reference else None,
+                               lambda qids: {q: label for q, (label, _) in kb.labels(qids).items()})
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if args.write_run:
+        print(json.dumps(write_run(runs / args.run_id, runs / args.write_run, usable), indent=2))
+    return 0
+
+
 def _extract(args, settings: Settings) -> int:
     from pathlib import Path
 
@@ -290,7 +355,7 @@ def _extract(args, settings: Settings) -> int:
     seeds = args.qids or read_seeds(Path(args.seeds))
     out_dir = Path(settings.runs_dir) / args.run_id
     with pg_connect(settings) as pg, neo4j_driver(settings) as neo4j:
-        manifest = run_extract(KnowledgeBase(pg, neo4j), seeds, out_dir, settings.git_commit)
+        manifest = run_extract(KnowledgeBase(pg, neo4j), seeds, out_dir, settings.git_commit, args.max_edges or None)
     print(json.dumps(manifest, indent=2))
     print(f"written to {out_dir}")
     return 0
@@ -319,11 +384,26 @@ def _gold_sample(args, settings: Settings) -> int:
     return 0
 
 
+def _gold_second_round(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.gold import extend_overlap
+
+    print(json.dumps(extend_overlap(Path(args.gold_dir), args.n), indent=2))
+    return 0
+
+
 def _gold_report(args, settings: Settings) -> int:
     from pathlib import Path
 
-    from relief.gold import report
+    from relief.gold import agreement_rounds, report
 
+    if args.agreement_only:
+        print(json.dumps(agreement_rounds(Path(args.gold_dir)), indent=2))
+        return 0
+    if not args.instances and not args.run_id:
+        print("gold report needs --run-id or --instances (or --agreement-only)", file=sys.stderr)
+        return 2
     path = Path(args.instances) if args.instances else Path(settings.runs_dir) / args.run_id / "instances.jsonl"
     with open(path, encoding="utf-8") as f:
         instances = [json.loads(line) for line in f]
@@ -389,6 +469,14 @@ def build_parser() -> argparse.ArgumentParser:
     templates_review.add_argument("--usage-run", required=True)
     templates_review.add_argument("--coverage", type=float, default=0.99)
     templates_review.set_defaults(handler=_templates_review_sheet)
+    templates_review.add_argument("--scores", help="pairs.jsonl of the run: adds reviewed rows that accept almost "
+                                                   "nothing or everything, and writes acceptance.csv (not for annotators)")
+    templates_review.add_argument("--tau", type=float, default=0.63, help="threshold for --scores")
+    templates_new = templates_commands.add_parser(
+        "new-version", help="copy a bank before a top-up review; the old version is never changed")
+    templates_new.add_argument("--from", dest="source", required=True, help="e.g. /runs/bank/full-v1")
+    templates_new.add_argument("--to", required=True, help="e.g. /runs/bank/full-v2")
+    templates_new.set_defaults(handler=_templates_new_version)
     templates_removed = templates_commands.add_parser(
         "removed-sheet", help="top-up sheet: the generated templates a review removed, for keep/drop")
     templates_removed.add_argument("--sheet", required=True, help="reviewed review_sheet.csv")
@@ -403,6 +491,8 @@ def build_parser() -> argparse.ArgumentParser:
         "apply-review", help="read the decisions of review_sheet.csv into the bank")
     templates_apply.add_argument("--bank", required=True)
     templates_apply.add_argument("--usage-run", required=True, help="for the reviewed coverage")
+    templates_apply.add_argument("--sheet", help="the filled-in sheet, if it isn't <bank>/review_sheet.csv (folders made "
+                                                 "by the container belong to root)")
     templates_apply.set_defaults(handler=_templates_apply_review)
     templates_coverage = templates_commands.add_parser(
         "coverage", help="reviewed-template share of a run's instances, and the most used unreviewed rows")
@@ -413,6 +503,7 @@ def build_parser() -> argparse.ArgumentParser:
     stats = commands.add_parser("stats", help="RELIEF summaries vs the original SUMMARY edges, per root and seed set")
     stats.add_argument("--run-id", required=True, help="a summarised run")
     stats.add_argument("--seeds", default="seeds/wikies_seeds.csv", help="CSV with qid and seed_sets columns")
+    stats.add_argument("--variant", help="a `summarise --variant` folder")
     stats.set_defaults(handler=_stats)
 
     infobox = commands.add_parser("infobox-stats", help="infobox field statistic (diagnostic; relief_infobox_* tables)")
@@ -435,22 +526,39 @@ def build_parser() -> argparse.ArgumentParser:
     seeds_usage.add_argument("--out", default="pilot/usage_roots.csv")
     seeds_usage.set_defaults(handler=_seeds_usage)
 
+    seeds_titles = seeds_commands.add_parser("from-titles", help="seed file from a list of Wikipedia titles")
+    seeds_titles.add_argument("--titles", required=True, help="CSV with title, and optionally category and qid "
+                                                              "(a qid is used as given, for titles the lookup can't find)")
+    seeds_titles.add_argument("--seed-set", required=True, help="name of the seed set, e.g. Vital3")
+    seeds_titles.add_argument("--out", required=True)
+    seeds_titles.set_defaults(handler=_seeds_from_titles)
+    seeds_check = seeds_commands.add_parser(
+        "check", help="levels 1 and 2 of a new seed set: enough facts, reviewed templates (after `extract`)")
+    seeds_check.add_argument("--run-id", required=True)
+    seeds_check.add_argument("--bank", required=True)
+    seeds_check.add_argument("--reference", default="seeds-v1",
+                             help="run to compare infobox fields and classes with; empty string: no comparison")
+    seeds_check.add_argument("--write-run", help="copy the roots that can reach 10 facts to this new run id")
+    seeds_check.set_defaults(handler=_seeds_check)
+
     score = commands.add_parser("score", help="R5-R6: NLI scores for every instance of an extract run (GPU)")
     score.add_argument("--run-id", required=True, help="extract run under the runs directory")
     score.add_argument("--bank", required=True, help="reviewed template bank folder (bank.tsv)")
     score.add_argument("--baseline-bank", help="bank folder before review, for the generated-templates comparison")
-    score.add_argument("--model", choices=["deberta", "roberta"], default="deberta")
+    score.add_argument("--model", choices=["roberta", "deberta"], default="roberta")
     summarise = commands.add_parser("summarise", help="R7-R8: decide and store the ground truth of a scored run")
     summarise.add_argument("--run-id", required=True)
     summarise.add_argument("--bank", required=True, help="bank folder the run was scored with (template ids)")
     summarise.add_argument("--model", choices=["roberta", "deberta"], default="roberta")
-    summarise.add_argument("--tau", type=float, default=0.63)
+    summarise.add_argument("--tau", type=float, required=True,
+                           help="threshold of this seed set: 0.63 for the WikES seeds, else from `relief evaluate`")
+    summarise.add_argument("--variant", help="write only to <run>/summaries/<NAME>/, to compare settings")
     summarise.add_argument("--aggregation", choices=["mean", "max"], default="mean")
     summarise.add_argument("--no-db", action="store_true", help="only write <run>/summaries/, not the tables")
     summarise.set_defaults(handler=_summarise)
     score.add_argument("--batch-size", type=int, default=64)
     score.add_argument("--dtype", choices=["float32", "float16"], default="float32",
-                       help="float32 (default) gives the same scores on any GPU; float16 output goes to scores/<model>-float16")
+                       help="float32 (default) gives the same scores on any GPU; float16 output goes to scores/<model>-float16_<bank>")
     score.set_defaults(handler=_score)
 
     evaluation = commands.add_parser("evaluate", help="R7 on the gold set: τ and settings on dev, figures on test")
@@ -458,12 +566,26 @@ def build_parser() -> argparse.ArgumentParser:
     evaluation.add_argument("--instances", required=True, help="instances.jsonl of the scored run (stratum sizes)")
     evaluation.add_argument("--scores", required=True, action="append", help="pairs.jsonl of `relief score`; repeatable")
     evaluation.add_argument("--out", required=True, help="folder for settings.csv, summary.json")
+    evaluation.add_argument("--tau", type=float, action="append", default=[], help="also test this fixed τ; repeatable")
+    evaluation.add_argument("--precision-target", type=float, default=0.90)
+    evaluation.add_argument("--min-recall", type=float, default=0.50,
+                            help="a τ with less recall doesn't count as reaching the target")
+    evaluation.add_argument("--final", action="store_true",
+                            help="open the test part (40%%); do this once, when everything is decided")
+    evaluation.add_argument("--setting", default="reviewed/mean/none", metavar="TEMPLATES/AGGREGATION/GUARD",
+                            choices=[f"{t}/{a}/{g}" for t in ("reviewed", "reviewed_present", "generated", "generic")
+                                     for a in ("mean", "max") for g in ("none", "0.5")],
+                            help="for the detailed files, if another setting won on dev, e.g. reviewed/max/none; --tau always "
+                                 "tests reviewed/mean/none")
+    evaluation.add_argument("--seeds", help="seed file with categories, for the results by topic")
     evaluation.set_defaults(handler=_evaluate)
 
     extract = commands.add_parser("extract", help="R1-R4: candidate instances (edge x evidence) for a list of roots")
     extract.add_argument("--seeds", default="pilot/pilot_seeds.csv", help="CSV with a `qid` column")
     extract.add_argument("--qids", nargs="+", help="roots given directly, instead of --seeds")
     extract.add_argument("--run-id", required=True, help="output folder name under the runs directory")
+    extract.add_argument("--max-edges", type=int, default=1_000_000,
+                         help="skip (and list) roots with more edges: a limit on time and memory; 0: no limit")
     extract.set_defaults(handler=_extract)
 
     gold = commands.add_parser("gold", help="gold-set annotation sheets")
@@ -476,10 +598,17 @@ def build_parser() -> argparse.ArgumentParser:
     gold_sample.add_argument("--minimum", type=int, default=30, help="minimum items per stratum")
     gold_sample.add_argument("--seed", type=int, default=2026)
     gold_sample.set_defaults(handler=_gold_sample)
+    gold_round = gold_commands.add_parser(
+        "second-round", help="after new labelling rules: put fresh split items into both sheets for a new agreement check")
+    gold_round.add_argument("--gold-dir", required=True)
+    gold_round.add_argument("--n", type=int, default=150)
+    gold_round.set_defaults(handler=_gold_second_round)
     gold_report = gold_commands.add_parser(
         "report", help="final labels (gold_labels.csv), agreement and Phase 1 figures after labelling")
     gold_report.add_argument("--gold-dir", required=True, help="folder with key.csv and the labelled sheets")
-    source = gold_report.add_mutually_exclusive_group(required=True)
+    gold_report.add_argument("--agreement-only", action="store_true",
+                             help="only the agreement of the two annotators, e.g. after the overlap")
+    source = gold_report.add_mutually_exclusive_group()
     source.add_argument("--run-id", help="extract run whose instances give the stratum sizes")
     source.add_argument("--instances", help="instances.jsonl path, instead of --run-id")
     gold_report.set_defaults(handler=_gold_report)

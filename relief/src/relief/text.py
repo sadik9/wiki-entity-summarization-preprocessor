@@ -51,6 +51,25 @@ INFOBOX_SKIP_FIELDS = {"image", "image_size", "imagesize", "image_upright", "upr
                        "signature_alt", "signature_size", "website", "url", "module", "embed", "child", "landscape",
                        "background", "logo", "logo_size", "logo_alt", "logo_caption", "honorific_prefix",
                        "honorific_suffix", "pronunciation", "footnotes", "native_name_lang", "image_caption"}
+# Images, flags, maps and their captions (policy §3): settlement, country, former-country and geography infoboxes name
+# these fields in many ways (image_coat, flag_p1, pushpin_map_caption, mapcaption, alt_map, symbol_type). Fields that
+# only look similar are kept: alt_names, flag_anthem, other_symbol, symbol, national_symbol.
+IMAGE_FIELD = re.compile(
+    r"(^|_)(image|images|img|photo|photos|picture|caption|captions|pushpin)\d*(_|$)"
+    r"|^(image|photo|map|logo|flag|seal|coat|shield|skyline)_?(caption|size|alt|width|link|border)\d*$|caption\d*$"
+    r"|^(alt|\w+_alt)$|^alt_(coat|flag|map|image|seal|shield|symbol|logo)\d*$"
+    r"|^(\w+_)?map\d*$|^map\d*_\w+$|^flag\d*$|^flag_([ps]?\d+|type|type_article|size|width)$"
+    r"|^(other_)?symbol_type(_article)?$|^(seal|shield|coat|logo|emblem)_type$")
+
+
+# roles and formats around pictures and maps are facts: picture_format, photo_editor, map_leader
+NOT_IMAGE = re.compile(r"_(format|editors?|artists?|leaders?|directors?)$")
+
+
+def is_image_field(key: str) -> bool:
+    return key in INFOBOX_SKIP_FIELDS or bool(IMAGE_FIELD.search(key) and not NOT_IMAGE.search(key))
+
+
 NAME_FIELDS = {"name", "birth_name", "birthname", "birth name", "full_name", "fullname", "native_name",
                "other_names", "othername", "also_known_as", "nickname", "pseudonym"}
 
@@ -290,7 +309,7 @@ def _infobox_fields(template: Template) -> list[InfoboxField]:
             fields.extend(_infobox_fields(child))
         # display-only fields: e.g. embed_title = "Military service", branch_label = "Branch"
         layout = key == "embed_title" or (key.endswith("_label") and key != "label")
-        if key in INFOBOX_SKIP_FIELDS or layout or nested or not param.showkey:
+        if is_image_field(key) or layout or nested or not param.showkey:
             continue
         items = []
         for item_code in _field_items(param.value):

@@ -158,21 +158,71 @@ def check(pg, scorer, bank: Path, instances: list[dict] | None) -> dict:
     return summary
 
 
-def review_sheet(pg, bank: Path, usage: Counter, coverage: float = 0.99) -> dict:
-    """One row per (property, direction) in order of usage, until `coverage` of all instances is reached."""
+FLAG_LOW, FLAG_HIGH, FLAG_MIN = 0.05, 0.95, 50          # reviewed rows that accept (almost) nothing or everything
+
+
+def acceptance(pairs: list[dict], instances: list[dict], tau: float) -> dict:
+    """(property, direction) -> (instances, share accepted at tau) with the run's reviewed template set."""
+    from relief.evaluate import instance_scores, norm_unit
+
+    scored, counts = instance_scores(pairs), defaultdict(lambda: [0, 0])
+    for i in instances:
+        values = scored.get((i["root"], i["subject"], i["predicate"], i["object"], norm_unit(i["unit"])), {}).get("reviewed")
+        if values:
+            cell = counts[(i["predicate"], "forward" if i["root_is_subject"] else "inverse")]
+            cell[0] += 1
+            cell[1] += sum(v[0] for v in values) / len(values) >= tau
+    return {key: (n, accepted / n) for key, (n, accepted) in counts.items()}
+
+
+def flagged_rows(accepted: dict) -> set:
+    return {key for key, (n, share) in accepted.items() if n >= FLAG_MIN and not FLAG_LOW < share < FLAG_HIGH}
+
+
+def rows_for_sheet(usage: Counter, reviewed: set, flagged: set, coverage: float) -> tuple[list, int]:
+    """Rows to put before the reviewer, most used first: every unreviewed row until reviewed rows would cover
+    `coverage` of the instances, and reviewed rows that are flagged for a second look."""
+    total, covered = sum(usage.values()) or 1, sum(n for key, n in usage.items() if key in reviewed)
+    chosen = []
+    for key, n in usage.most_common():
+        if key in reviewed:
+            if key in flagged:
+                chosen.append(key)
+        elif covered / total < coverage:
+            covered += n
+            chosen.append(key)
+    return chosen, covered
+
+
+def _has_decisions(path: Path) -> bool:
+    from relief.review import _read_csv
+
+    return path.exists() and any(row.get("decision") for row in _read_csv(path))
+
+
+def review_sheet(pg, bank: Path, usage: Counter, coverage: float = 0.99, accepted: dict | None = None) -> dict:
+    """review_sheet.csv: the rows still to review (rows_for_sheet). With `accepted` (from a scored run) reviewed rows
+    that accept almost nothing or everything are added without saying why, and acceptance.csv lists every row's
+    share. That file is not for the people who label the gold set: they must not know what RELIEF accepts."""
+    from relief.review import reviewed_rows
+
+    if _has_decisions(bank / "review_sheet.csv"):
+        raise FileExistsError(f"{bank / 'review_sheet.csv'} already has decisions; it is not overwritten")
     rows = read_bank(bank)
+    reviewed, flagged = reviewed_rows(rows), flagged_rows(accepted or {})
+    chosen, covered = rows_for_sheet(usage, reviewed, flagged, coverage)
     props = {p.pid: p for p in load_properties(pg, sorted({r["property_id"] for r in rows}))}
     total = sum(usage.values()) or 1
-    out, covered = [], 0
-    for (pid, direction), n in usage.most_common():
-        if covered / total >= coverage:
-            break
-        covered += n
+    out, running = [], sum(n for key, n in usage.items() if key in reviewed)
+    for pid, direction in chosen:
+        n, again = usage[(pid, direction)], (pid, direction) in reviewed
+        running += 0 if again else n
         prop = props.get(pid)
-        mine = [r for r in rows if r["property_id"] == pid and r["direction"] == direction and r["source"] == "generated"]
+        mine = [r for r in rows if r["property_id"] == pid and r["direction"] == direction
+                and r["source"] in (("generated", "reviewed") if again else ("generated",))]
         out.append({
             "property_id": pid, "label": prop.label if prop else "", "description": prop.description if prop else "",
-            "direction": direction, "instances": n, "cumulative_share": round(covered / total, 4),
+            "direction": direction, "instances": n, "cumulative_share": round(running / total, 4),
             "usable_templates": " | ".join(r["template"] for r in mine if r["usable"] == "True"),
             "rejected_templates": " | ".join(f"{r['template']} [{r['format_issue'] or 'nli'}]" for r in mine
                                              if r["usable"] != "True"),
@@ -183,5 +233,13 @@ def review_sheet(pg, bank: Path, usage: Counter, coverage: float = 0.99) -> dict
         writer = csv.DictWriter(f, fieldnames=list(out[0]) if out else ["property_id"])
         writer.writeheader()
         writer.writerows(out)
-    return {"rows": len(out), "properties": len({r["property_id"] for r in out}),
+    if accepted:
+        with open(bank / "acceptance.csv", "w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(["property_id", "label", "direction", "instances", "accepted_share", "reviewed", "flagged"])
+            for (pid, direction), (n, share) in sorted(accepted.items(), key=lambda x: -x[1][0]):
+                writer.writerow([pid, props[pid].label if pid in props else "", direction, n, round(share, 4),
+                                 (pid, direction) in reviewed, (pid, direction) in flagged])
+    return {"rows": len(out), "second_look": sum(key in reviewed for key in chosen),
+            "properties": len({r["property_id"] for r in out}),
             "coverage": round(covered / total, 4), "instances_total": total}

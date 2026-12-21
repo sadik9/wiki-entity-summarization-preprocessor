@@ -1,12 +1,16 @@
 """R7 decision and R8 storage: the RELIEF ground truth of a scored run.
 
-    relief summarise --run-id RUN --bank /runs/bank/<name> [--model roberta] [--tau 0.63] [--aggregation mean]
+    relief summarise --run-id RUN --bank /runs/bank/<name> --tau 0.63
+                    [--model roberta] [--aggregation mean] [--variant NAME]
 
 Decision (ground-truth policy §7, setting of 2026-12-08): an evidence's score is the mean P(entailment) over the
 reviewed templates of its (property, direction) row; an edge is accepted when its best evidence reaches tau (no
 contradiction guard). Of two accepted edges that state one fact (inverse properties, or one symmetric property in both
 directions, see relations.py) only the one with the root as subject is kept; the other is named in `collapsed_from`.
 `best_per_pair` marks, per (root, neighbour), the accepted edge with the highest score (2023 comparison variant).
+
+--tau has no default: the τ belongs to a seed set, not to RELIEF (plan, Phase 7). --variant writes to
+<run>/summaries/<NAME>/ only, to compare settings of one run without touching its ground truth or the database.
 
 Written (a re-run of the same run id replaces its rows):
     <run>/summaries/summaries.tsv, manifest.json
@@ -28,7 +32,7 @@ from pathlib import Path
 import relief
 from relief.anchors import _tsv
 from relief.evaluate import decide, norm_unit
-from relief.scoring import MODELS
+from relief.scoring import MODELS, find_scores
 from relief.template_checks import read_bank
 
 POLICY = {"model": "roberta", "templates": "reviewed", "aggregation": "mean", "tau": 0.63, "guard": None}
@@ -170,10 +174,10 @@ def store(pg, run_id: str, run_row: dict, pairs: list[dict], pair_ids: list[str]
 
 def summarise(pg, run_dir: Path, bank: Path, relations, git_commit: str, model: str = POLICY["model"],
               tau: float = POLICY["tau"], aggregation: str = POLICY["aggregation"],
-              templates: str = POLICY["templates"], write_db: bool = True) -> dict:
+              templates: str = POLICY["templates"], write_db: bool = True, variant: str | None = None) -> dict:
     with open(run_dir / "instances.jsonl", encoding="utf-8") as f:
         instances = [json.loads(line) for line in f]
-    scores = run_dir / "scores" / model
+    scores = find_scores(run_dir, model, bank)
     with open(scores / "pairs.jsonl", encoding="utf-8") as f:
         pairs = [json.loads(line) for line in f]
     score_manifest = json.loads((scores / "manifest.json").read_text(encoding="utf-8"))
@@ -186,7 +190,7 @@ def summarise(pg, run_dir: Path, bank: Path, relations, git_commit: str, model: 
     accepted = edges(evidence)
     summaries = collapse(accepted, relations)
 
-    out = run_dir / "summaries"
+    out = run_dir / "summaries" / variant if variant else run_dir / "summaries"
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "summaries.tsv", "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=SUMMARY_COLUMNS, delimiter="\t", lineterminator="\n",
@@ -202,11 +206,11 @@ def summarise(pg, run_dir: Path, bank: Path, relations, git_commit: str, model: 
                "relations_source": relations.source, "instances": len(instances), "evidence": len(evidence),
                "accepted_evidence": sum(e["accepted"] for e in evidence), "accepted_edges": len(accepted),
                "summaries": len(summaries)}
-    manifest = {**run_row, "collapsed": len(accepted) - len(summaries),
+    manifest = {**run_row, "variant": variant, "collapsed": len(accepted) - len(summaries),
                 "best_per_pair": sum(e["best_per_pair"] for e in summaries),
                 "roots": len({e["root"] for e in instances}),
                 "roots_with_summaries": len({e["root"] for e in summaries}), "scores": score_manifest}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    if write_db:
+    if write_db and not variant:
         store(pg, run_dir.name, run_row, pairs, pair_ids, evidence, summaries)
     return {k: v for k, v in manifest.items() if k != "scores"}

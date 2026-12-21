@@ -16,23 +16,16 @@ from __future__ import annotations
 
 import csv
 import json
+import shutil
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from relief.csvio import read_csv as _read_csv
 from relief.template_checks import CHECK_COLUMNS, read_bank
 from relief.templates import BANK_COLUMNS, format_issue
 
 TEMPLATE_DECISIONS = {"ok", "fix", "generic"}
-
-
-def _read_csv(path: Path) -> list[dict]:
-    """Excel saves with or without a BOM, and with ';' instead of ',' under some regional settings."""
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        header = f.readline()
-        f.seek(0)
-        delimiter = ";" if header.count(";") > header.count(",") else ","
-        return [{k.strip(): (v or "").strip() for k, v in row.items() if k}
-                for row in csv.DictReader(f, delimiter=delimiter)]
 
 
 def apply_template_review(bank_rows: list[dict], sheet: list[dict]) -> tuple[list[dict], list[str], set]:
@@ -55,19 +48,24 @@ def apply_template_review(bank_rows: list[dict], sheet: list[dict]) -> tuple[lis
                 if issue:
                     problems.append(f"review_sheet.csv line {n} ({key[0]} {key[1]}): {t!r} fails the format check "
                                     f"({issue})")
-        decided[key] = (decision, corrected)
+        listed = {t.strip() for t in row.get("usable_templates", "").split("|") if t.strip()}
+        decided[key] = (decision, corrected, listed)
     out = []
     for row in bank_rows:
-        if row["source"] == "reviewed" and (row["property_id"], row["direction"]) in decided:
-            continue                                                    # replaced by this import
         key = (row["property_id"], row["direction"])
+        if key in decided and row["source"] in ("generated", "reviewed"):
+            decision, _, listed = decided[key]
+            if row["source"] == "reviewed" and (decision != "ok" or (listed and row["template"] not in listed)):
+                continue                      # replaced by this import; ok keeps exactly the templates the sheet showed
+            if decision == "ok" and row["template"] in listed:
+                row = {**row, "usable": True}
         if row["source"] == "generated" and key in decided:
             decision = decided[key][0]
             row = {**row, "reviewed": True}
             if decision in ("fix", "generic"):
                 row["usable"] = False
         out.append(row)
-    for (pid, direction), (decision, corrected) in decided.items():
+    for (pid, direction), (decision, corrected, _) in decided.items():
         for rank, t in enumerate(corrected if decision == "fix" else [], 1):
             out.append({"template_id": f"{pid}:{direction}:r{rank}", "property_id": pid, "direction": direction,
                         "rank": rank, "template": t, "source": "reviewed", "format_ok": True, "format_issue": "",
@@ -127,11 +125,31 @@ def merge_removed(sheet: list[dict], removed: list[dict]) -> tuple[list[dict], l
     return out, problems, restored
 
 
+def reviewed_rows(bank_rows: list[dict]) -> set:
+    """(property, direction) rows a person has reviewed, whichever review it was."""
+    return {(r["property_id"], r["direction"]) for r in bank_rows
+            if r["source"] != "generic" and str(r.get("reviewed")) == "True"}
+
+
+def new_version(source: Path, target: Path) -> dict:
+    """Copy a bank for a top-up review, so the old version is never changed: bank.tsv and a manifest that names its
+    parent. The old review sheet stays with the old bank."""
+    if target.exists():
+        raise FileExistsError(f"{target} exists already; a bank version is never overwritten")
+    target.mkdir(parents=True)
+    shutil.copy(source / "bank.tsv", target / "bank.tsv")
+    path = source / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    manifest["based_on"] = {"bank": source.name, "review": manifest.pop("review", None),
+                            "earlier": manifest.get("based_on"), "copied_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    (target / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return {"written": str(target), "based_on": source.name}
+
+
 def reviewed_coverage(bank_rows: list[dict], instances: list[dict], top: int = 25) -> dict:
     """Share of a run's instances whose (property, direction) row was reviewed, and the most used unreviewed rows:
     the top-up review list for new seeds (plan: reviewed share >= 99%)."""
-    reviewed = {(r["property_id"], r["direction"]) for r in bank_rows
-                if r["source"] != "generic" and str(r.get("reviewed")) == "True"}
+    reviewed = reviewed_rows(bank_rows)
     usage = Counter((i["predicate"], "forward" if i["root_is_subject"] else "inverse") for i in instances)
     total = sum(usage.values()) or 1
     missing = sorted(((n, k) for k, n in usage.items() if k not in reviewed), reverse=True)
@@ -142,9 +160,9 @@ def reviewed_coverage(bank_rows: list[dict], instances: list[dict], top: int = 2
                                 "share": round(n / total, 4)} for n, k in missing[:top]]}
 
 
-def apply_review(bank: Path, instances: list[dict]) -> dict:
+def apply_review(bank: Path, instances: list[dict], sheet: Path | None = None) -> dict:
     usage = Counter((i["predicate"], "forward" if i["root_is_subject"] else "inverse") for i in instances)
-    rows, problems, keys = apply_template_review(read_bank(bank), _read_csv(bank / "review_sheet.csv"))
+    rows, problems, keys = apply_template_review(read_bank(bank), _read_csv(sheet or bank / "review_sheet.csv"))
     if problems:
         return {"written": False, "problems": problems}
     with open(bank / "bank.tsv", "w", encoding="utf-8", newline="") as f:
@@ -152,8 +170,9 @@ def apply_review(bank: Path, instances: list[dict]) -> dict:
                                 extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
-    summary = {"reviewed_directions": len(keys),
-               "reviewed_coverage": round(sum(usage[k] for k in keys) / (sum(usage.values()) or 1), 4)}
+    reviewed = reviewed_rows(rows) | keys                                # earlier reviews of this bank's parents count too
+    summary = {"reviewed_directions": len(reviewed), "in_this_sheet": len(keys),
+               "reviewed_coverage": round(sum(usage[k] for k in reviewed) / (sum(usage.values()) or 1), 4)}
     manifest_path = bank / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     manifest["review"] = summary

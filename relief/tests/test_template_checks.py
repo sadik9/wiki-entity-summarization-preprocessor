@@ -1,3 +1,5 @@
+import pytest
+
 from relief.template_checks import agreement_shares, direction_ok, fill, hypothesis_for, premise_for
 
 
@@ -35,3 +37,26 @@ def test_agreement_shares_against_the_majority():
     # majority: [T, T, F, T]
     assert shares == {"a": 1.0, "b": 0.75, "c": 0.25}
     assert agreement_shares({}) == {}
+
+
+def test_top_up_sheet_lists_unreviewed_rows_and_flagged_reviewed_ones():
+    from collections import Counter
+
+    from relief.template_checks import flagged_rows, rows_for_sheet
+
+    usage = Counter({("P31", "forward"): 60, ("P279", "inverse"): 30, ("P17", "forward"): 9, ("P1", "forward"): 1})
+    reviewed = {("P31", "forward")}
+    assert rows_for_sheet(usage, reviewed, set(), 0.99) == ([("P279", "inverse"), ("P17", "forward")], 99)
+    flagged = flagged_rows({("P31", "forward"): (60, 0.98), ("P279", "inverse"): (30, 0.0), ("P17", "forward"): (90, 0.5)})
+    assert flagged == {("P31", "forward")}                               # 30 instances are too few to judge a row
+    assert rows_for_sheet(usage, reviewed, flagged, 0.99)[0][0] == ("P31", "forward")
+
+
+def test_a_sheet_with_decisions_is_not_overwritten(tmp_path):
+    from collections import Counter
+
+    from relief.template_checks import review_sheet
+
+    (tmp_path / "review_sheet.csv").write_text("property_id,direction,decision\nP1,forward,ok\n", encoding="utf-8")
+    with pytest.raises(FileExistsError):
+        review_sheet(None, tmp_path, Counter())

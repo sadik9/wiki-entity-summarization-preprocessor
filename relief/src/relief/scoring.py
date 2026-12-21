@@ -1,7 +1,7 @@
 """R5 + R6: NLI scores for every candidate instance of an extract run.
 
     relief score --run-id pilot-r1r4-v5 --bank /runs/bank/full-v1 [--baseline-bank /runs/bank/full-v1/before-review]
-                 [--model deberta|roberta] [--batch-size 64]
+                 [--model roberta|deberta] [--batch-size 64]
 
 R5 premise: prose "{root}: {previous sentence} {sentence}", infobox "{root}'s {field}: {value}." (template_checks).
 R5 hypothesis: a bank template, filled with the root's label and the surface form found in the text.
@@ -13,7 +13,7 @@ Template sets per (property, direction); every set falls back to the generic sen
 Each (instance, template) pair is scored once, with the sets it belongs to, so every comparison of Phase 3 (template
 source, tense, max/mean, τ) runs afterwards without the GPU.
 
-Output: <run>/scores/<model>/pairs.jsonl (one line per pair: instance key, template, sets, p_entail, p_neutral,
+Output: <run>/scores/<model>_<bank>/pairs.jsonl (one line per pair: instance key, template, sets, p_entail, p_neutral,
 p_contra) and manifest.json (model + revision, banks, counts, seconds, pairs per second, GPU).
 """
 from __future__ import annotations
@@ -32,6 +32,25 @@ MODELS = {
     "roberta": ("FacebookAI/roberta-large-mnli", "2a8f12d27941090092df78e4ba6f0928eb5eac98"),
 }
 INSTANCE_KEY = ("root", "subject", "predicate", "object", "unit")
+
+
+def scores_name(model: str, bank: Path, dtype: str = "float32") -> str:
+    """One folder per model and bank, so scoring with a new bank keeps the earlier scores."""
+    return f"{model if dtype == 'float32' else f'{model}-{dtype}'}_{Path(bank).name}"
+
+
+def find_scores(run_dir: Path, model: str, bank: Path) -> Path:
+    """The scores of this model and bank; runs scored before 2026-12-21 have them in scores/<model>."""
+    path = run_dir / "scores" / scores_name(model, bank)
+    if path.exists():
+        return path
+    old = run_dir / "scores" / model
+    if (old / "manifest.json").exists():
+        used = Path(json.loads((old / "manifest.json").read_text(encoding="utf-8")).get("bank", "")).name
+        if used == Path(bank).name:
+            return old
+        raise FileNotFoundError(f"{old} was scored with bank {used!r}, not {Path(bank).name!r}")
+    raise FileNotFoundError(f"no {model} scores for bank {Path(bank).name!r} in {run_dir / 'scores'}")
 
 
 def template_sets(bank_rows: list[dict], baseline_rows: list[dict] | None) -> dict:
@@ -95,7 +114,7 @@ def score_run(pg, run_dir: Path, bank: Path, baseline: Path | None, model: str, 
     scores = scorer.score([(p["premise"], p["hypothesis"]) for p in pairs], batch_size)
     seconds = time.time() - start
 
-    out = run_dir / "scores" / (model if scorer.dtype == "float32" else f"{model}-{scorer.dtype}")
+    out = run_dir / "scores" / scores_name(model, bank, scorer.dtype)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "pairs.jsonl", "w", encoding="utf-8") as f:
         for pair, (p_e, p_n, p_c) in zip(pairs, scores):

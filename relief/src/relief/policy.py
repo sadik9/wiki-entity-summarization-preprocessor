@@ -1,6 +1,6 @@
 """Constants of the ground-truth policy (relief/docs/ground-truth-policy.md). Versioned with every run."""
 
-POLICY_VERSION = "2026-11-18"
+POLICY_VERSION = "2026-12-21"
 
 # §5.1 Wikimedia-internal entities (by P31)
 WIKIMEDIA_INTERNAL = {

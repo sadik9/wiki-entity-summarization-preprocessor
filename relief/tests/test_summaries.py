@@ -154,3 +154,44 @@ def test_reviewed_coverage_lists_the_most_used_unreviewed_rows():
     inst = [{"predicate": "P19", "root_is_subject": True}] * 3 + [{"predicate": "P20", "root_is_subject": True}]
     result = reviewed_coverage(bank, inst)
     assert result["reviewed_coverage"] == 0.75 and result["unreviewed_top"][0]["property_id"] == "P20"
+
+
+def test_a_variant_never_touches_the_ground_truth_of_the_run(tmp_path):
+    import json
+
+    from relief.summaries import summarise
+
+    run, bank = tmp_path / "run", tmp_path / "b1"
+    (run / "scores" / "roberta_b1").mkdir(parents=True)
+    bank.mkdir()
+    (bank / "bank.tsv").write_text("template_id\tproperty_id\tdirection\ttemplate\tsource\nP19:f:1\tP19\tforward\tt1\tgenerated\n")
+    i = inst("Q1", "P19", "Q5")
+    (run / "instances.jsonl").write_text(json.dumps(i) + "\n")
+    (run / "scores/roberta_b1/pairs.jsonl").write_text(json.dumps(pair(i, "t1", 0.7)) + "\n")
+    (run / "scores/roberta_b1/manifest.json").write_text(json.dumps({"dtype": "float32"}))
+    summarise(None, run, bank, REL, "c", tau=0.63, write_db=False)
+    before = (run / "summaries" / "summaries.tsv").read_bytes()
+    result = summarise(None, run, bank, REL, "c", tau=0.9, variant="C")          # pg is None: no database access
+    assert result["summaries"] == 0 and (run / "summaries" / "C" / "summaries.tsv").exists()
+    assert (run / "summaries" / "summaries.tsv").read_bytes() == before
+
+
+def test_level_5_by_topic_and_infobox(tmp_path):
+    import json
+
+    from relief.stats import seed_set_stats
+
+    (tmp_path / "summaries").mkdir()
+    (tmp_path / "instances.jsonl").write_text("")
+    (tmp_path / "roots.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (
+        {"root": "Q1", "infobox_fields": 4}, {"root": "Q2", "infobox_fields": 0}, {"root": "Q3", "skipped": "max_edges"})))
+    (tmp_path / "summaries" / "summaries.tsv").write_text("root\tsubject\tpredicate\tobject\tcollapsed_from\tbest_per_pair\n" + "".join(
+        f"Q1\tQ1\tP1\tQ{n}\t\tTrue\n" for n in range(10, 20)))
+    seeds = tmp_path / "seeds.csv"
+    seeds.write_text("qid,name,seed_sets,categories\nQ1,A,V,History\nQ2,B,V,Arts\n")
+    result = seed_set_stats(tmp_path, seeds)
+    assert result["level_5_by_topic"]["History"] == {"roots": 1, "enough_summaries": 1, "share": 1.0}
+    assert result["level_5_by_infobox"]["no"]["enough_summaries"] == 0
+    seeds.write_text("qid,name,seed_sets,categories\nQ9,A,V,History\n")
+    with pytest.raises(ValueError, match="--seeds"):
+        seed_set_stats(tmp_path, seeds)

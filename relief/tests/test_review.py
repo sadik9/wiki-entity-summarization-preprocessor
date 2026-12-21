@@ -1,4 +1,9 @@
-from relief.review import _read_csv, apply_template_review, merge_removed, removed_rows
+import csv
+import json
+
+import pytest
+
+from relief.review import _read_csv, apply_review, apply_template_review, merge_removed, removed_rows
 
 
 def _sheet_row(pid, direction, usable, decision, corrected, note=""):
@@ -85,3 +90,59 @@ def test_invalid_rows_are_reported_with_their_line():
     assert "line 2" in problems[0] and "unknown decision" in problems[0]
     assert "line 3" in problems[1] and "wrong_start" in problems[1]
     assert "without corrected_templates" in problems[2]
+
+
+def test_ok_keeps_templates_written_in_an_earlier_review():
+    first, _, _ = apply_template_review(BANK, [{"property_id": "P800", "direction": "forward", "decision": "fix",
+                                                "corrected_templates": "{subject} is famous for {object}."}])
+    rows, _, _ = apply_template_review(first, [{"property_id": "P800", "direction": "forward", "decision": "ok",
+                                                "corrected_templates": ""}])
+    assert [r["template"] for r in rows if r["source"] == "reviewed"] == ["{subject} is famous for {object}."]
+
+
+def test_top_up_in_a_new_version_counts_earlier_reviews(tmp_path):
+    from relief.review import new_version
+    from relief.template_checks import CHECK_COLUMNS
+    from relief.templates import BANK_COLUMNS
+
+    old = tmp_path / "v1"
+    old.mkdir()
+    with open(old / "bank.tsv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=BANK_COLUMNS + CHECK_COLUMNS, delimiter="\t", restval="", extrasaction="ignore")
+        w.writeheader()
+        w.writerows([{**r, "reviewed": "True"} if r["property_id"] == "P19" else r for r in BANK])
+    (old / "manifest.json").write_text(json.dumps({"model": "m", "review": {"reviewed_directions": 1}}))
+    before = (old / "bank.tsv").read_bytes()
+    new_version(old, tmp_path / "v2")
+    (tmp_path / "v2" / "review_sheet.csv").write_text(
+        "property_id,direction,decision,corrected_templates\nP54,forward,ok,\n", encoding="utf-8")
+    usage = [{"predicate": p, "root_is_subject": True} for p in ["P19"] * 6 + ["P54"] * 3 + ["P800"]]
+    result = apply_review(tmp_path / "v2", usage)
+    assert result == {"written": True, "reviewed_directions": 2, "in_this_sheet": 1, "reviewed_coverage": 0.9}
+    manifest = json.loads((tmp_path / "v2" / "manifest.json").read_text())
+    assert manifest["based_on"]["bank"] == "v1" and manifest["based_on"]["review"] == {"reviewed_directions": 1}
+    assert (old / "bank.tsv").read_bytes() == before
+    with pytest.raises(FileExistsError):
+        new_version(old, tmp_path / "v2")
+
+
+def test_going_back_from_fix_to_ok_restores_the_templates_the_sheet_showed():
+    row = {"property_id": "P800", "direction": "forward", "corrected_templates": "",
+           "usable_templates": "{subject} is known for the notable work {object}. | {subject} created the notable work {object}."}
+    fixed, _, _ = apply_template_review(BANK, [{**row, "decision": "fix", "corrected_templates": "{subject} is famous for {object}."}])
+    rows, _, _ = apply_template_review(fixed, [{**row, "decision": "ok"}])
+    mine = [r for r in rows if r["property_id"] == "P800" and r["source"] != "generic"]
+    assert [r["source"] for r in mine] == ["generated", "generated"] and all(str(r["usable"]) == "True" for r in mine)
+
+
+def test_a_sheet_from_another_folder_can_be_imported(tmp_path):
+    from relief.templates import BANK_COLUMNS
+
+    with open(tmp_path / "bank.tsv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=BANK_COLUMNS + ["usable"], delimiter="\t", extrasaction="ignore", restval="")
+        w.writeheader()
+        w.writerows(BANK)
+    sheet = tmp_path / "from_excel.csv"
+    sheet.write_text("property_id;direction;decision;corrected_templates\nP54;forward;ok;\n", encoding="utf-8-sig")
+    result = apply_review(tmp_path, [{"predicate": "P54", "root_is_subject": True}], sheet)
+    assert result["written"] and result["reviewed_coverage"] == 1.0

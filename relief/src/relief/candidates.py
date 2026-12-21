@@ -59,6 +59,13 @@ class KnowledgeBase:
                 "MATCH (r:WikiEntity {entityName: $q})-[e:HAS_TYPE]-(:WikiEntity) "
                 "RETURN startNode(e).entityName AS s, e.type AS p, endNode(e).entityName AS o", q=qid)]
 
+    def edge_count(self, qid: str) -> int:
+        """HAS_TYPE edges of an entity, both directions, without reading them (Neo4j's degree store)."""
+        with self.neo4j.session(database="neo4j") as session:
+            row = session.run("MATCH (n:WikiEntity {entityName: $q}) RETURN COUNT { (n)-[:HAS_TYPE]-() } AS edges",
+                              q=qid).single()
+        return row["edges"] if row else 0
+
     def classes(self, qids) -> dict[str, set[str]]:
         result: dict[str, set[str]] = {}
         with self.neo4j.session(database="neo4j") as session:

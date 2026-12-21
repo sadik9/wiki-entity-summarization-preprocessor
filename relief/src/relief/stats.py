@@ -1,6 +1,6 @@
 """Phase 4 statistics: RELIEF summaries vs the original WikES ground truth (the authors' SUMMARY edges).
 
-    relief stats --run-id RUN [--seeds seeds/wikies_seeds.csv]     <- after `relief summarise`
+    relief stats --run-id RUN [--seeds seeds/wikies_seeds.csv] [--variant NAME]     <- after `relief summarise`
 
 Per root: RELIEF summaries (and the best-one-per-pair variant), original SUMMARY triples, how many of those have
 evidence in the lead or infobox, and the overlap. An original triple counts as covered when RELIEF keeps it or its
@@ -15,6 +15,8 @@ import json
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
+
+from relief.csvio import read_csv
 
 MIN_SUMMARIES = 10                      # policy §8: roots below this are dropped from variant A
 
@@ -42,7 +44,7 @@ def per_root(instances: list[dict], reports: list[dict], summaries: list[dict], 
         q = rep["root"]
         original = with_evidence[q] | {tuple(t) for t in rep.get("original_gt_without_evidence", [])}
         rows.append({"root": q, "label": rep.get("label") or "", "seed_sets": "|".join(memberships.get(q, [])),
-                     "article": "error" not in rep, "relief": len(relief[q]), "relief_best_per_pair": best[q],
+                     "article": "error" not in rep, "infobox": "yes" if rep.get("infobox_fields") else "no", "relief": len(relief[q]), "relief_best_per_pair": best[q],
                      "original": len(original), "original_with_evidence": len(with_evidence[q] & original),
                      "original_in_relief": len(original & covered[q]),
                      "relief_in_original": len(relief[q] & original),
@@ -80,20 +82,34 @@ def aggregate(rows: list[dict]) -> dict:
     }
 
 
-def seed_set_stats(run_dir: Path, seeds: Path) -> dict:
-    with open(seeds, encoding="utf-8") as f:
-        memberships = {r["qid"]: [s for s in r.get("seed_sets", "").split("|") if s] for r in csv.DictReader(f)}
+def seed_set_stats(run_dir: Path, seeds: Path, variant: str | None = None) -> dict:
+    folder = run_dir / "summaries" / variant if variant else run_dir / "summaries"
+    listed = {r["qid"]: r for r in read_csv(seeds)}
+    memberships = {q: [s for s in r.get("seed_sets", "").split("|") if s] for q, r in listed.items()}
     with open(run_dir / "instances.jsonl", encoding="utf-8") as f:
         instances = [json.loads(line) for line in f]
     with open(run_dir / "roots.jsonl", encoding="utf-8") as f:
-        reports = [json.loads(line) for line in f]
-    with open(run_dir / "summaries" / "summaries.tsv", encoding="utf-8", newline="") as f:
+        reports = [r for r in map(json.loads, f) if not r.get("skipped")]           # above --max-edges: never extracted
+    with open(folder / "summaries.tsv", encoding="utf-8", newline="") as f:
         summaries = list(csv.DictReader(f, delimiter="\t"))
     rows = per_root(instances, reports, summaries, memberships)
+    if rows and not any(r["root"] in listed for r in rows):
+        raise ValueError(f"none of this run's roots is in {seeds}; give the run's own seed file with --seeds")
+    for r in rows:
+        r["topic"] = listed.get(r["root"], {}).get("categories", "").split("|")[0] or "unknown"
+
+    def level_5(column: str) -> dict:
+        out = {}
+        for value in sorted({r[column] for r in rows}):
+            group = [r["relief"] >= MIN_SUMMARIES for r in rows if r[column] == value]
+            out[value] = {"roots": len(group), "enough_summaries": sum(group), "share": _share(sum(group), len(group))}
+        return out
+
     sets = sorted({s for r in rows for s in r["seed_sets"].split("|") if s})
     result = {"run": run_dir.name, "min_summaries": MIN_SUMMARIES, "all": aggregate(rows),
+              "level_5_by_topic": level_5("topic"), "level_5_by_infobox": level_5("infobox"),
               "per_set": {s: aggregate([r for r in rows if s in r["seed_sets"].split("|")]) for s in sets}}
-    out = run_dir / "summaries"
+    out = folder
     (out / "stats.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     columns = [k for k in rows[0] if not k.startswith("_")] if rows else []
     with open(out / "per_root.csv", "w", encoding="utf-8", newline="") as f:

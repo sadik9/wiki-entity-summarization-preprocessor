@@ -1,7 +1,6 @@
 """R4: candidate instances, one per (candidate edge, evidence unit that mentions its neighbour); plus `relief extract`."""
 from __future__ import annotations
 
-import csv
 import json
 import re
 import time
@@ -13,10 +12,12 @@ from pathlib import Path
 
 import relief
 from relief.candidates import KnowledgeBase, RootContext
+from relief.csvio import read_csv
 from relief.mentions import AliasIndex, MentionStats, build_alias_index, find_mentions
 from relief.policy import NAMING_PROPERTIES, POLICY_VERSION
 from relief.text import Lead, page_links, prepare
 
+MAX_EDGES = 1_000_000          # roots with more edges are skipped: a limit on time and memory only (plan, Phase 7)
 MENTION_PRIORITY = ["link", "name", "label", "title", "redirect", "anchor"]
 FIELD_LABELS = "infobox-field-labels.tsv"
 
@@ -128,21 +129,32 @@ def extract_root(kb: KnowledgeBase, qid: str, use_anchors: bool) -> tuple[list[I
 
 
 def read_seeds(path: Path) -> list[str]:
-    with open(path, encoding="utf-8") as f:
-        return [row["qid"] for row in csv.DictReader(f)]
+    return [row["qid"] for row in read_csv(path)]
 
 
-def run_extract(kb: KnowledgeBase, seeds: list[str], out_dir: Path, git_commit: str) -> dict:
+def run_extract(kb: KnowledgeBase, seeds: list[str], out_dir: Path, git_commit: str,
+                max_edges: int | None = MAX_EDGES) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     anchors_meta = kb.anchors_available()
     use_anchors = bool(anchors_meta and anchors_meta.get("complete") == "True")
     start = time.time()
     totals = Counter()
+    skipped = []
     with open(out_dir / "instances.jsonl", "w", encoding="utf-8") as inst, \
             open(out_dir / "roots.jsonl", "w", encoding="utf-8") as roots:
         for n, qid in enumerate(seeds, 1):
             t0 = time.time()
+            edges = kb.edge_count(qid) if max_edges else None
+            if max_edges and edges > max_edges:
+                label = kb.labels([qid]).get(qid, (None, None))[0]
+                skipped.append({"root": qid, "label": label, "edges": edges})
+                roots.write(json.dumps({"root": qid, "label": label, "edges": edges, "skipped": "max_edges",
+                                        "error": f"{edges} edges, more than the limit of {max_edges}"},
+                                       ensure_ascii=False) + "\n")
+                print(f"[{n}/{len(seeds)}] {qid} {label}: skipped, {edges:,} edges (limit {max_edges:,})", flush=True)
+                continue
             instances, report = extract_root(kb, qid, use_anchors)
+            report["edges"] = edges
             report["seconds"] = round(time.time() - t0, 1)
             for instance in instances:
                 inst.write(json.dumps(asdict(instance), ensure_ascii=False) + "\n")
@@ -153,6 +165,7 @@ def run_extract(kb: KnowledgeBase, seeds: list[str], out_dir: Path, git_commit: 
                   f"{report['seconds']}s", flush=True)
     manifest = {"relief": relief.__version__, "git_commit": git_commit, "policy": POLICY_VERSION,
                 "anchors": anchors_meta, "anchors_used": use_anchors, "seeds": len(seeds),
+                "max_edges": max_edges, "skipped": skipped,
                 "instances": totals["instances"], "seconds": round(time.time() - start),
                 "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

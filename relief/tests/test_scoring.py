@@ -65,3 +65,22 @@ def test_unknown_property_is_reported():
     inst = {"root": "Q1", "subject": "Q1", "predicate": "P999", "object": "Q2", "unit": "s1", "root_is_subject": True,
             "evidence_type": "prose", "evidence": "x", "context": "", "mention": "y"}
     assert build_pairs([inst], {}, template_sets(BANK, None)) == ([], ["P999"])
+
+
+def test_scores_are_kept_per_bank_and_old_runs_stay_readable(tmp_path):
+    import json
+
+    import pytest
+
+    from relief.scoring import find_scores, scores_name
+
+    assert scores_name("roberta", "/runs/bank/full-v2") == "roberta_full-v2"
+    assert scores_name("deberta", "/runs/bank/full-v2", "float16") == "deberta-float16_full-v2"
+    old = tmp_path / "scores" / "roberta"
+    old.mkdir(parents=True)
+    (old / "manifest.json").write_text(json.dumps({"bank": "/runs/bank/full-v1"}))
+    assert find_scores(tmp_path, "roberta", "/runs/bank/full-v1") == old
+    with pytest.raises(FileNotFoundError, match="full-v1"):
+        find_scores(tmp_path, "roberta", "/runs/bank/full-v2")
+    (tmp_path / "scores" / "roberta_full-v2").mkdir()
+    assert find_scores(tmp_path, "roberta", "/runs/bank/full-v2").name == "roberta_full-v2"

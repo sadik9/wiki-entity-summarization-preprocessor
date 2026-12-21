@@ -69,3 +69,8 @@ Same image code, same bank and instances (identical premises and hypotheses):
 The pilot has 260 pairs per root, so RoBERTa float32 takes 0.6 s per root on sol (Phase 4: 335,745 pairs for the
 1,457 seeds in 721 s). Applying the setting with `relief summarise` to the laptop's and sol's float32 scores gives an
 identical `summaries.tsv` (1,467 summaries for the 50 pilot roots).
+
+## Repeating this evaluation with the current code (since 2026-12-21)
+`relief evaluate` now has a minimum recall of 0.50 by default. With `--min-recall 0 --final` all 32 settings of `round2-float32` come out exactly as here.
+With the default, the four DeBERTa settings with generic templates are listed as "not reached" with another τ, because they reached precision 0.90
+only with recall 0.13. The chosen setting (RoBERTa, reviewed, mean, τ = 0.63) is the same either way.

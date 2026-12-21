@@ -13,6 +13,8 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
+from relief.csvio import read_csv
+
 SHEET_COLUMNS = ["item_id", "root_label", "subject_label", "predicate_label", "object_label", "predicate_description",
                  "evidence_type", "evidence", "context", "mention", "found_by", "wikipedia_url",
                  "label", "reason", "note"]
@@ -59,8 +61,11 @@ def sample(instances: list[dict], n: int, minimum: int, seed: int) -> list[dict]
 
 def write_sheets(run_dir: Path, instances: list[dict], labels: dict, predicates: dict, pages: dict,
                  n: int = 1000, overlap: int = 300, calibration: int = 30, minimum: int = 30, seed: int = 2026) -> dict:
-    chosen = sample(instances, n + calibration, minimum, seed)
     out = run_dir / "gold"
+    if any(r["label"] for name in ("calibration", "annotator_A", "annotator_B") if (out / f"{name}.csv").exists()
+           for r in _sheet(out / f"{name}.csv").values()):
+        raise FileExistsError(f"the sheets in {out} already have labels; they are not overwritten")
+    chosen = sample(instances, n + calibration, minimum, seed)
     out.mkdir(parents=True, exist_ok=True)
 
     def row(i: int, inst: dict) -> dict:
@@ -107,18 +112,18 @@ def write_sheets(run_dir: Path, instances: list[dict], labels: dict, predicates:
 #     relief gold report --gold-dir relief/pilot/gold-pilot-r1r4-v4 --instances <run>/instances.jsonl
 # writes <gold-dir>/gold_labels.csv (one final label per item) and prints the report (also as gold_report.json).
 
-LABELS = {"yes", "no"}
+LABELS = {"yes", "no", "unsure"}          # unsure: left out of every figure and of τ, but counted (guidelines §5)
 REASONS = {"wrong_entity", "wrong_relation", "wrong_direction", "not_stated", "not_about_root"}
 
 
 def _sheet(path: Path) -> dict[str, dict]:
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        return {r["item_id"]: {k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)}
+    return {r["item_id"]: r for r in read_csv(path)}
 
 
 def final_labels(gold_dir: Path) -> tuple[dict[str, dict], list[str]]:
     """item_id -> {label, reason, source}. source: calibration (joint), A / B (one annotator), agreed (both, same
-    label; B's reason if A gave none), adjudicated (both, different labels; adjudication.csv decides)."""
+    label; B's reason if A gave none), adjudicated (adjudication.csv decides: needed when both labels differ, allowed
+    for any item, e.g. to settle an `unsure`). An item without a label yet is left out, so labelling can stop early."""
     key = _sheet(gold_dir / "key.csv")
     calib, a, b = (_sheet(gold_dir / f"{n}.csv") for n in ("calibration", "annotator_A", "annotator_B"))
     adjudication = _sheet(gold_dir / "adjudication.csv") if (gold_dir / "adjudication.csv").exists() else {}
@@ -126,18 +131,22 @@ def final_labels(gold_dir: Path) -> tuple[dict[str, dict], list[str]]:
 
     def pick(item, row, source, label_col="label", reason_col="reason"):
         label, reason = row[label_col].lower(), row[reason_col]
-        if label not in LABELS or (label == "no" and reason not in REASONS) or (label == "yes" and reason):
+        if not label:
+            return
+        if label not in LABELS or (label == "no" and reason not in REASONS) or (label != "no" and reason):
             problems.append(f"{item} ({source}): label {label!r}, reason {reason!r}")
         out[item] = {"label": label, "reason": reason, "source": source}
 
     for item in key:
-        if item in calib:
+        if item in adjudication:
+            pick(item, adjudication[item], "adjudicated", "final_label", "final_reason")
+        elif item in calib:
             pick(item, calib[item], "calibration")
         elif item in a and item in b:
+            if not a[item]["label"] or not b[item]["label"]:
+                continue
             if a[item]["label"].lower() == b[item]["label"].lower():
                 pick(item, a[item] if a[item]["reason"] or a[item]["label"].lower() == "yes" else b[item], "agreed")
-            elif item in adjudication:
-                pick(item, adjudication[item], "adjudicated", "final_label", "final_reason")
             else:
                 problems.append(f"{item}: A and B disagree and adjudication.csv has no decision")
         elif item in a or item in b:
@@ -147,18 +156,60 @@ def final_labels(gold_dir: Path) -> tuple[dict[str, dict], list[str]]:
     return out, problems
 
 
-def agreement(gold_dir: Path) -> dict:
-    """Cohen's kappa on the independent overlap labels (before adjudication)."""
+KAPPA_MIN, UNSURE_MAX = 0.80, 0.05         # level 3 of a seed set (plan, Phase 7)
+
+
+def agreement(gold_dir: Path, group: str | None = None) -> dict | None:
+    """Cohen's kappa over yes / no / unsure on the independent overlap labels (before adjudication), and the share of
+    these items at least one annotator marked unsure. None without an overlap (one annotator). group: only the items of
+    this `set` in key.csv, e.g. overlap_2, the fresh items of a second round."""
     a, b = _sheet(gold_dir / "annotator_A.csv"), _sheet(gold_dir / "annotator_B.csv")
-    both = sorted(set(a) & set(b))
+    key = _sheet(gold_dir / "key.csv") if group else {}
+    both = sorted(i for i in set(a) & set(b) if a[i]["label"] and b[i]["label"]
+                  and (group is None or key[i]["set"] == group))
+    if not both:
+        return None
     pairs = [(a[i]["label"].lower(), b[i]["label"].lower()) for i in both]
     n = len(pairs)
     observed = sum(x == y for x, y in pairs) / n
     expected = sum(sum(x == k for x, _ in pairs) * sum(y == k for _, y in pairs) for k in LABELS) / n / n
+    kappa = (observed - expected) / (1 - expected) if expected < 1 else 1.0
+    unsure = sum("unsure" in pair for pair in pairs) / n
     no_both = [i for i in both if a[i]["label"].lower() == b[i]["label"].lower() == "no"]
-    return {"items": n, "agreement": round(observed, 4), "kappa": round((observed - expected) / (1 - expected), 4),
+    return {"items": n, "agreement": round(observed, 4), "kappa": round(kappa, 4),
+            "unsure_share": round(unsure, 4), "passes": kappa >= KAPPA_MIN and unsure <= UNSURE_MAX,
             "disagreements": sum(x != y for x, y in pairs),
             "same_reason_when_both_no": f"{sum(a[i]['reason'] == b[i]['reason'] for i in no_both)}/{len(no_both)}"}
+
+
+def agreement_rounds(gold_dir: Path) -> dict:
+    """Agreement per overlap round; the last round decides level 3."""
+    groups = sorted({r["set"] for r in _sheet(gold_dir / "key.csv").values() if r["set"].startswith("overlap")})
+    return {g: agreement(gold_dir, g) for g in groups}
+
+
+def extend_overlap(gold_dir: Path, n: int = 150) -> dict:
+    """A second agreement round after the labelling rules were changed: the next n split items nobody has labelled yet
+    go into both sheets. Labelling the first overlap again would only show that both remember the discussion."""
+    names = ("annotator_A", "annotator_B")
+    sheets, key = {name: _sheet(gold_dir / f"{name}.csv") for name in names}, _sheet(gold_dir / "key.csv")
+    free = sorted(i for i, r in key.items() if r["set"] == "single"
+                  and not any(sheet.get(i, {}).get("label") for sheet in sheets.values()))[:n]
+    if len(free) < n:
+        raise ValueError(f"only {len(free)} unlabelled split items left, {n} wanted")
+    group = f"overlap_{1 + len({r['set'] for r in key.values() if r['set'].startswith('overlap')})}"
+    for i in free:
+        row = next(sheet[i] for sheet in sheets.values() if i in sheet)
+        for sheet in sheets.values():
+            sheet.setdefault(i, dict(row))
+        key[i]["set"] = group
+    for name, rows, encoding in [(n_, sheets[n_], "utf-8-sig") for n_ in names] + [("key", key, "utf-8")]:
+        ordered = [rows[i] for i in sorted(rows)]
+        with open(gold_dir / f"{name}.csv", "w", encoding=encoding, newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(ordered[0]))
+            writer.writeheader()
+            writer.writerows(ordered)
+    return {"round": group, "items": len(free), "first": free[0], "last": free[-1]}
 
 
 def weighted_rate(rows: list[dict], population: dict, include, hit) -> float | None:
@@ -226,9 +277,10 @@ def report(gold_dir: Path, instances: list[dict]) -> dict:
     population = defaultdict(int)
     for inst in instances:
         population["/".join(stratum(inst))] += 1
+    settled = {i: l for i, l in labels.items() if l["label"] != "unsure"}
     rows = [{"stratum": key[i]["stratum"], "label": l["label"], "reason": l["reason"],
              "in_original_gt": key[i]["in_original_gt"] == "True", "found_by": key[i]["stratum"].split("/")[1]}
-            for i, l in labels.items()]
+            for i, l in settled.items()]
     reasons = defaultdict(int)
     for r in rows:
         reasons[r["reason"] or "yes"] += 1
@@ -239,8 +291,10 @@ def report(gold_dir: Path, instances: list[dict]) -> dict:
     sources = defaultdict(int)
     for label in labels.values():
         sources[label["source"]] += 1
-    result = {"written": True, "items": len(labels), "sources": dict(sorted(sources.items())),
-              "labels_in_sample": dict(sorted(reasons.items())), "agreement": agreement(gold_dir),
+    result = {"written": True, "items": len(labels), "unsure_left_out": len(labels) - len(settled),
+              "not_labelled_yet": len(key) - len(labels), "sources": dict(sorted(sources.items())),
+              "labels_in_sample": dict(sorted(reasons.items())), "agreement": agreement(gold_dir, "overlap"),
+              "agreement_rounds": agreement_rounds(gold_dir),
               "population_instances": len(instances), "estimates": phase1_figures(rows, population),
               "per_stratum": per_stratum}
     (gold_dir / "gold_report.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

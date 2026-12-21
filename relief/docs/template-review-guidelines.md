@@ -271,6 +271,7 @@ The sheet is copied into the bank's run folder on `sol` and imported:
   (source `reviewed`); `generic` switches the generated ones off.
 - If a row has an unknown decision or a corrected template that breaks a rule of §4.12, the import lists it with its line
   number and writes **nothing**. Fix the sheet and import again; importing twice is safe.
+  A sheet in another folder is given with `--sheet`; for a top-up review work on a new bank version (`templates new-version`).
 - The **reviewed coverage** (the share of the usage run's instances whose row was reviewed) is written to the bank's
   `manifest.json`. Phase 2 is complete at ≥ 99%.
 
