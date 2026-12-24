@@ -1,17 +1,30 @@
 # Rebuilding the published ground truth with newer code
 
-**In one sentence:** the published RELIEF ground truth (run `seeds-v1`, dataset version `1.0.5-relief`) was made with commit `a5e7382` and stays as it is; rebuilding it with today's code gives the same ground truth except for **3 of 39,154 facts**.
+**In one sentence:** the published RELIEF ground truth (run `seeds-v1`, dataset version `1.0.5-relief`) was made with commit `a5e7382` and stays as it is; rebuilding it with today's code would remove **about 640 of 39,154 facts (1.6%, estimated)** that rest on the article body of 17 seeds, and change 3 others (measured).
 
-This page lists every change to the extraction since then and what it does to the published seeds. Measured on 2026-12-21 on the 2023-05-01 data.
+This page lists every change to the extraction since then and what it does to the published seeds, on the 2023-05-01 data. The first four were measured on 2026-12-21; the last two were found on 2026-12-24 and their effect is **estimated** until the affected seeds are run again.
 
 | Change | Commit | Effect on the 1,457 published seeds |
 |---|---|---|
 | Infobox image, flag, map and caption fields are no evidence | `b7d6947` | none: all 80,921 instances byte-identical |
 | Infobox footnote fields (`footnote_a`) are no evidence | `fe8cf8d` | none (same check) |
 | Sub-articles about a region ("Islam in Australia") are excluded through any property, policy §5.3 | `fe8cf8d` | none (same check) |
-| **Equally frequent link texts are chosen in alphabetical order** | the commit that added this page | **63 instances in 47 roots, 3 facts** |
+| **Equally frequent link texts are chosen in alphabetical order** | `e74cc67` | **63 instances in 47 roots, 3 facts** |
+| **The lead ends at the first heading, also after an unclosed italic mark** | the commit that added this line | **17 seeds, about 641 facts (estimate)** |
+| Picture fields of the Chinese-name infobox (`pic`, `piccap`) are no evidence | the same | 12 instances in 5 seeds, at most 1 fact (estimate) |
 
 The first three matter for new seed sets with countries and places; the published seeds have no such cases.
+
+## The fifth change: whole articles read as their lead
+Only the lead and the infobox are evidence (policy §3). The lead ends at the first heading. In a few articles the lead contains an italic mark (`''`) that is never closed; the parser then put the rest of the article, headings included, into the italics, so RELIEF read the whole body as the lead.
+
+**Found** on 2026-12-24, when a reviewer noticed that an example from "Buddhism" came from sentence 225 of its "lead". All 3,343 pages used so far were then checked: 17 published seeds, one more page of `usage-v1`, and "Buddhism" among the new seeds. No lead was cut too early, and none of the 50 pilot roots is affected, so the first gold set and the threshold 0.63 stay valid.
+
+**The seeds:** Berthe Morisot, Liza Minnelli, Josephine Baker, Olivia Newton-John, Franck Ribéry, Djibril Cissé, Sheryl Crow, David Lynch, Lea Michele, Cassandra Clare, Tarja Halonen, Johnny Depp, William Faulkner, Patti Smith, Liam Neeson, 50 Cent, Kate Bush.
+
+**The estimate:** a published fact counts as lost if none of its accepted passages is an infobox field or a sentence of the true lead. That gives 641 of these seeds' 1,131 facts; none for Tarja Halonen. Cassandra Clare would keep 7 facts and fall below the minimum of 10. The facts aren't wrong as such; the text that states them is outside the agreed scope.
+
+**The fix:** the first heading is looked for with italic and bold marks switched off, and only the text before it is parsed (`text.section0`). On the 3,343 pages this changes exactly the 19 affected ones.
 
 ## The fourth change: why extraction wasn't exactly repeatable
 To find an entity in a text without a link, RELIEF looks for the words that other articles use as link text for it. Per neighbour it reads the 200 most frequent link texts and uses the first 50 of them. When several texts were equally frequent at the cut, the code didn't say which to keep, so the order in which the database returned them decided. That order can differ between runs.
@@ -23,6 +36,8 @@ To find an entity in a text without a link, RELIEF looks for the words that othe
 **The published seeds were stable in practice.** Repeated with the old rule on 2026-12-21, they gave byte-identical instances to the run of 2026-12-09, though one root had a different number of names. The old code just didn't guarantee it.
 
 ## What a rebuild would change
+This table and the three facts below are about the fourth change only (order of the link texts), as measured on 2026-12-21.
+
 | | Published | Rebuilt |
 |---|---|---|
 | Instances | 80,921 | 80,921, of which 63 differ (16 rest on another passage or fact; in 46 only the matched word changes, in 1 only the rule that chose it) |
@@ -48,4 +63,4 @@ All 63 instances, before and after: [`rebuilding-the-ground-truth.tsv`](rebuildi
 ## What this means
 - **Published data:** `seeds-v1` and `1.0.5-relief` aren't replaced. To rebuild exactly these files, use commit `a5e7382`; the manifests record it.
 - **New runs** use the current code. Their results are repeatable on the same database.
-- **Comparisons** between the published seeds and newer seed sets are affected by at most these 3 facts.
+- **Comparisons** between the published seeds and newer seed sets (or the 2026 dump) must take the 17 seeds with body text into account; without them, at most 4 facts differ.

@@ -59,7 +59,8 @@ IMAGE_FIELD = re.compile(
     r"|^(image|photo|map|logo|flag|seal|coat|shield|skyline)_?(caption|size|alt|width|link|border)\d*$|caption\d*$"
     r"|^(alt|\w+_alt)$|^alt_(coat|flag|map|image|seal|shield|symbol|logo)\d*$"
     r"|^(\w+_)?map\d*$|^map\d*_\w+$|^flag\d*$|^flag_([ps]?\d+|type|type_article|size|width)$"
-    r"|^(other_)?symbol_type(_article)?$|^(seal|shield|coat|logo|emblem)_type$")
+    r"|^(other_)?symbol_type(_article)?$|^(seal|shield|coat|logo|emblem)_type$"
+    r"|^pic(ture)?_?(cap|caption|size|width|wh|alt|upright|tooltip|legend|description)?_?\d*$")    # Infobox Chinese: pic, piccap
 
 
 # roles and formats around pictures and maps are facts: picture_format, photo_editor, map_leader
@@ -288,15 +289,33 @@ def render(code, keep_newlines: bool = False, infobox: bool = False) -> tuple[st
     return _finish(_clean(marked, keep_newlines), renderer.links)
 
 
-def section0(wikitext: str):
-    """Everything before the first heading, as parsed wikicode."""
-    code = mwp.parse(wikitext)
-    nodes = []
+# tags whose content is shown as it is or isn't running text: a line like "== x ==" in them is no heading
+NO_HEADINGS_IN = {"ref", "pre", "nowiki", "math", "syntaxhighlight", "source", "gallery", "timeline", "score"}
+
+
+def _first_heading(code) -> int | None:
+    """Offset of the first heading in the wikitext, also inside a tag that was opened before it."""
+    offset = 0
     for node in code.nodes:
         if isinstance(node, Heading):
-            break
-        nodes.append(node)
-    return mwp.wikicode.Wikicode(nodes)
+            return offset
+        text = str(node)
+        if isinstance(node, Tag) and node.contents is not None and str(node.tag).strip().lower() not in NO_HEADINGS_IN:
+            inside, contents = _first_heading(node.contents), str(node.contents)
+            if inside is not None:
+                return offset + text.find(contents) + inside
+        offset += len(text)
+    return None
+
+
+def section0(wikitext: str):
+    """Everything before the first heading, as parsed wikicode.
+
+    Italic and bold marks are switched off while the heading is looked for: after an unclosed '' the parser puts the
+    following text, headings included, into the italics, and the whole article would count as its lead (until
+    2026-12-24 that happened in 17 published seeds, see docs/rebuilding-the-ground-truth.md)."""
+    end = _first_heading(mwp.parse(wikitext, skip_style_tags=True))
+    return mwp.parse(wikitext if end is None else wikitext[:end])
 
 
 def _infoboxes(code) -> list[Template]:

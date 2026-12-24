@@ -130,3 +130,44 @@ def test_image_flag_map_and_caption_fields_are_no_evidence():
                                            "photo_caption", "seal_link", "image_map2_caption", "flag_type_article"))
     assert not any(is_image_field(k) for k in ("other_symbol", "symbol", "coat_colour", "flagship", "sealed", "mapper",
                                                "picture_format", "photo_editor", "photo_artist", "map_leader"))
+
+
+def lead_texts(wikitext):
+    return [s.text for s in prepare(wikitext).sentences]
+
+
+def test_lead_ends_at_the_first_heading_although_a_mark_is_left_open():
+    """An italic mark that is never closed made the parser put the rest of the article, headings included, into italics:
+    the whole body of 17 published seeds and of "Buddhism" was read as the lead."""
+    body = "\n== Life ==\nShe lived in [[Paris]], says ''Le Monde'', and ''more.\n"
+    assert lead_texts("She was a ''[[painter]]." + body) == ["She was a painter."]
+    page = prepare("{{Infobox artist|field=[[Painting]]}}\nShe was a ''[[painter]]." + body)
+    assert [s.text for s in page.sentences] == ["She was a painter."]
+    assert [f.param for f in page.infobox] == ["field"]
+    for lead, end in (("She was a <small>painter.", "</small>"), ("<div>She was a painter.", "</div>"),
+                      ("<onlyinclude>She was a painter.", "</onlyinclude>")):
+        text = " ".join(lead_texts(f"{lead}\n== Life ==\nShe lived in Paris.{end}\n"))
+        assert "painter" in text and "Paris" not in text, lead
+    assert "Paris" not in " ".join(lead_texts("She painted.\n{|\n| A\n== Life ==\nShe lived in Paris.\n|}\n"))
+
+
+def test_only_real_headings_end_the_lead():
+    rest = " She lived in Paris.\n== Life ==\nBody."
+    for before in ("She painted.<!--\n== Note ==\n-->", "She painted.<ref>\n== Note ==\n</ref>",
+                   "She painted.{{efn|1=\n== Note ==\n}}", "She painted.<nowiki>\n== Note ==\n</nowiki>",
+                   "She painted.<pre>\n== Note ==\n</pre>"):
+        text = " ".join(lead_texts(before + rest))
+        assert "Paris" in text and "Body" not in text, before
+    assert lead_texts("No heading at all.") == ["No heading at all."]
+    assert lead_texts("== Life ==\nBody.") == []
+
+
+def test_picture_fields_of_the_chinese_infobox_are_no_evidence():
+    from relief.text import is_image_field
+
+    code = prepare("{{Infobox Chinese|pic=Yangtze (Chinese characters).svg|piccap=\"Yangtze\" in [[Chinese characters]]"
+                   "|picsize=80px|t=[[X]]}}\nText.")
+    assert [f.param for f in code.infobox] == ["t"]
+    assert all(is_image_field(k) for k in ("pic", "pic2", "piccap", "piccap2", "pic_size", "picwidth", "picalt",
+                                           "picupright", "pictooltip", "picturelegend", "picturedescription"))
+    assert not any(is_image_field(k) for k in ("pictureformat", "picture_format", "pickedby", "pickups", "picks"))

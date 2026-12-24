@@ -6,7 +6,7 @@ RElation extraction via LexIcal-matching and Entailment-based Filtering: a new g
 - What counts as ground truth: [`docs/ground-truth-policy.md`](docs/ground-truth-policy.md)
 - Gold-set labelling: [`docs/annotation-guidelines.md`](docs/annotation-guidelines.md)
 - Template-bank review: [`docs/template-review-guidelines.md`](docs/template-review-guidelines.md)
-- What changed in the code since the published ground truth, and its effect (3 of 39,154 facts): [`docs/rebuilding-the-ground-truth.md`](docs/rebuilding-the-ground-truth.md)
+- What changed in the code since the published ground truth, and its effect (about 1.6% of the facts, nearly all in 17 seeds): [`docs/rebuilding-the-ground-truth.md`](docs/rebuilding-the-ground-truth.md)
 
 ## Running it (Docker)
 RELIEF runs as the `relief` service of this repository's `compose.yaml`, next to Postgres and Neo4j, with GPU access.
