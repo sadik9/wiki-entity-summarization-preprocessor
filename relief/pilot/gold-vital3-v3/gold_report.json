@@ -1,0 +1,128 @@
+{
+  "written": true,
+  "items": 1029,
+  "unsure_left_out": 0,
+  "not_labelled_yet": 0,
+  "sources": {
+    "A": 350,
+    "B": 349,
+    "adjudicated": 34,
+    "agreed": 266,
+    "calibration": 30
+  },
+  "labels_in_sample": {
+    "not_about_root": 16,
+    "not_stated": 132,
+    "wrong_direction": 2,
+    "wrong_entity": 101,
+    "wrong_relation": 223,
+    "yes": 555
+  },
+  "agreement": {
+    "items": 300,
+    "agreement": 0.9533,
+    "kappa": 0.9056,
+    "unsure_share": 0.0,
+    "passes": true,
+    "disagreements": 14,
+    "same_reason_when_both_no": "106/126"
+  },
+  "agreement_rounds": {
+    "overlap": {
+      "items": 300,
+      "agreement": 0.9533,
+      "kappa": 0.9056,
+      "unsure_share": 0.0,
+      "passes": true,
+      "disagreements": 14,
+      "same_reason_when_both_no": "106/126"
+    }
+  },
+  "population_instances": 20572,
+  "estimates": {
+    "expressed_share": {
+      "estimate": 0.5501,
+      "ci95": [
+        0.5191,
+        0.5804
+      ]
+    },
+    "original_gt_precision": {
+      "estimate": 0.5791,
+      "ci95": [
+        0.5382,
+        0.6205
+      ]
+    },
+    "original_gt_recall": {
+      "estimate": 0.5099,
+      "ci95": [
+        0.4731,
+        0.5481
+      ]
+    },
+    "wrong_entity_share_link": {
+      "estimate": 0.042,
+      "ci95": [
+        0.0274,
+        0.0583
+      ]
+    },
+    "wrong_entity_share_unlinked": {
+      "estimate": 0.1887,
+      "ci95": [
+        0.1498,
+        0.2299
+      ]
+    },
+    "recall_gain": {
+      "estimate": 0.961,
+      "ci95": [
+        0.8245,
+        1.1139
+      ]
+    }
+  },
+  "per_stratum": {
+    "infobox/link/multi/relation": {
+      "items": 189,
+      "population": 4118,
+      "yes_share": 0.603
+    },
+    "infobox/link/single/relation": {
+      "items": 85,
+      "population": 1450,
+      "yes_share": 0.494
+    },
+    "infobox/unlinked/multi/relation": {
+      "items": 63,
+      "population": 889,
+      "yes_share": 0.254
+    },
+    "infobox/unlinked/single/relation": {
+      "items": 43,
+      "population": 377,
+      "yes_share": 0.442
+    },
+    "prose/link/multi/relation": {
+      "items": 237,
+      "population": 5358,
+      "yes_share": 0.603
+    },
+    "prose/link/single/relation": {
+      "items": 149,
+      "population": 3090,
+      "yes_share": 0.691
+    },
+    "prose/unlinked/multi/relation": {
+      "items": 153,
+      "population": 3189,
+      "yes_share": 0.379
+    },
+    "prose/unlinked/single/relation": {
+      "items": 110,
+      "population": 2101,
+      "yes_share": 0.545
+    }
+  }
+}
