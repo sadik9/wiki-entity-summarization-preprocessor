@@ -1,0 +1,7 @@
+model,bank,setting,tau_kind,tau,reached,part,unsure,items,accepted,precision,precision_ci95,recall,recall_ci95,wrong_instances,missed_instances
+roberta,full-v1,reviewed/mean/none,fixed,0.63,,dev,left_out,617,360,0.7002,"[0.6555, 0.748]",0.7457,"[0.6999, 0.7927]",3608,2874
+roberta,full-v1,reviewed/mean/none,fixed,0.63,,dev,as_no,617,360,0.7002,"[0.6555, 0.748]",0.7457,"[0.6999, 0.7927]",3608,2874
+roberta,full-v1,reviewed/mean/none,fixed,0.63,,dev,as_yes,617,360,0.7002,"[0.6555, 0.748]",0.7457,"[0.6999, 0.7927]",3608,2874
+roberta,full-v1,reviewed/mean/none,rule,0.8659,False,dev,left_out,617,224,0.7763,"[0.7208, 0.8323]",0.5088,"[0.4553, 0.5631]",1656,5551
+roberta,full-v1,reviewed/mean/none,rule,0.8659,False,dev,as_no,617,224,0.7763,"[0.7208, 0.8323]",0.5088,"[0.4553, 0.5631]",1656,5551
+roberta,full-v1,reviewed/mean/none,rule,0.8659,False,dev,as_yes,617,224,0.7763,"[0.7208, 0.8323]",0.5088,"[0.4553, 0.5631]",1656,5551

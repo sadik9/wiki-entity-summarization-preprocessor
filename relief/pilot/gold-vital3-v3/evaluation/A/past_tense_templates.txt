@@ -1,0 +1,77 @@
+{object} caused the destruction of {subject}.
+{object} created {subject}.
+{object} established {subject}.
+{object} followed {subject}.
+{object} founded {subject}.
+{object} had {subject} as a part.
+{object} influenced {subject}.
+{object} inspired the name of {subject}.
+{object} involved {subject}.
+{object} led to the destruction of {subject}.
+{object} led to the termination of {subject}.
+{object} occupied {subject}.
+{object} owned {subject}.
+{object} participated in {subject}.
+{object} preceded {subject}.
+{object} ratified {subject}.
+{object} served as the filming location for {subject}.
+{object} signed {subject}.
+{object} started {subject}.
+{object} was a conflict for {subject}.
+{object} was an influence on {subject}.
+{object} was based at {subject}.
+{object} was part of {subject}.
+{object} was the cause of the end of {subject}.
+{object} was the conflict in which {subject} served.
+{object} was the entity that {subject} broke away from.
+{object} was the organization that {subject} forked from.
+{object} was the owner of {subject}.
+{object} was the reason for the failure of {subject}.
+{object} was the reason {subject} ended.
+{object} was the source from which {subject} separated.
+{object} was the winner of {subject}.
+{subject} belonged to {object}.
+{subject} branched off from {object}.
+{subject} followed {object}.
+{subject} had its headquarters in {object}.
+{subject} had the political ideology of {object}.
+{subject} had {object} as a participant.
+{subject} included {object} as a participant.
+{subject} occurred during the period {object}.
+{subject} owned {object}.
+{subject} participated in {object}.
+{subject} received the {object}.
+{subject} was a member of {object}.
+{subject} was associated with the significant event {object}.
+{subject} was associated with the sport of {object}.
+{subject} was authored by {object}.
+{subject} was awarded the {object}.
+{subject} was built for {object}.
+{subject} was commissioned by {object}.
+{subject} was created by {object}.
+{subject} was designed by {object}.
+{subject} was developed by {object}.
+{subject} was discovered at {object}.
+{subject} was discovered by {object}.
+{subject} was established by {object}.
+{subject} was followed by {object}.
+{subject} was formed in {object}.
+{subject} was found in {object}.
+{subject} was founded by separating from {object}.
+{subject} was founded by {object}.
+{subject} was headquartered in {object}.
+{subject} was immediately caused by {object}.
+{subject} was influenced by {object}.
+{subject} was invented by {object}.
+{subject} was located in {object}.
+{subject} was made by {object}.
+{subject} was made for {object}.
+{subject} was named after {object}.
+{subject} was part of {object}.
+{subject} was replaced by {object}.
+{subject} was started by {object}.
+{subject} was succeeded by {object}.
+{subject} was superseded by {object}.
+{subject} was the owner of {object}.
+{subject} was written by {object}.
+{subject}'s religion or worldview was {object}.
