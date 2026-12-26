@@ -674,7 +674,7 @@ These cases were not decided by the earlier rules. They were settled on 2026-12-
 ---
 
 ## 18. Rules for articles that aren't about people
-Agreed by Andreas and Sadik on 24 December 2026, with additions on 26 December, for the new seed set (countries, rivers, diseases, religions, fields of study and more). They come on top of §4 to §17; where they differ, §18 wins for these articles. The codes in brackets (A1, B3 …) are the numbers of the rules. None of the examples is a row in your sheets.
+Agreed by Andreas and Sadik on 24 December 2026, with additions on 26 December (also from the calibration round), for the new seed set (countries, rivers, diseases, religions, fields of study and more). They come on top of §4 to §17; where they differ, §18 wins for these articles. The codes in brackets (A1, B3 …) are the numbers of the rules. None of the examples is a row in your sheets.
 
 ### 18.1 Five checks for `yes`
 For `yes`, all of these must hold. If one fails, the label is `no`:
@@ -694,7 +694,7 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 
 **Is the matched word the entity? (A2)**
 - **Yes**, if it refers to the same entity in context: also as a pronoun, a description or a phrase that points back ("the colony"). For a class, a plural or general mention of its members counts ("32 provinces").
-- **No**, if it means a namesake, another entity ("Jain monks" isn't *Jain monasticism*) or only a part of a concrete thing ("Horizon Deep" isn't *Tonga Trench*). Test: replace the word with the entity as its description explains it. Does the passage still say the same?
+- **No**, if it means a namesake, another entity ("Jain monks" isn't *Jain monasticism*) or only a part of a concrete thing ("Horizon Deep" isn't *Tonga Trench*). Test: replace the word with the entity as its description explains it. Does the passage still say the same? A word for a form of government isn't the office: "a presidential republic" doesn't name the president's office (`wrong_entity`).
 - **`found_by` only tells you how closely to check.** `link`: strong evidence, but Wikipedia sometimes links a part or a general word to another article. `label`, `title`, `redirect`: check for other meanings. `anchor`: check most closely, because general phrases like "the territory" often match the wrong entity.
 
 **What an infobox field means (A3)**
@@ -708,11 +708,13 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
   | `leader name` | *country of citizenship*, *head of state*, *head of government* | |
   | `leader title` | *office held by head of state*, *office held by head of government* | *country*, *applies to jurisdiction* (B5) |
   | `languages`, on a language's page `nation` and `states` | *official language*, *indigenous to* | *language used*, *country* of a language (B8) |
-  | `national anthem`, `currency` | *country of origin* | *country* (B5) |
+  | `national anthem` | *country of origin* | *country* (B5) |
+  | `currency` | *country of origin* | *country*, *applies to jurisdiction* (B5) |
   | `notableworks` | *author*, *director* | |
 
   `subdivision name: Indonesia` stays `no` for *country* although the value is a country: the field doesn't say what Indonesia is to the place.
 
+- **A field name that stays unclear in plain English** (`ld`, `iso1comment`) states nothing: `no` (`not_stated`).
 - **`free text`** has no field name. It counts only if the text itself states the relation. A bare list never does (`not_stated`).
 
 **One name contains the other (A4).** This alone expresses nothing: no *subclass of*, *instance of*, *part of* or *founded by*. The passage has to state or directly imply the relation. *Named after* is `yes` in two cases: the passage states where the name comes from ("named after X", "bears his name", "derived from X"), or the subject's name is clearly formed from the object's name with an ordinary ending ("Hitchcockian", "Himalayan", "Indonesians"), also as one word of a longer name ("Hitchcockian film"). A name that is only similar ("euro" and *Europe*), or that has the other name in it as a separate, unchanged word (*Mexico City* and *Mexico*), isn't enough.
@@ -771,7 +773,7 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *subclass of* | a kind, form, type or branch: "three broad forms of property: private property …"; for languages, species and other classes also "belongs to the Japonic … language family" | a statement about one concrete thing, such as a city (`wrong_relation`); a similar name; a bare list |
+| *subclass of* | a kind, type or branch, or a form in the sense of a kind: "three broad forms of property: private property …"; for languages, species and other classes also "belongs to the Japonic … language family" | a statement about one concrete thing, such as a city (`wrong_relation`); a form in the sense of an appearance or a stage of life (`wrong_relation`); a similar name; a bare list |
 | *instance of* | the subject is one: "X is a Y", "one of the world's most populous megacities", "the arcade video game Computer Space", "first man"; also a class word that clearly points back to the subject ("the country", "the empire") | the class word is said of others, not of the subject (`not_about_root`); only known from elsewhere, or only in the name (all `not_stated`) |
 | *part of*, *has part(s)*: places | one lies in, belongs to or makes up the other: "a country in the southern half of South America", "the Indian Ocean has … seas such as the … Bay of Bengal" | near each other, on the same route, named together (all `not_stated`) |
 | *part of*, *has part(s)*: fields, ideas, processes | it's a branch, stage or component of the larger one | a similar name; a mere link or application; an example of a kind rather than of a part |
@@ -791,6 +793,15 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 
 **Only a part of a place lies there** (for the properties in this table, whichever of the two places the article is about): if the evidence puts a named part of a place in or next to X, that counts for the whole place: "Of the 100 highest major peaks of the Rocky Mountains, 78 … are located in Colorado" → *located in: Colorado* is `yes` for the Rocky Mountains. The part has to be tied to the place. *Capital* and *contains* don't carry over from a part to the whole. This doesn't contradict A2: A2 asks whether the matched word names the entity ("Horizon Deep" isn't the name of the Tonga Trench), this rule asks where a place lies, shown by one of its parts.
 
+**Events in a place** (for *location*, *located in the administrative territorial entity* and *country*):
+
+| The passage says … | Example | Label |
+|---|---|---|
+| the event took place there | *1980 Summer Olympics – location – Moscow*: "Moscow was the host city of the 1980 Summer Olympics" | `yes` |
+| the event was done to the place itself: a conquest, siege, bombing, occupation or handover | *Spanish conquest of the Inca Empire – location – Inca Empire*: "The Spanish began the conquest of the Inca Empire in 1532" | `yes` |
+| the event is part of the country's history, but not where it took place; also fields such as `established event` | *2010 Myanmar general election – country – Myanmar*: "the military junta was officially dissolved following a 2010 general election" | `no` (`not_stated`) |
+| the place only took part, or the event only gives the time | *World War II – location – Africa*: "Most present states in Africa emerged from a process of decolonisation following World War II" | `no` (`not_stated`) |
+
 **Different or the same (B4)**
 
 | Property | `yes` when the evidence says | Not enough |
@@ -805,8 +816,8 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 |---|---|---|
 | *country*, infobox field | the field means that something belongs to the country, in either direction: `country`, `capital`, `capital of`, `largest city`, `legislature`, `currency`, `national anthem`; `leader title` for an office of the country: `leader title: President` → *President of South Korea – country – South Korea* | `subdivision name`; `residence` (all `wrong_relation`) |
 | *country*, sentence | it lies in, belongs to, was set up or is controlled by the country, or is a city, subdivision, institution, ethnic group or cultural entity of it: "Delhi ranks fifth among the Indian states" | it's only about an earlier state or colony (A5): the Mau Mau revolution in "the colony", before Kenya existed (`not_about_root`) |
-| *country* of a city, former state, organisation or event | the same rules; an event has to take place in the country, a former state has to be tied to today's country by the text | `subdivision name` (`wrong_relation`); it's only about an earlier state or colony (A5) |
-| *applies to jurisdiction* | the institution, court, law, office or body belongs to the country or has authority there, in a sentence or in a fitting field (`jurisdiction`, `legislature`, `judiciary`, and `leader title` for an office of this country, city or organisation): "The Hague holds the seat of the … Supreme Court" (*Netherlands*) | it's only located there, such as an international organisation |
+| *country* of a city, former state, organisation or event | the same rules; for events see "Events in a place" in B3; a former state has to be tied to today's country by the text | `subdivision name` (`wrong_relation`); it's only about an earlier state or colony (A5) |
+| *applies to jurisdiction* | the institution, court, law, office or body belongs to the country or has authority there, in a sentence or in a fitting field (`jurisdiction`, `legislature`, `judiciary`, `currency`, and `leader title` for an office of this country, city or organisation): "The Hague holds the seat of the … Supreme Court" (*Netherlands*) | it's only located there, such as an international organisation |
 | *country of origin* | it comes from, was made or was developed there: "originated in", "created in", `origin`, "native to", a national adjective for a work, dish or product; for a people also `demonym` | the country only uses or adopted it: `national anthem`, `currency` (`wrong_relation`, that's *country*) |
 
 **Relations between countries (B6)**
@@ -847,7 +858,7 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *facet of* | it's an aspect, teaching, component or subtopic of the larger topic: "every time cycle of the cosmology" (*Jainism*) | a similar name (A4) |
+| *facet of* | it's an aspect, teaching, component or subtopic of the larger topic, or a tool, person or figure that the passage ties to it: "every time cycle of the cosmology" (*Jainism*) | a similar name (A4) |
 | *has quality* | the subject has this non-material trait, also as an adjective: "Fascism is a far-right, authoritarian … ideology" | the adjective describes something else |
 | *religion or worldview* | the person, group, building, practice or institution belongs to the religion or is specifically associated with it; `religion` | the text means something else than the entity: "Jain monks" for *Jain monasticism* (`wrong_entity`) |
 | *worshipped by* | worship, or being a deity of the religion or group | only venerated or respected, as a founder, teacher or saint: "based on teachings attributed to the Buddha" (`wrong_relation`) |
