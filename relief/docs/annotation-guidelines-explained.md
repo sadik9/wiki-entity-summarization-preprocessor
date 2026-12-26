@@ -674,7 +674,7 @@ These cases were not decided by the earlier rules. They were settled on 2026-12-
 ---
 
 ## 18. Rules for articles that aren't about people
-Agreed by Andreas and Sadik on 24 December 2026, with additions on 26 December (also from the calibration round), for the new seed set (countries, rivers, diseases, religions, fields of study and more). They come on top of §4 to §17; where they differ, §18 wins for these articles. The codes in brackets (A1, B3 …) are the numbers of the rules. None of the examples is a row in your sheets.
+Agreed by Andreas and Sadik on 24 December 2026, with additions on 26 December (also from the calibration round), for the new seed set (countries, rivers, diseases, religions, fields of study and more). They come on top of §4 to §17; where they differ, §18 wins for these articles. The codes in brackets (A1, B3 …) are the numbers of the rules. None of the examples is a row in your sheets, except those in §18.4, which both of you have already labelled.
 
 ### 18.1 Five checks for `yes`
 For `yes`, all of these must hold. If one fails, the label is `no`:
@@ -694,7 +694,7 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 
 **Is the matched word the entity? (A2)**
 - **Yes**, if it refers to the same entity in context: also as a pronoun, a description or a phrase that points back ("the colony"). For a class, a plural or general mention of its members counts ("32 provinces").
-- **No**, if it means a namesake, another entity ("Jain monks" isn't *Jain monasticism*) or only a part of a concrete thing ("Horizon Deep" isn't *Tonga Trench*). Test: replace the word with the entity as its description explains it. Does the passage still say the same? A word for a form of government isn't the office: "a presidential republic" doesn't name the president's office (`wrong_entity`).
+- **No**, if it means a namesake, another entity ("Jain monks" isn't *Jain monasticism*) or only a part of a concrete thing ("Horizon Deep" isn't *Tonga Trench*). Test: replace the word with the entity as its description explains it. Does the passage still say the same? A word for a form of government isn't the office: "a presidential republic" doesn't name the president's office (`wrong_entity`). For linked words in infobox fields see §18.4.
 - **`found_by` only tells you how closely to check.** `link`: strong evidence, but Wikipedia sometimes links a part or a general word to another article. `label`, `title`, `redirect`: check for other meanings. `anchor`: check most closely, because general phrases like "the territory" often match the wrong entity.
 
 **What an infobox field means (A3)**
@@ -726,6 +726,7 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 
 **Disputed, uncertain or excluded (A6)**
 - **Doubt is `no` (`not_stated`):** "some physicists have suggested", "might be", "may be a dialect", "sometimes considered a dialect of Swahili, although other authorities consider it a distinct language", "are debated", "reportedly".
+- **Doubt about a detail only,** such as the time, doesn't count as doubt about the relation (§18.4).
 - **Frequency isn't doubt:** "usually caused by", "generally", "may include" (symptoms) and "may be used" (a treatment) count.
 - **Exclusions and negations are `no` (`not_stated`):** "excluding X", "except X", "other than X", "never X". Excluding a part of X doesn't say that the rest is included either.
 - **Two exceptions** (§18.3, B4): *different from* may rest on a negation ("X is not Y"), and *said to be the same as* on a disputed claim ("considered by some to be the same as").
@@ -824,7 +825,7 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *diplomatic relation* | formal ties, recognition, embassies or ambassadors, today or in the past: "maintains official diplomatic relations with …" | a common border, a war, a treaty that sets up no diplomatic ties, trade, membership in the same organisation (all `wrong_relation` if another relation is stated, else `not_stated`) |
+| *diplomatic relation* | formal ties, recognition, embassies or ambassadors, today or in the past: "maintains official diplomatic relations with …"; also a formal alliance between the two: "a major non-NATO ally of the United States" | a common border, a war, a treaty that sets up no diplomatic ties, trade, membership in the same organisation (all `wrong_relation` if another relation is stated, else `not_stated`) |
 | *shares border with* | they border or adjoin each other, on land or at sea | an area divided between countries (`wrong_relation`); a ranking or comparison (`not_stated`) |
 
 **People and offices (B7)**
@@ -878,6 +879,15 @@ The table only decides between `yes` and `no`. **Choose the reason afterwards wi
 | *replaces*, *replaced by* | one takes over the role or territory of the other, or absorbs it: "Since 1943, the Tokyo Metropolitan Government has administered the prefecture's 23 special wards (formerly Tokyo City)"; conquest that ended the other; `predecessor`, `successor` of states, offices and institutions: `predecessor: Western Satraps` | a later item in a series that replaces nothing; a new name only |
 
 `predecessor` and `successor` can express both pairs. The advice in the descriptions to use only one of them isn't binding (A7).
+
+### 18.4 Cases settled after the overlap
+Settled by both annotators on 26 December 2026. They show where the line is; use them for similar rows.
+
+| Question | `yes` | `no` |
+|---|---|---|
+| **A linked word in an infobox field isn't the entity's name.** It counts if both hold: the field is about this kind of thing, **and** the word stands for the entity there, as a general word for it or as one of its values. It doesn't count if the word is the name of something else | `calling code: +65` → *Telephone numbers in Singapore* (a value); `ethnic groups: … Others` → *demographics of Singapore* (a value); `official languages: … English …` on the article South Africa → *South African English* (a general word) | `fam: Castilian` → *West Iberian*: the name of another group; `official languages: None at the federal level` → *Australian Government*: the field isn't about the government (all `wrong_entity`) |
+| **What does a field express?** | `subgenres: … psychedelic rock` for *psychedelic rock – subclass of – rock music* | `coordinates: … type:city` for *instance of: city*, because it's a leftover code (`not_stated`); `tree: … Pagoda tree` for *official symbol* (`wrong_relation`); `regional scenes: … Slovenia` for *Slovenian rock – subclass of – rock music* (`wrong_relation`) |
+| **How much may a sentence imply?** | "The Blue Nile … flows into Sudan" for *basin country* of the Nile: the name "Blue Nile" is enough to tie this part to the river, so B3 applies; "kami veneration has been traced back to Japan's Yayoi period" for *location of formation* of Shinto, because the doubt is only about the time; "Because individuals with certain variants … reproduce more …, the population evolves" for *natural selection – facet of – evolution*; "The first commercial radio broadcast was transmitted …" after a sentence about radio communication, for *radio broadcasting – uses – radio communications* | "The Armistice … brought the fighting to a close, while the Paris Peace Conference imposed various settlements" for *World War I – has effect – Paris Peace Conference*: one after the other isn't cause and effect (`wrong_relation`) |
 
 ---
 
