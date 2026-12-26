@@ -1,12 +1,12 @@
 # RELIEF gold set: annotation guidelines, explained for newcomers
 
 **This is the main guideline for labelling** (since 26 December 2026). It explains every step for someone who has never
-worked with Wikidata, Wikipedia infoboxes or annotation projects. If anything here seems to disagree with
-`ground-truth-policy.md`, the policy decides, and please tell the project lead so this guide can be fixed. The shorter
-`annotation-guidelines.md` isn't updated any more.
+worked with Wikidata, Wikipedia infoboxes or annotation projects. If something is unclear or seems wrong, ask the
+project lead; `ground-truth-policy.md` has the last word.
 
 All examples below use rows that are **not** in your annotation sheets, so that reading this guide doesn't influence your
-answers on real items. The example sentences are shortened or made up for illustration; those in §18 are real.
+answers on real items. Most example sentences are shortened or made up. Most of those in §18 come from
+real passages, from the new articles or the first gold set.
 
 **Contents**
 1. What this project is, in two minutes
@@ -79,7 +79,7 @@ shown *says* it. This is the most common misunderstanding, so it is repeated in 
 | **Gold set** | The collection of rows that humans (you) label. The "gold standard" against which the programs are measured. | your sheets |
 | **Annotator** | A person who labels the gold set: you. | — |
 | **Calibration round** | A small first batch (30 rows) that both annotators label and then discuss, before the main work. | — |
-| **Overlap** | Rows given to *both* annotators, to measure how well you agree. You won't know which rows these are. | — |
+| **Overlap** | Rows given to *both* annotators, to measure how well you agree: the first 300 rows of both sheets. | — |
 | **Cohen's κ (kappa)** | A number between −1 and 1 that measures agreement between two annotators, corrected for agreement by chance. 1 = perfect. | — |
 
 ---
@@ -90,12 +90,12 @@ You receive one CSV file (a spreadsheet saved as plain text):
 
 | File | Who labels it | Rows |
 |---|---|---|
-| `calibration.csv` | both annotators, first | 30 |
-| `annotator_A.csv` | annotator A | 650 |
-| `annotator_B.csv` | annotator B | 649 |
+| `calibration.csv` (second gold set: your own copy, `calibration-andreas.csv` or `calibration-sadik.csv`) | both annotators, first | 30 |
+| `annotator_A.csv` | annotator A (Andreas) | 650 |
+| `annotator_B.csv` | annotator B (Sadik) | 649 |
 
-The folder also contains `key.csv` and `sample.json`. **Never open them.** They contain the answers' bookkeeping (which
-rows are shared, what the old program decided) and would bias your labels.
+The folder also contains `key.csv` and `sample.json`. **Never open them.** They contain the answers' bookkeeping
+(for example what the old program decided) and would bias your labels.
 
 You hand back **the same file**, with three columns filled in: `label`, `reason` and `note`. Do not change anything
 else (see §15).
@@ -104,11 +104,12 @@ else (see §15).
 
 ## 4. Every column of the sheet, explained
 
-The sheet has 15 columns. The first 12 are information for you; the last 3 are for your answers.
+The sheet has 17 columns. The first 14 are information for you; the last 3 are for your answers. (The sheets of the first
+gold set have no description columns for the two entities.)
 
 ### `item_id`
 A unique, stable ID for the row, such as `G0417`. It's how your answers are matched up with everything else, so
-**never edit it**. The numbers have no meaning; rows are in a random order on purpose.
+**never edit it**. The rows are in a random order on purpose; the numbers only keep that order.
 
 ### `root_label`
 The name of the entity whose Wikipedia article the evidence comes from. When the evidence says "he", "she", "it",
@@ -122,7 +123,7 @@ rather than "the US", or *2005 French Open – men's singles* for one specific t
 
 ### `predicate_label`
 The name of the Wikidata **property** (also called the predicate): the kind of relation. Examples: *place of birth*,
-*employer*, *member of sports team*, *cast member*, *given name*. How to read it is explained in §6 and §13.
+*employer*, *member of sports team*, *cast member*, *given name*. How to read it is explained in §6, §13 and §18.3.
 
 ### `object_label`
 The English Wikidata name of the triple's **object**: the value of the property. Again either the root or another
@@ -141,6 +142,12 @@ examples:
 | *occupation* | "occupation of a person; see also field of work, position held" | the person's job or profession, not their topic |
 | *field of work* | "specialization of a person or organization; see P106 for the occupation" | the area or topic they work in; a job title that names an area also expresses it ("singer" → *singing*, §17) |
 
+### `subject_description` and `object_description`
+Wikidata's short description of the two entities. They tell you **which** entity is meant, because names can mislead:
+*Mercury* may be the planet, the metal or the god. Use them for the question "does the text mean this entity?" (§9.1).
+**They aren't evidence:** if a description says "Roman god" but the passage doesn't, the passage doesn't state it.
+A few entities have no description.
+
 ### `evidence_type`
 Either `prose` or `infobox`.
 - `prose`: the evidence is one sentence from the lead section.
@@ -150,11 +157,15 @@ Both kinds count as statements. The difference matters only for how you read the
 
 ### `evidence`
 **The text you judge.** For `prose`, one sentence from the lead, as it was in the Wikipedia version of **1 May 2023**
-(not today's version). For `infobox`, one field and its value, with several values separated by `;`, for example
+(not today's version). For `infobox`, one field and its value, with several values usually separated by `;`, for example
 `occupation: Singer; songwriter; actor`.
 
 Formatting such as bold, links, footnotes and citation markers has been removed. References, footnotes and image
-captions are never shown, because they are not evidence under our rules.
+captions aren't evidence under our rules.
+
+**Some passages show traces of the automatic text extraction:** a missing number or word, a leftover code, values without
+a separator, a note stuck to a value, or a sentence that starts or ends in the middle. That's normal. Judge what is there.
+Only if you can't understand the passage because of it, use `unsure` with a note.
 
 ### `context`
 The sentence **before** the evidence sentence, to help you understand it (e.g. who "she" is, or which event "that
@@ -225,6 +236,9 @@ implied**.
 | "Do I know this from somewhere else?" | Outside knowledge is not allowed. Judge only the evidence and context. |
 | "Is it stated further down in the article?" | Only the lead and the infobox count, and of those only the row's evidence and context. |
 
+**Judge every row by itself.** The same passage can express several properties, for example *country* and *applies to
+jurisdiction*, or *follows* and *replaces*. One `yes` never makes another row `no`.
+
 ---
 
 ## 6. Reading a triple: the most important skill
@@ -254,7 +268,8 @@ Most beginner mistakes come from reading the triple the wrong way round. Use thi
 | Lionel Messi – participant in – 2022 FIFA World Cup | "Messi was a participant in the 2022 FIFA World Cup" |
 
 ### 6.3 The root can be the object
-In about a third of rows the root is the **object**. The reading rule doesn't change:
+In many rows the root is the **object** (a third of the first gold set, more than half of the second). The reading rule
+doesn't change:
 - Root = Michael Curtiz. Triple: *Casablanca – director – Michael Curtiz*. Read: "Casablanca's director is Michael
   Curtiz". Evidence from Curtiz's article: "He is best known for directing *Casablanca* (1942)." → `yes`.
 
@@ -280,6 +295,7 @@ Ask: *after reading the triple with the rule, is the sentence I get true accordi
 3. **Find the mention** in the evidence. Ask: does it really refer to the triple's other entity? If not, look for the
    entity elsewhere in the passage before deciding: the fact counts wherever in the evidence it is stated.
 4. **Ask the one question** (§5): does the passage state or directly imply the triple, in this direction?
+   - If the article isn't about a person, use §18 for this step: the checks in §18.1, then the property's row in §18.3.
    - Yes, directly or as its inverse → `yes`. Done.
 5. If not, find the reason, checking in this order:
    1. Does the mention mean a different entity (and nothing else in the passage states the fact)? → `wrong_entity`.
@@ -321,7 +337,10 @@ reason** (§9).
 Use it rarely, only for real ambiguity in the *text*:
 - "can't tell whether 'Blue Hawaii' here is the film or the album";
 - "the sentence is grammatically ambiguous about who was born there";
-- "the infobox field name is an abbreviation I can't interpret, even after checking the article".
+- "the passage is so damaged that I can't tell what it says".
+
+A field name that stays unclear in plain English is no reason for `unsure`: it doesn't express the property, so the label
+is `no` (§18.2, A3).
 
 **Always write the reason in `note`.** `unsure` items are discussed after the round. If they stay unresolved, they are
 left out of the threshold calibration but counted and reported.
@@ -407,6 +426,7 @@ or sentence.
 | If the passage … | Reason |
 |---|---|
 | connects the pair in some *other* way (born there, nominated for it, partner of, played on it) | `wrong_relation` |
+| connects one of them only with something that *belongs to* the other (a museum holds her works, a country has UNESCO World Heritage Sites) | `not_stated`, unless §18.3 names another reason for the property |
 | doesn't connect the pair at all, or only lists them together | `not_stated` |
 
 ---
@@ -425,12 +445,12 @@ or sentence.
    wife" expresses *spouse*. But "grew up in" alone doesn't say "born in".
 6. **A place written with its region or country expresses each of them:** "born in Tupelo, Mississippi" expresses
    both *place of birth: Tupelo* and *place of birth: Mississippi* (§17). The same reading applies to the other place
-   properties (place of death, place of burial, residence).
+   properties (place of death, place of burial, residence, and the location properties in §18.3, B3).
 7. **Nationality words (demonyms) count for citizenship:** "American singer" → *country of citizenship: United States
    of America*. But "Polish-born" says where someone was born, not their citizenship.
-7. **Lists inside a sentence** ("… alongside A, B and C …") usually connect the root to each item in the same way;
+8. **Lists inside a sentence** ("… alongside A, B and C …") usually connect the root to each item in the same way;
    check the verb that governs the list.
-8. **Parenthetical asides and alternative names** are part of the sentence: "(née Skłodowska)" states her birth family
+9. **Parenthetical asides and alternative names** are part of the sentence: "(née Skłodowska)" states her birth family
    name.
 
 ---
@@ -444,7 +464,6 @@ An infobox row looks like `field: value; value; value`.
 2. **Field names can look technical.** They are the infobox's internal names, sometimes run together or abbreviated
    (e.g. `birthplace`, `yearsactive`, `frenchopenresult`). Read them in plain English ("birth place", "years active",
    "French Open result"). Don't use what the box on the page displays instead, or fields that aren't shown (§18.2, A3).
-   Newer sheets have tidier names; the meaning is the same.
 3. **The field must fit the property.** `resting_place: Graceland` does not express *place of death* (`no`,
    `wrong_relation`), even though the person may also have died there.
 4. **Values with codes:** sports infoboxes use results codes. For a Grand Slam field such as
@@ -461,6 +480,8 @@ An infobox row looks like `field: value; value; value`.
 ---
 
 ## 12. Name triples (given name, family name, …)
+
+*The second gold set has no such rows.*
 
 Wikidata records a person's name parts as separate items: *given name* (first and middle names), *family name*
 (surname), and a few rarer ones (*second family name* in Spanish names, *patronym or matronym*, …). These count as
@@ -488,7 +509,8 @@ Watch for:
 
 ## 13. Common properties and how to read them
 
-Direction as Wikidata stores it, so you know what the subject and object normally are.
+This table was made for articles about people; for all others, §18.3 comes first. Direction as Wikidata stores it, so you
+know what the subject and object normally are.
 
 | Property | Usual subject → object | Read as | Counts | Doesn't count |
 |---|---|---|---|---|
@@ -549,22 +571,30 @@ For articles that aren't about people, see the tables in §18.3. If a property i
 | Accepting rumours or plans | Not stated → `no`, `not_stated`. |
 | Using `unsure` when you mean "I don't know if it's true" | Truth doesn't matter; decide on the text. |
 | Giving two reasons, or none, for a `no` | Exactly one, using the order in §9. |
+| Using a description column as evidence | It only tells you which entity is meant (§4). |
+| Taking similar names as a relation ("nuclear physics" and *physics*) | The passage has to state it (§18.2, A4). |
+| Taking a class word that is said of others ("it traded with many cities") for the root | `no`, `not_about_root` (§18.3, B1). |
+| Taking a colony or an earlier state for today's country | Usually `no` (§18.2, A5). |
+| Reading `subdivision name: Indonesia` as *country* | The field is too general (§18.2, A3). |
 
 ---
 
 ## 15. Working with the spreadsheet
 
 1. **Open:** the files are CSV in UTF-8 (with a marker that makes Excel show accents correctly). Open with Excel,
-   LibreOffice Calc or Google Sheets. If accents look broken (e.g. "BuÃ±uel"), use the program's import function and
-   choose UTF-8.
+   LibreOffice Calc or Google Sheets. If accents look broken (e.g. "BuÃ±uel") or everything lands in one column (Excel
+   with German or Danish settings), close the file **without saving** and import it: Data → From Text/CSV, comma, UTF-8.
+   Excel may show a mention such as "April 1917" as "Apr-17"; the `evidence` column has the right text.
 2. **Only edit `label`, `reason`, `note`.** Never edit, delete, add or rename other columns or rows. Sorting and
-   filtering for your own convenience is fine as long as every row stays intact.
+   filtering for your own convenience is fine as long as every row stays intact. Sort by `item_id` again before you go
+   on, so that the first 300 rows stay the overlap.
 3. **Exact spellings:** `yes`, `no`, `unsure`; `wrong_entity`, `not_about_root`, `wrong_direction`, `wrong_relation`,
    `not_stated`. Lower case, no extra spaces. (Tip: use a drop-down list / data validation in your spreadsheet.)
-4. **Save as CSV, UTF-8:** in Excel, "File → Save As → CSV UTF-8 (Comma delimited)". Keep the file name. Don't save as
-   `.xlsx` only.
-5. **Work in the given order.** The rows are shuffled on purpose so that you don't judge many rows of one person in a
-   row and drift.
+4. **Save as CSV, UTF-8:** in Excel, "File → Save As → CSV UTF-8 (Comma delimited)". The plain "CSV" type breaks accents
+   and can't be read. Keep the file name. Don't save as `.xlsx` only.
+5. **Work in the given order, and stop after the first 300 rows** (the overlap). Hand in the file and wait for the
+   agreement result before you go on (§16.3). The rows are shuffled on purpose so that you don't judge many rows of one
+   article in a row and drift.
 6. **Take breaks**, e.g. every 50 rows. Tired annotators make more direction mistakes.
 7. **Don't discuss rows with the other annotator** during the main round (except in the calibration discussion and
    the adjudication afterwards), and don't open `key.csv` or `sample.json`.
@@ -574,31 +604,41 @@ For articles that aren't about people, see the tables in §18.3. If a property i
 ## 16. How the sheets are organised, and what happens after you finish
 
 ### 16.1 How the rows were chosen
-The rows come from 50 Wikipedia articles (the *pilot*), chosen at random from the four WikES categories of people. From
-all candidate rows RELIEF produced for them, about 1,000 were sampled so that every kind of case is represented:
-prose and infobox evidence, linked and unlinked mentions, pairs with one or several properties, and name triples. In
-the sheets, about 58% of rows are prose and 42% infobox; most mentions are links.
+There are two gold sets, both drawn in the same way and with the same number of rows:
+
+| Gold set | Articles | Rows |
+|---|---|---|
+| First (labelled) | 50 articles about people, chosen at random from the four WikES categories (the *pilot*) | 58% prose, 42% infobox |
+| Second (new seed set) | 323 Wikipedia "vital articles", none about people | 63% prose, 37% infobox, no name triples |
+
+From all candidate rows RELIEF produced for these articles, about 1,000 were sampled so that every kind of case is
+represented: prose and infobox evidence, linked and unlinked mentions, and pairs with one or several properties. Most
+mentions are links.
 
 | Part | Rows | Labelled by | Purpose |
 |---|---|---|---|
 | Calibration | 30 | both | practise and agree on rules; not counted in the agreement figure |
-| Overlap | 300 (hidden inside A and B) | both | measures agreement (κ); disagreements are resolved |
+| Overlap | 300 (the first 300 rows of A and B) | both | measures agreement (κ); disagreements are resolved |
 | A only | 350 | A | gold labels |
 | B only | 349 | B | gold labels |
 
-You can't tell which of your rows are overlap rows. That is intended: you should treat every row with the same care.
+The overlap rows come first: they are the first 300 rows of both sheets (`G0031` to `G0330`). Label them with the same care
+as all others, and don't talk about them until both of you are done.
 
 ### 16.2 The calibration round
-1. Both annotators label the 30 calibration rows independently.
-2. You compare every row and discuss each disagreement, using the guidelines.
+1. Both annotators label the 30 calibration rows independently, each in their own copy.
+2. You compare every row and discuss each disagreement, using the guidelines. The labels you agree on go into the
+   `calibration.csv` of the gold set's folder, which is the only calibration file the program reads. Your own copies are kept.
 3. Any rule you agree on (like the decisions in §17 and §18) is written into this guide, dated, before the main round.
    Both annotators then follow it.
 4. If the 30 rows showed systematic differences (one of you consistently stricter about something), a second small
-   calibration batch with fresh rows may follow.
+   calibration batch with fresh rows may follow; it is drawn separately, not taken from your sheets.
 
-### 16.3 After the main round
-1. **Agreement:** on the 300 overlap rows we compute Cohen's κ, overall and per kind of row, plus the raw percentage of
-   agreement.
+### 16.3 After the overlap, and after the main round
+1. **Agreement, after the first 300 rows:** we compute Cohen's κ and the raw percentage of agreement. For the second gold
+   set you go on with the other rows only if κ is at least 0.80 and at most 5% of the overlap rows are `unsure`.
+   Otherwise the rules are settled again (§16.4). You then get **new files** that already contain your labels; use only
+   these from then on. In them, both of you label `G0331` to `G0480`, stop again and wait for the result.
 2. **Adjudication:** you both look at each overlap row where you disagree and settle on one label. **The policy and
    guidelines decide**, not majority or persuasion. You still don't see RELIEF's scores.
 3. **Unresolvable rows** stay `unsure`: left out of the threshold calibration, but counted and reported.
@@ -609,14 +649,14 @@ Disagreement is information, not failure; but it must be handled before the labe
 | What the disagreements look like | Likely cause | What happens |
 |---|---|---|
 | Scattered, no pattern | slips, tiredness | settle them; nothing else |
-| A pattern (e.g. one annotator accepts implied facts the other rejects; one reads direction differently) | a rule is unclear or missing | the rule is clarified in writing, and **both annotators re-check their own single rows of that kind**, not just the overlap |
+| A pattern (e.g. one annotator accepts implied facts the other rejects; one reads direction differently) | a rule is unclear or missing | the rule is clarified in writing, and **both annotators re-check their own single rows of that kind** (if some are already labelled), not just the overlap |
 | Both read the guidelines correctly but still differ | the policy doesn't decide the case | a decision is made and recorded in the policy/guidelines with its date; affected rows are re-checked |
 
 Why re-check single rows: about 700 rows are labelled by only one of you. If one annotator is systematically stricter,
 those rows would follow two different standards, and the threshold would be calibrated on a mix of them.
 
 As a guide, κ of 0.8 or more counts as reliable, 0.67–0.8 as acceptable, and below 0.67 means the task as written is
-too ambiguous and needs the revision above.
+too ambiguous and needs the revision above. For the second gold set the limit is 0.80 (§16.3).
 
 ---
 
@@ -634,63 +674,63 @@ These cases were not decided by the earlier rules. They were settled on 2026-12-
 ---
 
 ## 18. Rules for articles that aren't about people
-Agreed by Andreas and Sadik on 24 December 2026, with additions on 26 December, for the new seed set (countries, rivers, diseases, religions, fields of study and more). They come on top of everything above. The codes in brackets (A1, B3 …) are the questions the rules answer.
+Agreed by Andreas and Sadik on 24 December 2026, with additions on 26 December, for the new seed set (countries, rivers, diseases, religions, fields of study and more). They come on top of §4 to §17; where they differ, §18 wins for these articles. The codes in brackets (A1, B3 …) are the numbers of the rules. None of the examples is a row in your sheets.
 
-- **The examples are real rows from these articles.** None of them is in your sheets.
-- **The first gold set keeps its labels.** Three of its items would get another label under these rules (G0237, G0713, G1013).
+### 18.1 Five checks for `yes`
+For `yes`, all of these must hold. If one fails, the label is `no`:
 
-### 18.1 Which check comes first
-For `yes`, all of these must hold. Check them in this order:
-
-| | Check | If it fails |
+| | Check | Usual reason if it fails |
 |---|---|---|
 | 1 | **Right entity** (A2) | `wrong_entity`, unless the evidence states the fact about the right entity elsewhere |
 | 2 | **Right root and right time** (A1, A5). The title can't turn an earlier state into the root | `not_about_root` or `not_stated` |
-| 3 | **Stated as a fact**, not disputed or excluded (A6). Exception: *different from* and *said to be the same as* | `not_stated` |
+| 3 | **Stated as a fact**, not disputed or excluded (A6, with exceptions for *different from* and *said to be the same as*) | `not_stated` |
 | 4 | **Right direction** | `wrong_direction` |
 | 5 | **The words or the field express this property** (A3, A4, A7, §18.3). An unclear field or a similar name is only a problem if nothing else in the evidence states the relation | `wrong_relation` or `not_stated` |
 
-The reason for `no` is still the first one that fits in the order of §9.
+The table only decides between `yes` and `no`. **Choose the reason afterwards with §9:** the first one that fits, in the order given there.
 
 ### 18.2 General rules
-**The passage never names the root (A1).** If neither sentence names the root, the title may supply it when the text clearly goes on about it ("the crown" in *Spanish Empire*, "signs and symptoms" in *Common cold*) and hasn't moved to another subject. The title supplies only the root: the relation itself must still be stated or directly implied.
+**The passage never names the root (A1).** If neither sentence names the root, the article's title (`root_label`) may supply it when the text clearly goes on about it ("the crown" in *Spanish Empire*, "signs and symptoms" in *Common cold*) and hasn't moved to another subject. The title supplies only the root: the relation itself must still be stated or directly implied.
 
 **Is the matched word the entity? (A2)**
-- **Yes**, if it refers to the same entity in context: also as a pronoun, a description or a phrase that points back ("the colony"). For a class, its members in the plural count ("32 provinces").
-- **No**, if it means a namesake, another entity ("Jain monks" isn't *Jain monasticism*) or only a part of a concrete thing ("Horizon Deep" isn't *Tonga Trench*). Test: replace the word with the entity's meaning in Wikidata. Does the passage still say the same?
+- **Yes**, if it refers to the same entity in context: also as a pronoun, a description or a phrase that points back ("the colony"). For a class, a plural or general mention of its members counts ("32 provinces").
+- **No**, if it means a namesake, another entity ("Jain monks" isn't *Jain monasticism*) or only a part of a concrete thing ("Horizon Deep" isn't *Tonga Trench*). Test: replace the word with the entity as its description explains it. Does the passage still say the same?
 - **`found_by` only tells you how closely to check.** `link`: strong evidence, but Wikipedia sometimes links a part or a general word to another article. `label`, `title`, `redirect`: check for other meanings. `anchor`: check most closely, because general phrases like "the territory" often match the wrong entity.
 
 **What an infobox field means (A3)**
 - **Read the field name in plain English**, with abbreviations and joined words resolved ("birthplace", "frenchopenresult"). Don't use fields that aren't shown, or what the template displays for the field.
 - **A field fits** when its plain meaning, together with what the value says, states or entails the property, also from the other side. A field with a specific meaning can express a more general property: `currency` → *country*, a results field → *participant in*.
-- **A general field can't express a more specific property**, unless the value says so:
+- **A general field can't express a more specific property**, unless the value says so. The usual reason is `wrong_relation`: the field connects the two, but less definitely or in another way.
 
-  | Field | Doesn't express |
-  |---|---|
-  | `subdivision name` | *country*, *basin country* |
-  | `leader name` | *country of citizenship*, *head of state*, *head of government* |
-  | `leader title` | *office held by head of state*, *office held by head of government* |
-  | `languages`, `nation`, `states` | *official language*, *indigenous to* |
-  | `national anthem`, `currency` | *country of origin* |
-  | `notableworks` | *author*, *director* |
+  | Field | Doesn't express | Does express |
+  |---|---|---|
+  | `subdivision name` | *country*, *basin country*, *located in or next to body of water* | |
+  | `leader name` | *country of citizenship*, *head of state*, *head of government* | |
+  | `leader title` | *office held by head of state*, *office held by head of government* | *country*, *applies to jurisdiction* (B5) |
+  | `languages`, on a language's page `nation` and `states` | *official language*, *indigenous to* | *language used*, *country* of a language (B8) |
+  | `national anthem`, `currency` | *country of origin* | *country* (B5) |
+  | `notableworks` | *author*, *director* | |
 
-- **`free text`** has no field name. It counts only if the text itself states the relation. A bare list never does.
+  `subdivision name: Indonesia` stays `no` for *country* although the value is a country: the field doesn't say what Indonesia is to the place.
 
-**One name contains the other (A4).** This alone expresses nothing: no *subclass of*, *instance of*, *part of* or *founded by*. The passage has to state or directly imply the relation. *Named after* is `yes` in two cases: the passage states where the name comes from ("named after X", "bears his name", "derived from X"), or the word is clearly formed from the other name ("Hitchcockian", "Himalayan", "Indonesians"). A name that is only similar ("euro" and *Europe*) or only contains the other one isn't enough.
+- **`free text`** has no field name. It counts only if the text itself states the relation. A bare list never does (`not_stated`).
+
+**One name contains the other (A4).** This alone expresses nothing: no *subclass of*, *instance of*, *part of* or *founded by*. The passage has to state or directly imply the relation. *Named after* is `yes` in two cases: the passage states where the name comes from ("named after X", "bears his name", "derived from X"), or the subject's name is clearly formed from the object's name with an ordinary ending ("Hitchcockian", "Himalayan", "Indonesians"), also as one word of a longer name ("Hitchcockian film"). A name that is only similar ("euro" and *Europe*), or that has the other name in it as a separate, unchanged word (*Mexico City* and *Mexico*), isn't enough.
 
 **An earlier time or another state (A5)**
-- **Before the root existed:** counts only if the passage itself ties the relation to the root ("in Nigeria", "in the country").
-- **Same territory, but ruled as another state or colony:** it's about that state, so `no` (`not_about_root`), unless the passage states the relation for the root itself. That the root later emerged from it isn't enough.
+- **Before the root existed:** counts only if the passage itself ties the relation to the root ("in Nigeria", "in the country"). Otherwise `no`: `not_about_root` if the relation is stated for another state or thing, `not_stated` if no such relation is stated at all (Castile, only "in Northern Iberia").
+- **Same territory, but ruled as another state or colony** (New South Wales as a British colony)**:** it's about that state, so `no` (`not_about_root`), unless the passage states the relation for the root itself. That the root later emerged from it isn't enough.
+- **For *follows*, *followed by*, *replaces* and *replaced by*,** the earlier state is itself one of the two entities. There B12 decides, not this rule.
 
 **Disputed, uncertain or excluded (A6)**
-- **Doubt is `no` (`not_stated`):** "some physicists have suggested", "might be", "may be a dialect", "sometimes considered … although other authorities disagree", "are debated", "reportedly".
+- **Doubt is `no` (`not_stated`):** "some physicists have suggested", "might be", "may be a dialect", "sometimes considered a dialect of Swahili, although other authorities consider it a distinct language", "are debated", "reportedly".
 - **Frequency isn't doubt:** "usually caused by", "generally", "may include" (symptoms) and "may be used" (a treatment) count.
-- **Exclusions are `no` (`not_stated`):** "excluding X", "except X". Excluding a part of X doesn't say that the rest is included either.
-- **Exception:** *different from* and *said to be the same as* are about differences and disputed sameness themselves, so these points don't apply to them (§18.3, B4).
+- **Exclusions and negations are `no` (`not_stated`):** "excluding X", "except X", "other than X", "never X". Excluding a part of X doesn't say that the rest is included either.
+- **Two exceptions** (§18.3, B4): *different from* may rest on a negation ("X is not Y"), and *said to be the same as* on a disputed claim ("considered by some to be the same as").
 
 **Conditions in the property's description (A7).** The core meaning is binding (*shares border with* needs a border, *official language* official status). Advice for Wikidata editors isn't: "not to be used for human beings", "of equal level", "creative work, food, phrase, product", "use P1382 if …".
 
-**Adjectives (new rule).** An adjective that describes one of the two entities in the triple expresses the matching relation: "South American country", said of Peru, → *continent*, "Indian states" → *country*, "authoritarian ideology" → *has quality*. It doesn't when it describes another noun ("his American films" says nothing about the director's citizenship), has another meaning ("Russian style" isn't the language), or is part of a name (A4).
+**Adjectives.** An adjective that describes one of the two entities in the triple expresses the matching relation: "South American country", said of Peru, → *continent*, "Indian states" → *country*, "authoritarian ideology" → *has quality*. It doesn't when it describes another noun ("his American films" says nothing about the director's citizenship), has another meaning ("Russian style" isn't the language), or is part of a name (A4; *named after* is the exception, see there).
 
 **Examples for the general rules**
 
@@ -718,18 +758,25 @@ The reason for `no` is still the first one that fits in the order of §9.
 | A7 | Lake Victoria – shares border with – Uganda | "The lake's area is divided among three countries: … Uganda 45%" | `no` (`wrong_relation`), that's division, not a border |
 
 ### 18.3 Rules by property
-"Says" means: states or directly implies. The reason for `no` stands in brackets where it's always the same.
+**Where to find a property:** *applies to jurisdiction* B5 · *basin country* B3 · *capital* B3 · *capital of* B3 · *contains the administrative territorial entity* B3 · *continent* B3 · *country* B3 and B5 and B8 · *country of citizenship* B7 · *country of origin* B5 · *different from* B4 · *diplomatic relation* B6 · *facet of* B10 · *field of this occupation* B9 · *field of work* B9 · *followed by* B12 · *follows* B12 · *foundational text* B10 · *has cause* B11 · *has effect* B11 · *has part(s)* B1, B2 · *has quality* B10 · *head of government* B7 · *head of state* B7 · *indigenous to* B8 · *instance of* B1, B2 · *is the study of* B9 · *language used* B8 · *located in or next to body of water* B3 · *located in the administrative territorial entity* B3 · *located in/on physical feature* B3 · *location* B3 · *member of* B1, B2 · *model item* B4 · *named after* §18.2, A4 · *office held by head of government* B7 · *office held by head of state* B7 · *official language* B8 · *part of* B1, B2 · *practiced by* B9 · *religion or worldview* B10 · *replaced by* B12 · *replaces* B12 · *said to be the same as* B4 · *shares border with* B6 · *studied by* B9 · *subclass of* B1, B2 · *worshipped by* B10.
+
+**A property that is neither here nor in §13** (about a fifth of the rows): use the `predicate_description`, the reading rule in §6 and the general rules in §18.2. For example *Danube – tributary – Inn*: the description says "watercourse that flows into an other one", so the triple reads "a tributary of the Danube is the Inn". "The Inn flows into the Danube" states it → `yes`.
+
+**How to read the tables**
+- "Says" means: states or directly implies.
+- **Direction still matters.** Where a row covers two opposite properties, the text may state the fact from either side, but the triple must be true as read with §6. "Smoking causes lung cancer": *lung cancer – has cause – smoking* is `yes`, *smoking – has cause – lung cancer* is `no` (`wrong_direction`).
+- **Reasons:** a reason in brackets covers only the item right before it, unless it says "all"; "all" covers every item before it that has no reason of its own. Where none is given, choose it with §9. "Another relation" always means one between the two entities themselves (§9.6).
 
 **Classes and parts (B1, B2)**
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
 | *subclass of* | a kind, form, type or branch: "three broad forms of property: private property …"; for languages, species and other classes also "belongs to the Japonic … language family" | a statement about one concrete thing, such as a city (`wrong_relation`); a similar name; a bare list |
-| *instance of* | the subject is one: "X is a Y", "one of the world's most populous megacities", "the arcade video game Computer Space", "first man"; also a class word that clearly points back to the subject ("the country", "the empire") | the class word means others (`not_about_root`); only known from elsewhere, or only in the name (`not_stated`) |
-| *part of*, *has part(s)*: places | one lies in, belongs to or makes up the other: "a country in the southern half of South America", "the Indian Ocean has … seas such as the … Bay of Bengal" | near each other, on the same route, named together (`not_stated`) |
-| … fields, ideas, processes | it's a branch, stage or component of the larger one | a similar name; a mere link or application; an example of a kind rather than of a part |
-| … bodies and things | the body, species or thing has, contains or consists of it, also only in one stage of life: "larva with gills" | mere contact or use |
-| *member of* | formal membership: "is a member of", "belongs to", "joined", founded it together with others | has UNESCO World Heritage Sites, works with it, signed a treaty with it, toured with it |
+| *instance of* | the subject is one: "X is a Y", "one of the world's most populous megacities", "the arcade video game Computer Space", "first man"; also a class word that clearly points back to the subject ("the country", "the empire") | the class word is said of others, not of the subject (`not_about_root`); only known from elsewhere, or only in the name (all `not_stated`) |
+| *part of*, *has part(s)*: places | one lies in, belongs to or makes up the other: "a country in the southern half of South America", "the Indian Ocean has … seas such as the … Bay of Bengal" | near each other, on the same route, named together (all `not_stated`) |
+| *part of*, *has part(s)*: fields, ideas, processes | it's a branch, stage or component of the larger one | a similar name; a mere link or application; an example of a kind rather than of a part |
+| *part of*, *has part(s)*: bodies and things | the body, species or thing has, contains or consists of it, also only in one stage of life: "larva with gills" | mere contact or use |
+| *member of* | formal membership: "is a member of", "belongs to", "joined", founded it together with others | has UNESCO World Heritage Sites (`not_stated`); works with it, signed a treaty with it, toured with it (all `wrong_relation` if stated between the two themselves, else `not_stated`) |
 
 **Where something lies (B3)**
 
@@ -738,27 +785,27 @@ The reason for `no` is still the first one that fits in the order of §9.
 | *located in the administrative territorial entity*, *location*, *continent*, *located in/on physical feature* | it lies in, on or within the place: "located in X", "a South American country", or a field that clearly fits | the place is only where an unrelated event or find happened (`not_stated`) |
 | *country* of a natural feature or region | it lies in, reaches into, crosses or flows through the country: "abut or cross five countries: Bhutan, India …" | "abuts" alone (that's a border); a find "at the Austrian–Italian border" (`not_stated`) |
 | *contains the administrative territorial entity* | the smaller one is a state, province, region or municipality of the larger one: "31 states and Mexico City", "the Mexican state of X". It doesn't have to be a direct subdivision | both are named, but the evidence doesn't connect them: "rebellion in the state of Chiapas" (*Mexico*, `not_stated`) |
-| *basin country* | the river or water flows through, drains, lies in or borders the country: "flows through India" | `subdivision name` |
-| *located in or next to body of water* | the place lies in, on, along or beside the water | `subdivision name` |
+| *basin country* | the river or water flows through, drains, lies in or borders the country: "flows through India" | `subdivision name` (`wrong_relation`) |
+| *located in or next to body of water* | the place lies in, on, along or beside the water | `subdivision name` (`wrong_relation`) |
 | *capital*, *capital of* | it is or was the capital or seat of government: "the former capital, Dar es Salaam" | the largest city; has government offices |
 
-**Only a part of a place lies there:** if the evidence puts a named part of a place in or next to X, that counts for the whole place: "Of the 100 highest major peaks of the Rocky Mountains, 78 … are located in Colorado" → *located in: Colorado* is `yes` for the Rocky Mountains. The part has to be tied to the place. *Capital* and *contains* don't carry over from a part to the whole. This doesn't contradict A2: A2 asks whether the matched word names the entity ("Horizon Deep" isn't the name of the Tonga Trench), this rule asks where a place lies, shown by one of its parts.
+**Only a part of a place lies there** (for the properties in this table, whichever of the two places the article is about): if the evidence puts a named part of a place in or next to X, that counts for the whole place: "Of the 100 highest major peaks of the Rocky Mountains, 78 … are located in Colorado" → *located in: Colorado* is `yes` for the Rocky Mountains. The part has to be tied to the place. *Capital* and *contains* don't carry over from a part to the whole. This doesn't contradict A2: A2 asks whether the matched word names the entity ("Horizon Deep" isn't the name of the Tonga Trench), this rule asks where a place lies, shown by one of its parts.
 
 **Different or the same (B4)**
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *different from* | the two are told apart because they could be confused: "to prevent confusion with", "not to be confused with", "X is not Y", or a contrast after they were once grouped together (fungi and plants) | a passing comparison; named together; one is a subdivision of the other |
-| *said to be the same as* | some see them as the same, or they mean the same: "often identified with", "synonymous with", "used interchangeably with" | a narrower definition: "Management is the administration of organizations" (`wrong_relation`); mere similarity |
+| *different from* | the two are told apart because they could be confused: "to prevent confusion with", "not to be confused with", "X is not Y", or a contrast after they were once grouped together (fungi and plants) | a passing comparison; named together; one is a subdivision of the other (`wrong_relation`) |
+| *said to be the same as* | some see them as the same, or they mean the same: "often identified with", "synonymous with", "used interchangeably with" | a narrower definition: "Management is the administration of organizations"; mere similarity (all `wrong_relation`) |
 | *model item* | it's the model for describing the subject. Ordinary text almost never says so | another relation is stated, such as *instance of* (`wrong_relation`) |
 
 **Countries and what belongs to them (B5)**
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *country*, infobox field | the field means that something belongs to the country, in either direction: `country`, `capital`, `capital of`, `largest city`, `legislature`, `currency`, `national anthem`; `leader title` for an office of the country: `leader title: President` → *President of South Korea – country – South Korea* | `subdivision name`; `residence` |
+| *country*, infobox field | the field means that something belongs to the country, in either direction: `country`, `capital`, `capital of`, `largest city`, `legislature`, `currency`, `national anthem`; `leader title` for an office of the country: `leader title: President` → *President of South Korea – country – South Korea* | `subdivision name`; `residence` (all `wrong_relation`) |
 | *country*, sentence | it lies in, belongs to, was set up or is controlled by the country, or is a city, subdivision, institution, ethnic group or cultural entity of it: "Delhi ranks fifth among the Indian states" | it's only about an earlier state or colony (A5): the Mau Mau revolution in "the colony", before Kenya existed (`not_about_root`) |
-| … root is a city, former state, organisation or event | the same rules; an event has to take place in the country, a former state has to be tied to today's country by the text | `subdivision name`; it's only about an earlier state or colony (A5) |
+| *country* of a city, former state, organisation or event | the same rules; an event has to take place in the country, a former state has to be tied to today's country by the text | `subdivision name` (`wrong_relation`); it's only about an earlier state or colony (A5) |
 | *applies to jurisdiction* | the institution, court, law, office or body belongs to the country or has authority there, in a sentence or in a fitting field (`jurisdiction`, `legislature`, `judiciary`, and `leader title` for an office of this country, city or organisation): "The Hague holds the seat of the … Supreme Court" (*Netherlands*) | it's only located there, such as an international organisation |
 | *country of origin* | it comes from, was made or was developed there: "originated in", "created in", `origin`, "native to", a national adjective for a work, dish or product; for a people also `demonym` | the country only uses or adopted it: `national anthem`, `currency` (`wrong_relation`, that's *country*) |
 
@@ -766,25 +813,25 @@ The reason for `no` is still the first one that fits in the order of §9.
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *diplomatic relation* | formal ties, recognition, embassies or ambassadors, today or in the past: "maintains official diplomatic relations with …" | a common border, a war, a treaty that sets up no diplomatic ties, trade, membership in the same organisation (`wrong_relation` if another relation is stated, else `not_stated`) |
+| *diplomatic relation* | formal ties, recognition, embassies or ambassadors, today or in the past: "maintains official diplomatic relations with …" | a common border, a war, a treaty that sets up no diplomatic ties, trade, membership in the same organisation (all `wrong_relation` if another relation is stated, else `not_stated`) |
 | *shares border with* | they border or adjoin each other, on land or at sea | an area divided between countries (`wrong_relation`); a ranking or comparison (`not_stated`) |
 
 **People and offices (B7)**
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *country of citizenship* of a person | citizenship or nationality: "American singer", "French citizen", `citizenship`, `nationality`; a nationality word also counts for a territory ("the first Puerto Rican") | holds an office there, `leader name`, plays for the country, military service, born, lives or works there, lived in a historical period (`wrong_relation` if another relation is stated, else `not_stated`) |
+| *country of citizenship* of a person | citizenship or nationality: "American singer", "French citizen", `citizenship`, `nationality`; a nationality word also counts for a territory ("the first Puerto Rican") | holds an office there, `leader name`, plays for the country, military service, born, lives or works there, lived in a historical period (all `wrong_relation` if another relation is stated, else `not_stated`): "The Gupta period produced scholars such as … Vatsyayana" is `wrong_relation` |
 | *country of citizenship* of a people | the group has the citizenship or nationality: "citizens of X", "X nationals" | it's part of the population: "minorities of Chinese" (*Malaysia*, `wrong_relation`, that's *country*) |
-| *head of state*, *head of government* | exactly this role, or a title that means it: "reigning monarch", "leads the government"; past ones count | "President", "Prime Minister" or "Chancellor" without the role; `leader name` (`wrong_relation`) |
-| *office held by head of state*, *… of government* | exactly this role of the office: "the president is head of state and head of government" | the title alone; `leader title` (`wrong_relation`) |
+| *head of state*, *head of government* | exactly this role, or a title that means it: "reigning monarch", "king" or "queen" reigning over the country, "leads the government"; past ones count | "President", "Prime Minister" or "Chancellor" without the role; `leader name` (all `wrong_relation`) |
+| *office held by head of state*, *… of government* | exactly this role of the office: "the president is head of state and head of government" | the title alone; `leader title` (all `wrong_relation`) |
 
 **Languages (B8)**
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *official language* | official status: "official language of", `official languages` | widely spoken; the most native speakers; `languages`, `regional languages`, `nation`, `states` (`wrong_relation`) |
+| *official language* | official status: "official language of", `official languages` | widely spoken; the most native speakers; `languages`, `regional languages`, `nation`, `states` (all `wrong_relation`) |
 | *language used* | it's spoken, written, used, official, or a first, national, regional or minority language there; `languages`, `official languages`, `recognized regional languages`, `spoken languages`; on a language's page also `states` and `nation` | whether it's a dialect of the language is disputed (A6) |
-| *indigenous to* | it's native or comes from there: "indigenous to", "native to" | it's only spoken there; `languages`, `official languages`, `nation`, `states` (`wrong_relation`) |
+| *indigenous to* (languages, but also species, food and customs) | it's native or comes from there: "indigenous to", "native to" | it's only spoken or found there, although the property's description says "is found"; `languages`, `official languages`, `nation`, `states` (all `wrong_relation`) |
 | *country* of a language | it's spoken, used or official there; `languages`, `official languages`; on a language's page also `states` and `nation`: `states: mainly in Tanzania, … Rwanda …` | whether it's a dialect of the language is disputed (A6) |
 
 **Fields of study and professions (B9)**
@@ -801,23 +848,25 @@ The reason for `no` is still the first one that fits in the order of §9.
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
 | *facet of* | it's an aspect, teaching, component or subtopic of the larger topic: "every time cycle of the cosmology" (*Jainism*) | a similar name (A4) |
-| *has quality* | the subject has this trait, also as an adjective: "Fascism is a far-right, authoritarian … ideology" | the adjective describes something else |
-| *religion or worldview* | the person, group, building, practice or institution belongs to the religion; `religion` | the text means something else than the entity: "Jain monks" for *Jain monasticism* (`wrong_entity`) |
-| *worshipped by* | worship, or being a deity of the religion or group | founder, teacher, respected: "based on teachings attributed to the Buddha" (`wrong_relation`) |
+| *has quality* | the subject has this non-material trait, also as an adjective: "Fascism is a far-right, authoritarian … ideology" | the adjective describes something else |
+| *religion or worldview* | the person, group, building, practice or institution belongs to the religion or is specifically associated with it; `religion` | the text means something else than the entity: "Jain monks" for *Jain monasticism* (`wrong_entity`) |
+| *worshipped by* | worship, or being a deity of the religion or group | only venerated or respected, as a founder, teacher or saint: "based on teachings attributed to the Buddha" (`wrong_relation`) |
 | *foundational text* | the text established the institution or movement, or is its founding charter; for religions also its central scripture: `scripture: Hebrew Bible` | a text that is only by the movement or about it |
 
 **Causes (B11)**
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
-| *has cause*, *has effect* | one causes the other, in either direction: "caused by", "leads to", "results in", "due to", "usually caused by"; symptoms of a disease or infection | "is associated with" (`wrong_relation`); an outbreak *of* the disease: "The Black Death … was a bubonic plague pandemic" (`wrong_relation`); disputed or suspected causes (A6) |
+| *has cause*, *has effect* | the text says that one causes the other: "caused by", "causes", "leads to", "results in", "due to", "usually caused by"; symptoms of a disease or infection | "is associated with" (`wrong_relation`); an outbreak *of* the disease: "The Black Death … was a bubonic plague pandemic" (`wrong_relation`); disputed or suspected causes (A6) |
 
 **One after the other (B12)**
 
 | Property | `yes` when the evidence says | Not enough |
 |---|---|---|
 | *follows*, *followed by* | one directly comes after the other, and they are different things; also conquest or annexation that ended the first: "The fall of Constantinople to the Ottoman Empire … marked the end of the Byzantine Empire"; `predecessor`, `successor` | a new name for the same thing: "Istanbul, formerly known as Constantinople" (`wrong_relation`); only the history of the earlier one (`not_stated`) |
-| *replaces*, *replaced by* | one takes over the role or territory of the other, or absorbs it: "Since 1943, the Tokyo Metropolitan Government has administered the prefecture's 23 special wards (formerly Tokyo City)"; `predecessor`, `successor` of states, offices and institutions: `predecessor: Western Satraps` | a later item in a series that replaces nothing; a new name only |
+| *replaces*, *replaced by* | one takes over the role or territory of the other, or absorbs it: "Since 1943, the Tokyo Metropolitan Government has administered the prefecture's 23 special wards (formerly Tokyo City)"; conquest that ended the other; `predecessor`, `successor` of states, offices and institutions: `predecessor: Western Satraps` | a later item in a series that replaces nothing; a new name only |
+
+`predecessor` and `successor` can express both pairs. The advice in the descriptions to use only one of them isn't binding (A7).
 
 ---
 
@@ -831,7 +880,8 @@ The reason for `no` is still the first one that fits in the order of §9.
 5. Otherwise `no` with **one** reason, first that applies:
    `wrong_entity` → `not_about_root` → `wrong_direction` → `wrong_relation` → `not_stated`.
 6. Truly ambiguous text → `unsure` + **note**.
-7. Ignore truth, importance, outside knowledge, and the rest of the article.
+7. Ignore truth, importance, outside knowledge, and the rest of the article. The two description columns only tell you
+   which entity is meant; they aren't evidence.
 8. Past facts count; plans, rumours and denials don't.
 9. Infobox: each value is a statement; the field must fit the property; only `W` means won.
 10. Names: only the root's own name, first sentence or name fields.

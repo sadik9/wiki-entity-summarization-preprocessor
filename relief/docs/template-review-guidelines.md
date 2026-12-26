@@ -199,8 +199,10 @@ Free text: why you decided as you did, doubts, anything to discuss. Optional, bu
    - **Narrower is fine.** A sentence may cover only some cases of the property, as long as it **implies** it:
      P735 *given name*: "{subject} has the first name {object}." misses middle names, but every first name is a given
      name ✔. P1344 *participant in*: "{subject} competes in {object}." misses exhibitions, but competing is taking part ✔.
-     The templates of a row work together: a fact counts as stated when **any** of them is entailed. So keep narrow
-     templates next to a broader one that covers the rest. (Phase 3 measured it: for first names, the NLI model
+     The templates of a row work together: in the setting in use, a fact's score is the **mean** over all templates of
+     the row. (Under the other tested setting, "max", one entailed template is enough.) So a narrow template may stay if
+     it fits most of the pairs in the row; one that fits only a few lowers the score of all the others. (Phase 3 measured
+     it for "max": for first names, the NLI model
      accepted "has the first name" at 0.99 where it gave "has the given name" 0.003.)
    - **Covered together?** Look at the examples: does at least one template fit each kind (people and teams,
      competitions and exhibitions)? If not, add a broader template.
@@ -237,6 +239,7 @@ better than three with one doubtful.
 
 ## 6. Worked examples (real rows of `full-v1`)
 The decisions below are illustrations of the rules, not instructions; the reviewer decides.
+They date from before the mean rule was written down (§5): some keep a narrow template that fits only a few pairs.
 
 | Row | Property, direction | Usable templates | Possible decision |
 |---|---|---|---|

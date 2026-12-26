@@ -376,10 +376,11 @@ def _gold_sample(args, settings: Settings) -> int:
     qids = {i[k] for i in instances for k in ("root", "subject", "object")}
     with pg_connect(settings) as pg, neo4j_driver(settings) as neo4j:
         kb = KnowledgeBase(pg, neo4j)
-        labels = {q: l or q for q, (l, _) in kb.labels(qids).items()}
+        found = kb.labels(qids)
+        labels = {q: l or q for q, (l, _) in found.items()}
         predicates = kb.predicate_labels({i["predicate"] for i in instances})
-    summary = write_sheets(run_dir, instances, labels, predicates, pages, args.n, args.overlap, args.calibration,
-                           args.minimum, args.seed)
+    summary = write_sheets(run_dir, instances, labels, predicates, pages, {q: d for q, (_, d) in found.items()},
+                           args.n, args.overlap, args.calibration, args.minimum, args.seed)
     print(json.dumps(summary, indent=2))
     return 0
 
@@ -389,7 +390,11 @@ def _gold_second_round(args, settings: Settings) -> int:
 
     from relief.gold import extend_overlap
 
-    print(json.dumps(extend_overlap(Path(args.gold_dir), args.n), indent=2))
+    try:
+        print(json.dumps(extend_overlap(Path(args.gold_dir), args.n), indent=2))
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
     return 0
 
 
@@ -399,7 +404,11 @@ def _gold_report(args, settings: Settings) -> int:
     from relief.gold import agreement_rounds, report
 
     if args.agreement_only:
-        print(json.dumps(agreement_rounds(Path(args.gold_dir)), indent=2))
+        try:
+            print(json.dumps(agreement_rounds(Path(args.gold_dir)), indent=2))
+        except ValueError as error:                       # a typing error in a sheet, or a file that isn't UTF-8
+            print(error, file=sys.stderr)
+            return 1
         return 0
     if not args.instances and not args.run_id:
         print("gold report needs --run-id or --instances (or --agreement-only)", file=sys.stderr)
@@ -407,7 +416,11 @@ def _gold_report(args, settings: Settings) -> int:
     path = Path(args.instances) if args.instances else Path(settings.runs_dir) / args.run_id / "instances.jsonl"
     with open(path, encoding="utf-8") as f:
         instances = [json.loads(line) for line in f]
-    result = report(Path(args.gold_dir), instances)
+    try:
+        result = report(Path(args.gold_dir), instances)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["written"] else 1
 

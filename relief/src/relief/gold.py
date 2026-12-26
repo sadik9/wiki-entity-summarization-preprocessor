@@ -10,13 +10,14 @@ from __future__ import annotations
 import csv
 import json
 import random
+import re
 from collections import defaultdict
 from pathlib import Path
 
 from relief.csvio import read_csv
 
 SHEET_COLUMNS = ["item_id", "root_label", "subject_label", "predicate_label", "object_label", "predicate_description",
-                 "evidence_type", "evidence", "context", "mention", "found_by", "wikipedia_url",
+                 "subject_description", "object_description", "evidence_type", "evidence", "context", "mention", "found_by", "wikipedia_url",
                  "label", "reason", "note"]
 
 
@@ -59,8 +60,23 @@ def sample(instances: list[dict], n: int, minimum: int, seed: int) -> list[dict]
     return chosen
 
 
+def _text(value: str | None) -> str:
+    """Wikidata descriptions as the database has them: some are still wrapped in CSV quotes ("…""x""…"), a few have
+    UTF-8 characters read as Latin-1."""
+    def repair(match):
+        try:
+            return match[0].encode("latin-1").decode("utf-8")
+        except UnicodeDecodeError:
+            return match[0]
+    text = re.sub(r"[\xc2-\xf4][\x80-\xbf]+", repair, (value or "").strip())
+    if len(text) > 1 and text[0] == text[-1] == '"' and '""' in text[1:-1]:
+        text = text[1:-1].replace('""', '"')
+    return text
+
+
 def write_sheets(run_dir: Path, instances: list[dict], labels: dict, predicates: dict, pages: dict,
-                 n: int = 1000, overlap: int = 300, calibration: int = 30, minimum: int = 30, seed: int = 2026) -> dict:
+                 descriptions: dict | None = None, n: int = 1000, overlap: int = 300, calibration: int = 30,
+                 minimum: int = 30, seed: int = 2026) -> dict:
     out = run_dir / "gold"
     if any(r["label"] for name in ("calibration", "annotator_A", "annotator_B") if (out / f"{name}.csv").exists()
            for r in _sheet(out / f"{name}.csv").values()):
@@ -72,7 +88,9 @@ def write_sheets(run_dir: Path, instances: list[dict], labels: dict, predicates:
         p_label, p_desc = predicates.get(inst["predicate"], (inst["predicate"], ""))
         return {"item_id": f"G{i:04d}", "root_label": labels.get(inst["root"], inst["root"]),
                 "subject_label": labels.get(inst["subject"], inst["subject"]), "predicate_label": p_label,
-                "object_label": labels.get(inst["object"], inst["object"]), "predicate_description": p_desc or "",
+                "object_label": labels.get(inst["object"], inst["object"]), "predicate_description": _text(p_desc),
+                "subject_description": _text((descriptions or {}).get(inst["subject"])),
+                "object_description": _text((descriptions or {}).get(inst["object"])),
                 "evidence_type": inst["evidence_type"], "evidence": inst["evidence"], "context": inst["context"],
                 "mention": inst["mention"], "found_by": inst["mention_source"],
                 "wikipedia_url": f"https://en.wikipedia.org/?curid={pages.get(inst['root'], '')}",
@@ -170,6 +188,9 @@ def agreement(gold_dir: Path, group: str | None = None) -> dict | None:
     if not both:
         return None
     pairs = [(a[i]["label"].lower(), b[i]["label"].lower()) for i in both]
+    wrong = [f"{i} {x!r}" for i, pair in zip(both, pairs) for x in pair if x not in LABELS]
+    if wrong:
+        raise ValueError(f"labels must be yes, no or unsure: {', '.join(wrong)}")
     n = len(pairs)
     observed = sum(x == y for x, y in pairs) / n
     expected = sum(sum(x == k for x, _ in pairs) * sum(y == k for _, y in pairs) for k in LABELS) / n / n
@@ -268,6 +289,7 @@ def report(gold_dir: Path, instances: list[dict]) -> dict:
     labels, problems = final_labels(gold_dir)
     if problems:
         return {"written": False, "problems": problems}
+    first, rounds = agreement(gold_dir, "overlap"), agreement_rounds(gold_dir)      # before writing: refuses wrong labels
     key = _sheet(gold_dir / "key.csv")
     with open(gold_dir / "gold_labels.csv", "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
@@ -293,8 +315,8 @@ def report(gold_dir: Path, instances: list[dict]) -> dict:
         sources[label["source"]] += 1
     result = {"written": True, "items": len(labels), "unsure_left_out": len(labels) - len(settled),
               "not_labelled_yet": len(key) - len(labels), "sources": dict(sorted(sources.items())),
-              "labels_in_sample": dict(sorted(reasons.items())), "agreement": agreement(gold_dir, "overlap"),
-              "agreement_rounds": agreement_rounds(gold_dir),
+              "labels_in_sample": dict(sorted(reasons.items())), "agreement": first,
+              "agreement_rounds": rounds,
               "population_instances": len(instances), "estimates": phase1_figures(rows, population),
               "per_stratum": per_stratum}
     (gold_dir / "gold_report.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

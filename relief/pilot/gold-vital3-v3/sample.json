@@ -1,0 +1,19 @@
+{
+  "instances_in_run": 20572,
+  "sampled": 1029,
+  "calibration": 30,
+  "overlap": 300,
+  "single_A": 350,
+  "single_B": 349,
+  "per_stratum": {
+    "infobox/link/multi/relation": 189,
+    "infobox/link/single/relation": 85,
+    "infobox/unlinked/multi/relation": 63,
+    "infobox/unlinked/single/relation": 43,
+    "prose/link/multi/relation": 237,
+    "prose/link/single/relation": 149,
+    "prose/unlinked/multi/relation": 153,
+    "prose/unlinked/single/relation": 110
+  },
+  "seed": 2026
+}

@@ -29,7 +29,7 @@ A relation is expressed when a careful reader, given **only** the evidence, woul
   - relations about a different entity than the one the triple names;
   - the wrong relation for the right pair (e.g. "lyrics by" when the text only says he performed the song).
 - **Direction matters:** *(A, father, B)* and *(B, father, A)* are different claims.
-- **Pronouns and short names** ("He", "Presley") in the root's own article refer to the root unless the text clearly says otherwise.
+- **Pronouns and short names** ("He", "Presley") in the root's own article refer to the root unless the text clearly says otherwise. If neither the sentence nor the one before it names the root, the article's title may supply it when the text clearly goes on about the root (annotation guidelines §18.2, A1; added 2026-12-26 for labelling, the pipeline has always put the root's name in front of the passage).
 
 ## 5. Exclusions (candidate filter R1)
 1. **Wikimedia-internal entities** (by `P31`): list article `Q13406463`, disambiguation page `Q4167410`, human-name disambiguation page `Q22808320`, category `Q4167836`, template `Q11266439`, disambiguation category `Q15407973`, project page `Q14204246`, internal item `Q17442446`, page outside the main knowledge tree `Q17379835`, **and any class whose English label starts with "Wikimedia " or "Wikipedia "** (added 2026-11-18 after the pilot class review: specific list classes such as *Wikimedia artist discography* slipped through the fixed list).

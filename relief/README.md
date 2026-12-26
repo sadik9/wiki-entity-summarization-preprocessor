@@ -80,7 +80,7 @@ relief check          # reads the repository's .env; DB_HOST/NEO4J_HOST=localhos
 | `pilot/` | pilot seeds and gold-set annotation sheets (one folder per sample) |
 | `template-bank/` | template-bank review sheets (one folder per bank, e.g. `full-v1`) |
 | `seeds/` | seed files (`wikies_seeds.csv`) and the titles of the Phase 7 seed set (`vital3_titles.csv`) |
-| `scripts/` | `property_resource.py` (builds `resources/wikidata-properties-2023.tsv`), `vital_articles.py` (Phase 7 titles), `label_count.py` (how many gold labels are enough) |
+| `scripts/` | `property_resource.py` (builds `resources/wikidata-properties-2023.tsv`), `vital_articles.py` (Phase 7 titles), `label_count.py` (how many gold labels are enough), `check_gold_sheet.py` (checks labelled gold sheets when they are handed in, and lists where two annotators differ) |
 | `tests/` | unit tests, plus integration tests against the restored 2023 databases |
 | `requirements.lock` | exact versions of the working environment on `sol` (CUDA 12.6 PyTorch) |
 | `Dockerfile`, `docker-build.sh` | the image |

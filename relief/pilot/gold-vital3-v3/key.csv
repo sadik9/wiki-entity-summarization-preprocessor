@@ -1,0 +1,1030 @@
+item_id,set,root,subject,predicate,object,unit,stratum,mention_rule,in_original_gt
+G0001,calibration,Q1,Q523,P276,Q1,s7,prose/unlinked/multi/relation,unique,True
+G0002,calibration,Q49,Q49,P706,Q39061,s0,prose/link/multi/relation,link,True
+G0003,calibration,Q878,Q56385,P17,Q878,ib:infobox country|common_languages,infobox/link/multi/relation,link,True
+G0004,calibration,Q96,Q682969,P17,Q96,s21,prose/unlinked/single/relation,unique,True
+G0005,calibration,Q9268,Q801,P3075,Q9268,ib:infobox religion|area,infobox/link/single/relation,link,True
+G0006,calibration,Q764,Q159341,P279,Q764,s13,prose/unlinked/single/relation,unique,False
+G0007,calibration,Q150,Q39,P2936,Q150,s9,prose/unlinked/multi/relation,unique,False
+G0008,calibration,Q252,Q11755916,P17,Q252,s5,prose/link/multi/relation,link,False
+G0009,calibration,Q5089,Q5089,P31,Q4022,s11,prose/unlinked/single/relation,unique,False
+G0010,calibration,Q68,Q68,P2283,Q12725,s11,prose/unlinked/single/relation,unique,False
+G0011,calibration,Q159,Q2184,P156,Q159,s11,prose/link/multi/relation,link,False
+G0012,calibration,Q220,Q220,P31,Q486972,s10,prose/unlinked/single/relation,unique,False
+G0013,calibration,Q634,Q634,P5869,Q111,s6,prose/unlinked/multi/relation,unique,False
+G0014,calibration,Q414,Q414,P47,Q77,s2,prose/link/multi/relation,link,True
+G0015,calibration,Q252,Q252,P1313,Q11755916,s5,prose/link/multi/relation,link,False
+G0016,calibration,Q188,Q188,P527,Q387066,ib:infobox language|ld18,infobox/link/single/relation,link,True
+G0017,calibration,Q142,Q142,P6,Q20020731,ib:infobox country|leader_name2,infobox/link/multi/relation,link,False
+G0018,calibration,Q11051,Q11051,P1889,Q1568,ib:infobox language|iso1comment,infobox/unlinked/multi/relation,one_sense,False
+G0019,calibration,Q29,Q29,P361,Q46,s8,prose/unlinked/multi/relation,unique,False
+G0020,calibration,Q9129,Q9129,P527,Q35497,ib:infobox language|ld2,infobox/link/single/relation,link,True
+G0021,calibration,Q12557,Q12557,P35,Q7523,ib:infobox former country|leader5,infobox/link/multi/relation,link,True
+G0022,calibration,Q7377,Q7377,P105,Q37517,s0,prose/link/single/relation,link,True
+G0023,calibration,Q836,Q836,P706,Q11708,s0,prose/link/multi/relation,link,False
+G0024,calibration,Q928,Q17193,P1001,Q928,ib:infobox country|currency,infobox/link/multi/relation,link,False
+G0025,calibration,Q748,Q48362,P361,Q748,s12,prose/unlinked/multi/relation,unique,False
+G0026,calibration,Q6097,Q6097,P279,Q61951,s10,prose/unlinked/single/relation,unique,False
+G0027,calibration,Q458,Q145,P530,Q458,s16,prose/link/multi/relation,link,True
+G0028,calibration,Q11426,Q677,P31,Q11426,s20,prose/unlinked/single/relation,unique,True
+G0029,calibration,Q12757,Q12757,P61,Q75782,s4,prose/link/single/relation,link,True
+G0030,calibration,Q9730,Q255,P101,Q9730,s15,prose/link/single/relation,link,True
+G0031,overlap,Q9268,Q3001185,P361,Q9268,s14,prose/unlinked/multi/relation,unique,False
+G0032,overlap,Q1,Q523,P276,Q1,s15,prose/unlinked/multi/relation,unique,True
+G0033,overlap,Q9610,Q902,P37,Q9610,ib:infobox language|nation,infobox/unlinked/multi/relation,unique,True
+G0034,overlap,Q5146,Q1011,P37,Q5146,ib:infobox language|nation,infobox/link/multi/relation,link,True
+G0035,overlap,Q12548,Q12548,P140,Q101849,ib:infobox former country|religion,infobox/link/multi/relation,link,False
+G0036,overlap,Q5413,Q4022,P5869,Q5413,s5,prose/unlinked/multi/relation,unique,False
+G0037,overlap,Q794,Q7178972,P17,Q794,s15,prose/link/single/relation,link,True
+G0038,overlap,Q12483,Q42848,P2579,Q12483,s11,prose/unlinked/single/relation,unique,True
+G0039,overlap,Q3783,Q40040,P138,Q3783,ib:infobox river|name_other,infobox/unlinked/single/relation,unique,False
+G0040,overlap,Q60,Q60,P8138,Q683705,s4,prose/link/multi/relation,link,True
+G0041,overlap,Q8646,Q8646,P206,Q37660,ib:infobox political division|elevation_min_point,infobox/link/single/relation,link,True
+G0042,overlap,Q142,Q27496,P527,Q142,s0,prose/link/multi/relation,link,True
+G0043,overlap,Q361,Q34266,P793,Q361,ib:infobox military conflict|combatant1,infobox/link/single/relation,link,True
+G0044,overlap,Q319,Q319,P398,Q3143,s13,prose/unlinked/multi/relation,unique,False
+G0045,overlap,Q37073,Q739138,P279,Q37073,ib:infobox music genre|subgenres,infobox/link/single/relation,link,True
+G0046,overlap,Q13955,Q13955,P17,Q986,ib:infobox language|nation,infobox/link/multi/relation,link,False
+G0047,overlap,Q1489,Q665894,P131,Q1489,s5,prose/link/multi/relation,link,True
+G0048,overlap,Q881,Q1863140,P17,Q881,s6,prose/unlinked/single/relation,unique,False
+G0049,overlap,Q1218,Q1218,P31,Q515,ib:infobox settlement|coordinates,infobox/unlinked/single/relation,unique,False
+G0050,overlap,Q187588,Q132603,P31,Q187588,s9,prose/link/single/relation,link,True
+G0051,overlap,Q408,Q1144614,P17,Q408,ib:infobox country|established_event1,infobox/link/multi/relation,link,False
+G0052,overlap,Q764,Q45422,P279,Q764,s0,prose/link/single/relation,link,True
+G0053,overlap,Q12199,Q15787,P1542,Q12199,s21,prose/unlinked/multi/relation,unique,False
+G0054,overlap,Q956,Q956,P2238,Q288558,ib:infobox place symbols|tree,infobox/unlinked/multi/relation,unique,False
+G0055,overlap,Q5484,Q159,P206,Q5484,ib:infobox body of water|basin_countries,infobox/link/multi/relation,link,False
+G0056,overlap,Q13955,Q56467,P279,Q13955,ib:infobox language|ld26,infobox/link/single/relation,link,True
+G0057,overlap,Q851,Q851,P463,Q7172,s29,prose/link/multi/relation,link,True
+G0058,overlap,Q111,Q601319,P276,Q111,s10,prose/link/multi/relation,link,False
+G0059,overlap,Q833,Q862559,P1001,Q833,ib:infobox country|leader_title2,infobox/link/multi/relation,link,False
+G0060,overlap,Q150,Q1000,P37,Q150,ib:infobox language|nation,infobox/link/multi/relation,link,True
+G0061,overlap,Q333,Q523,P2579,Q333,s2,prose/link/multi/relation,link,True
+G0062,overlap,Q12136,Q2633267,P31,Q12136,s5,prose/unlinked/single/relation,unique,False
+G0063,overlap,Q7873,Q7873,P527,Q79749,s8,prose/unlinked/multi/relation,unique,True
+G0064,overlap,Q142,Q121842,P17,Q142,s11,prose/unlinked/multi/relation,one_sense,False
+G0065,overlap,Q43478,Q43478,P1269,Q1063,s8,prose/unlinked/multi/relation,unique,True
+G0066,overlap,Q7850,Q8646,P37,Q7850,ib:infobox language|agency,infobox/unlinked/single/relation,unique,True
+G0067,overlap,Q11051,Q11051,P17,Q843,ib:infobox language|region,infobox/link/single/relation,link,True
+G0068,overlap,Q11379,Q25269,P111,Q11379,ib:infobox physical quantity|unit,infobox/link/multi/relation,link,True
+G0069,overlap,Q148,Q4122271,P17,Q148,ib:infobox country|leader_title2,infobox/link/multi/relation,link,True
+G0070,overlap,Q956,Q956,P1376,Q148,ib:infobox settlement|subdivision_name,infobox/unlinked/multi/relation,commonness,True
+G0071,overlap,Q84,Q84,P30,Q46,s6,prose/unlinked/single/relation,unique,False
+G0072,overlap,Q11774,Q11774,P122,Q7269,s9,prose/unlinked/single/relation,unique,False
+G0073,overlap,Q3630,Q3630,P1889,Q1199713,ib:infobox settlement|established_title2,infobox/link/multi/relation,link,True
+G0074,overlap,Q432,Q8575586,P3075,Q432,s14,prose/link/multi/relation,link,True
+G0075,overlap,Q55,Q13116,P527,Q55,s11,prose/link/multi/relation,link,False
+G0076,overlap,Q29,Q29,P206,Q97,s1,prose/unlinked/multi/relation,unique,False
+G0077,overlap,Q43,Q219,P47,Q43,s1,prose/link/multi/relation,link,False
+G0078,overlap,Q155,Q4264,P112,Q155,s24,prose/link/multi/relation,link,True
+G0079,overlap,Q3392,Q3392,P205,Q1049,s12,prose/unlinked/multi/relation,unique,False
+G0080,overlap,Q924,Q5505,P47,Q924,s9,prose/link/multi/relation,link,False
+G0081,overlap,Q924,Q4589,P17,Q924,ib:infobox country|currency_code,infobox/unlinked/multi/relation,unique,False
+G0082,overlap,Q36,Q98964,P17,Q36,ib:infobox country|lower_house,infobox/link/multi/relation,link,True
+G0083,overlap,Q8078,Q1047000,P2579,Q8078,s2,prose/link/multi/relation,link,False
+G0084,overlap,Q155,Q29696179,P27,Q155,ib:infobox country|leader_name4,infobox/link/single/relation,link,True
+G0085,overlap,Q48,Q48,P47,Q46,s4,prose/link/multi/relation,link,True
+G0086,overlap,Q11399,Q11366,P279,Q11399,s12,prose/link/single/relation,link,True
+G0087,overlap,Q928,Q928,P530,Q30,s18,prose/unlinked/multi/relation,unique,False
+G0088,overlap,Q252,Q9240,P17,Q252,ib:infobox country|languages,infobox/link/multi/relation,link,False
+G0089,overlap,Q1321,Q1321,P279,Q1377152,ib:infobox language|fam9,infobox/link/single/relation,link,True
+G0090,overlap,Q5146,Q1007,P37,Q5146,s1,prose/link/multi/relation,link,True
+G0091,overlap,Q5505,Q924,P47,Q5505,ib:infobox body of water|basin_countries,infobox/link/multi/relation,link,False
+G0092,overlap,Q15180,Q2184,P17,Q15180,s8,prose/unlinked/multi/relation,unique,True
+G0093,overlap,Q220,Q2277,P36,Q220,s12,prose/link/multi/relation,link,False
+G0094,overlap,Q334,Q7696660,P17,Q334,ib:infobox country|calling_code,infobox/link/single/relation,link,False
+G0095,overlap,Q3,Q3,P2579,Q420,s2,prose/link/multi/relation,link,False
+G0096,overlap,Q142,Q142,P1546,Q251583,ib:infobox country|national_motto,infobox/link/single/relation,link,True
+G0097,overlap,Q10693,Q83306,P361,Q10693,s4,prose/link/multi/relation,link,False
+G0098,overlap,Q11567,Q11567,P2670,Q9165172,s4,prose/unlinked/multi/relation,unique,False
+G0099,overlap,Q8261,Q3424716,P136,Q8261,s3,prose/unlinked/multi/relation,unique,False
+G0100,overlap,Q3565868,Q160342,P366,Q3565868,s6,prose/unlinked/single/relation,unique,False
+G0101,overlap,Q458,Q8919,P156,Q458,s12,prose/link/multi/relation,link,False
+G0102,overlap,Q5456,Q118574,P361,Q5456,s8,prose/link/single/relation,link,True
+G0103,overlap,Q408,Q783401,P17,Q408,ib:infobox country|lower_house,infobox/link/multi/relation,link,True
+G0104,overlap,Q9610,Q9610,P17,Q902,ib:infobox language|agency,infobox/link/multi/relation,link,False
+G0105,overlap,Q15180,Q15180,P793,Q362,s8,prose/unlinked/single/relation,unique,True
+G0106,overlap,Q395,Q3968,P361,Q395,s1,prose/link/multi/relation,link,False
+G0107,overlap,Q8162,Q8162,P279,Q80083,s2,prose/unlinked/multi/relation,unique,False
+G0108,overlap,Q8078,Q8078,P527,Q236975,s25,prose/unlinked/multi/relation,unique,True
+G0109,overlap,Q956,Q148,P36,Q956,s5,prose/unlinked/multi/relation,one_sense,False
+G0110,overlap,Q96,Q96,P1344,Q362,s20,prose/unlinked/single/relation,unique,True
+G0111,overlap,Q812767,Q812767,P740,Q17,s1,prose/unlinked/multi/relation,commonness,True
+G0112,overlap,Q872,Q872,P1889,Q159391,s2,prose/link/multi/relation,link,False
+G0113,overlap,Q60,Q60,P150,Q11299,ib:infobox settlement|blank2_info_sec2,infobox/link/multi/relation,link,False
+G0114,overlap,Q843,Q843,P208,Q3250182,s12,prose/unlinked/multi/relation,unique,True
+G0115,overlap,Q15180,Q2895,P463,Q15180,s3,prose/link/multi/relation,link,False
+G0116,overlap,Q361,Q750567,P361,Q361,s14,prose/link/single/relation,link,True
+G0117,overlap,Q1321,Q179293,P2936,Q1321,ib:infobox language|altname,infobox/unlinked/multi/relation,one_sense,False
+G0118,overlap,Q12140,Q8386,P1889,Q12140,s0,prose/unlinked/multi/relation,unique,False
+G0119,overlap,Q748,Q1001051,P1269,Q748,s7,prose/link/single/relation,link,True
+G0120,overlap,Q1065,Q1065,P527,Q37470,s15,prose/link/multi/relation,link,False
+G0121,overlap,Q15180,Q15180,P78,Q48369,ib:infobox former country|cctld,infobox/link/multi/relation,link,False
+G0122,overlap,Q33296,Q179046,P17,Q33296,s12,prose/link/multi/relation,link,True
+G0123,overlap,Q114,Q1701225,P17,Q114,ib:infobox country|lower_house,infobox/link/multi/relation,link,True
+G0124,overlap,Q9316,Q9316,P740,Q169132,s0,prose/link/single/relation,link,True
+G0125,overlap,Q794,Q126065,P276,Q794,s21,prose/unlinked/multi/relation,unique,False
+G0126,overlap,Q4918,Q36124,P361,Q4918,s3,prose/link/multi/relation,link,False
+G0127,overlap,Q150,Q16,P37,Q150,s9,prose/unlinked/multi/relation,commonness,True
+G0128,overlap,Q15180,Q462189,P17,Q15180,ib:infobox former country|title_deputy,infobox/link/multi/relation,link,True
+G0129,overlap,Q3565868,Q870,P366,Q3565868,s3,prose/link/single/relation,link,True
+G0130,overlap,Q408,Q7604669,P1001,Q408,ib:infobox country|established_event2,infobox/link/multi/relation,link,False
+G0131,overlap,Q432,Q432,P31,Q9174,ib:infobox religion|type,infobox/link/single/relation,link,True
+G0132,overlap,Q12192,Q12192,P5642,Q662860,ib:infobox medical condition (new)|risks,infobox/unlinked/multi/relation,commonness,False
+G0133,overlap,Q155,Q2119413,P17,Q155,ib:infobox country|upper_house,infobox/link/multi/relation,link,True
+G0134,overlap,Q408,Q2991162,P17,Q408,ib:infobox country|official_languages,infobox/link/multi/relation,link,False
+G0135,overlap,Q4918,Q229,P1589,Q4918,s15,prose/link/multi/relation,link,False
+G0136,overlap,Q3392,Q3392,P205,Q79,ib:infobox river|subdivision_name1,infobox/unlinked/multi/relation,unique,False
+G0137,overlap,Q881,Q252,P530,Q881,s3,prose/link/multi/relation,link,False
+G0138,overlap,Q8216,Q11932,P144,Q8216,ib:infobox writing system|children,infobox/link/single/relation,link,True
+G0139,overlap,Q5873,Q30600878,P1889,Q5873,s12,prose/link/multi/relation,link,True
+G0140,overlap,Q764,Q764,P105,Q36732,s2,prose/unlinked/single/relation,unique,True
+G0141,overlap,Q3392,Q1947,P206,Q3392,ib:infobox river|subdivision_name2,infobox/link/single/relation,link,True
+G0142,overlap,Q43,Q8663,P710,Q43,s20,prose/link/single/relation,link,True
+G0143,overlap,Q80702,Q80702,P112,Q186851,s0,prose/unlinked/single/relation,unique,True
+G0144,overlap,Q79,Q801,P530,Q79,s1,prose/link/multi/relation,link,True
+G0145,overlap,Q49,Q27611,P361,Q49,s14,prose/link/multi/relation,link,False
+G0146,overlap,Q12548,Q12548,P156,Q154741,s20,prose/link/multi/relation,link,False
+G0147,overlap,Q12140,Q507443,P1056,Q12140,s8,prose/link/single/relation,link,True
+G0148,overlap,Q11774,Q11774,P122,Q7269,ib:infobox former country|s10,infobox/unlinked/single/relation,unique,False
+G0149,overlap,Q15180,Q15180,P210,Q855,s10,prose/unlinked/multi/relation,one_sense,False
+G0150,overlap,Q148,Q19188,P17,Q148,ib:infobox country|drives_on,infobox/link/single/relation,link,True
+G0151,overlap,Q18,Q414,P30,Q18,s3,prose/link/multi/relation,link,True
+G0152,overlap,Q794,Q378605,P1001,Q794,ib:infobox country|legislature,infobox/link/multi/relation,link,False
+G0153,overlap,Q851,Q851,P463,Q19771,s22,prose/link/multi/relation,link,False
+G0154,overlap,Q5484,Q5484,P17,Q227,ib:infobox body of water|basin_countries,infobox/link/multi/relation,link,False
+G0155,overlap,Q8680,Q545701,P17,Q8680,s15,prose/link/single/relation,link,True
+G0156,overlap,Q670,Q670,P31,Q11344,s19,prose/unlinked/single/relation,unique,True
+G0157,overlap,Q11002,Q4409456,P279,Q11002,s11,prose/unlinked/single/relation,unique,True
+G0158,overlap,Q28823,Q28823,P186,Q161,s15,prose/unlinked/single/relation,unique,True
+G0159,overlap,Q12323,Q12323,P366,Q131681,s13,prose/unlinked/single/relation,unique,True
+G0160,overlap,Q872,Q1436167,P279,Q872,s7,prose/link/single/relation,link,True
+G0161,overlap,Q15180,Q15180,P6,Q180588,ib:infobox former country|leader3,infobox/link/multi/relation,link,False
+G0162,overlap,Q8683,Q8683,P710,Q170541,s13,prose/link/multi/relation,link,False
+G0163,overlap,Q843,Q794,P47,Q843,ib:infobox country|conventional_long_name,infobox/unlinked/multi/relation,unique,False
+G0164,overlap,Q7889,Q116634,P279,Q7889,s3,prose/link/single/relation,link,True
+G0165,overlap,Q252,Q145327,P17,Q252,ib:infobox country|national_motto,infobox/link/multi/relation,link,True
+G0166,overlap,Q8162,Q8162,P2578,Q315,s7,prose/unlinked/multi/relation,one_sense,True
+G0167,overlap,Q55,Q27175,P17,Q55,ib:infobox political division|languages,infobox/link/multi/relation,link,False
+G0168,overlap,Q924,Q924,P9241,Q2667349,ib:infobox country|demonym,infobox/link/multi/relation,link,False
+G0169,overlap,Q33296,Q15390704,P1001,Q33296,s7,prose/unlinked/multi/relation,unique,False
+G0170,overlap,Q878,Q878,P463,Q7172,s20,prose/link/single/relation,link,True
+G0171,overlap,Q334,Q371395,P159,Q334,s22,prose/unlinked/multi/relation,unique,False
+G0172,overlap,Q96,Q1321,P17,Q96,s9,prose/unlinked/multi/relation,unique,False
+G0173,overlap,Q12560,Q406,P1376,Q12560,s6,prose/link/multi/relation,link,False
+G0174,overlap,Q7184,Q20,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G0175,overlap,Q12557,Q12557,P527,Q7313,ib:infobox former country|s4,infobox/unlinked/multi/relation,unique,True
+G0176,overlap,Q7269,Q849242,P279,Q7269,s2,prose/link/single/relation,link,True
+G0177,overlap,Q17,Q5287,P17,Q17,ib:infobox country|official_languages,infobox/link/multi/relation,link,False
+G0178,overlap,Q5146,Q45,P37,Q5146,ib:infobox language|agency,infobox/unlinked/multi/relation,one_sense,True
+G0179,overlap,Q155,Q82194,P1001,Q155,ib:infobox country|national_motto,infobox/unlinked/multi/relation,one_sense,False
+G0180,overlap,Q8495,Q7377,P1672,Q8495,s1,prose/unlinked/multi/relation,unique,True
+G0181,overlap,Q361,Q361,P1542,Q199820,s18,prose/link/multi/relation,link,False
+G0182,overlap,Q7838,Q924,P2936,Q7838,s5,prose/link/multi/relation,link,False
+G0183,overlap,Q220,Q220,P1376,Q1282,s1,prose/link/multi/relation,link,True
+G0184,overlap,Q3783,Q3783,P31,Q4022,s2,prose/unlinked/multi/relation,unique,False
+G0185,overlap,Q334,Q334,P35,Q5642345,ib:infobox country|leader_name1,infobox/link/multi/relation,link,False
+G0186,overlap,Q11399,Q206159,P279,Q11399,ib:infobox music genre|subgenres,infobox/link/single/relation,link,True
+G0187,overlap,Q11575,Q11575,P366,Q211439,s7,prose/unlinked/single/relation,unique,False
+G0188,overlap,Q1321,Q804,P2936,Q1321,ib:infobox language|nation,infobox/link/multi/relation,link,False
+G0189,overlap,Q2294,Q2294,P527,Q6745,ib:infobox particle|composition,infobox/link/single/relation,link,True
+G0190,overlap,Q29,Q29,P47,Q1410,s2,prose/link/multi/relation,link,False
+G0191,overlap,Q1286,Q108077,P138,Q1286,s1,prose/unlinked/single/relation,commonness,False
+G0192,overlap,Q812767,Q812767,P740,Q17,s14,prose/unlinked/multi/relation,commonness,True
+G0193,overlap,Q5287,Q1063328,P407,Q5287,s8,prose/link/single/relation,link,True
+G0194,overlap,Q212,Q217,P47,Q212,s2,prose/link/multi/relation,link,False
+G0195,overlap,Q55,Q33856,P17,Q55,ib:infobox political division|languages,infobox/link/multi/relation,link,False
+G0196,overlap,Q11473,Q45003,P2579,Q11473,s0,prose/link/multi/relation,link,False
+G0197,overlap,Q362,Q361,P156,Q362,s20,prose/unlinked/multi/relation,one_sense,False
+G0198,overlap,Q5484,Q9248,P206,Q5484,ib:infobox body of water|cities,infobox/link/single/relation,link,True
+G0199,overlap,Q869,Q9217,P2341,Q869,ib:infobox country|native_name,infobox/unlinked/multi/relation,one_sense,False
+G0200,overlap,Q3630,Q3630,P1376,Q188161,s9,prose/link/single/relation,link,True
+G0201,overlap,Q114,Q114,P530,Q115,s5,prose/link/multi/relation,link,False
+G0202,overlap,Q668,Q668,P47,Q252,s3,prose/link/multi/relation,link,True
+G0203,overlap,Q48277,Q290,P1889,Q48277,s5,prose/unlinked/single/relation,unique,True
+G0204,overlap,Q7838,Q7838,P1535,Q721854,s0,prose/link/multi/relation,link,False
+G0205,overlap,Q42005,Q42005,P495,Q148,s7,prose/link/single/relation,link,True
+G0206,overlap,Q155,Q2844,P1376,Q155,ib:infobox country|capital,infobox/link/multi/relation,link,True
+G0207,overlap,Q15180,Q2301388,P17,Q15180,ib:infobox former country|event2,infobox/link/multi/relation,link,True
+G0208,overlap,Q321,Q321,P1889,Q318,s8,prose/unlinked/multi/relation,unique,False
+G0209,overlap,Q43,Q166,P17,Q43,s1,prose/link/multi/relation,link,False
+G0210,overlap,Q7204,Q229,P361,Q7204,ib:infobox continent|countries,infobox/link/multi/relation,link,False
+G0211,overlap,Q15,Q5133466,P30,Q15,s19,prose/link/single/relation,link,True
+G0212,overlap,Q333,Q37547,P279,Q333,s10,prose/link/single/relation,link,True
+G0213,overlap,Q334,Q1860,P17,Q334,s4,prose/link/multi/relation,link,False
+G0214,overlap,Q8134,Q8134,P527,Q39680,s4,prose/link/multi/relation,link,False
+G0215,overlap,Q142,Q142,P78,Q44932,ib:infobox country|cctld,infobox/link/multi/relation,link,False
+G0216,overlap,Q55,Q55,P421,Q2085376,ib:infobox political division|utc_offset_list_dst,infobox/unlinked/single/relation,unique,True
+G0217,overlap,Q252,Q3757,P17,Q252,s1,prose/link/single/relation,link,True
+G0218,overlap,Q836,Q836,P2936,Q3450749,ib:infobox country|languages2,infobox/link/multi/relation,link,False
+G0219,overlap,Q18,Q18,P31,Q5107,s13,prose/unlinked/single/relation,unique,True
+G0220,overlap,Q29,Q1410,P47,Q29,s2,prose/link/multi/relation,link,False
+G0221,overlap,Q58734,Q7202090,P279,Q58734,s7,prose/link/single/relation,link,True
+G0222,overlap,Q884,Q884,P1336,Q423,s1,prose/link/multi/relation,link,True
+G0223,overlap,Q9129,Q9129,P2341,Q41,s12,prose/unlinked/multi/relation,unique,False
+G0224,overlap,Q43,Q41104,P17,Q43,ib:infobox country|cctld,infobox/link/multi/relation,link,True
+G0225,overlap,Q1490,Q17,P36,Q1490,s0,prose/link/multi/relation,link,False
+G0226,overlap,Q5505,Q5505,P201,Q4814791,ib:infobox body of water|outflow,infobox/link/multi/relation,link,True
+G0227,overlap,Q85,Q85,P31,Q515,s0,prose/unlinked/single/relation,unique,False
+G0228,overlap,Q3630,Q2669302,P159,Q3630,s14,prose/unlinked/single/relation,unique,False
+G0229,overlap,Q11442,Q161798,P361,Q11442,s0,prose/link/multi/relation,link,False
+G0230,overlap,Q13955,Q56467,P279,Q13955,s2,prose/link/single/relation,link,True
+G0231,overlap,Q362,Q6900329,P361,Q362,s11,prose/link/single/relation,link,True
+G0232,overlap,Q39809,Q39809,P1269,Q2043282,s4,prose/link/single/relation,link,True
+G0233,overlap,Q664609,Q664609,P1889,Q17006555,ib:infobox continent|demonym,infobox/link/multi/relation,link,True
+G0234,overlap,Q1390,Q1390,P105,Q37517,s0,prose/link/single/relation,link,True
+G0235,overlap,Q7838,Q924,P2936,Q7838,s0,prose/link/multi/relation,link,False
+G0236,overlap,Q9268,Q107427,P361,Q9268,s17,prose/unlinked/single/relation,unique,True
+G0237,overlap,Q878,Q612,P17,Q878,s2,prose/link/single/relation,link,True
+G0238,overlap,Q11567,Q11567,P2670,Q12916,s18,prose/unlinked/multi/relation,unique,False
+G0239,overlap,Q11399,Q3437876,P279,Q11399,ib:infobox music genre|regional_scenes,infobox/link/single/relation,link,False
+G0240,overlap,Q9174,Q432,P31,Q9174,s7,prose/link/single/relation,link,True
+G0241,overlap,Q3392,Q3392,P17,Q79,ib:infobox river|discharge1_location,infobox/unlinked/multi/relation,unique,True
+G0242,overlap,Q55,Q55,P361,Q29999,ib:infobox political division|settlement_type,infobox/link/multi/relation,link,False
+G0243,overlap,Q869,Q5447083,P17,Q869,s13,prose/unlinked/single/relation,unique,False
+G0244,overlap,Q878,Q878,P122,Q3208952,ib:infobox country|government_type,infobox/link/single/relation,link,True
+G0245,overlap,Q258,Q60567,P17,Q258,s12,prose/link/multi/relation,link,True
+G0246,overlap,Q458,Q31,P361,Q458,s12,prose/unlinked/multi/relation,unique,False
+G0247,overlap,Q15180,Q2184,P463,Q15180,s3,prose/unlinked/multi/relation,unique,False
+G0248,overlap,Q924,Q154035,P17,Q924,ib:infobox country|national_anthem,infobox/link/multi/relation,link,False
+G0249,overlap,Q872,Q273623,P2283,Q872,s12,prose/unlinked/multi/relation,one_sense,True
+G0250,overlap,Q43514,Q11452,P361,Q43514,s0,prose/link/multi/relation,link,False
+G0251,overlap,Q8445,Q45803,P1269,Q8445,s12,prose/link/single/relation,link,True
+G0252,overlap,Q159,Q159,P1889,Q34266,ib:infobox country|established_event5,infobox/link/multi/relation,link,False
+G0253,overlap,Q289,Q289,P527,Q8075,s4,prose/unlinked/single/relation,unique,True
+G0254,overlap,Q974,Q1574334,P1001,Q974,ib:infobox country|lower_house,infobox/link/multi/relation,link,False
+G0255,overlap,Q12560,Q12560,P31,Q12759805,ib:infobox country|p1,infobox/unlinked/single/relation,unique,False
+G0256,overlap,Q334,Q2359833,P276,Q334,ib:infobox country|ethnic_groups,infobox/link/multi/relation,link,False
+G0257,overlap,Q843,Q843,P172,Q2556103,ib:infobox country|ethnic_groups,infobox/link/single/relation,link,True
+G0258,overlap,Q881,Q342451,P131,Q881,s5,prose/link/multi/relation,link,False
+G0259,overlap,Q7184,Q145,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G0260,overlap,Q1218,Q692581,P5869,Q1218,ib:infobox settlement|nickname,infobox/unlinked/single/relation,unique,True
+G0261,overlap,Q58734,Q2855609,P5004,Q58734,s5,prose/unlinked/single/relation,unique,False
+G0262,overlap,Q1489,Q13695,P1366,Q1489,s11,prose/unlinked/multi/relation,unique,True
+G0263,overlap,Q649,Q649,P31,Q5119,ib:infobox settlement|settlement_type,infobox/link/single/relation,link,True
+G0264,overlap,Q865,Q918799,P17,Q865,s14,prose/link/single/relation,link,True
+G0265,overlap,Q7184,Q214,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G0266,overlap,Q58734,Q58734,P1889,Q19829510,s2,prose/link/multi/relation,link,False
+G0267,overlap,Q1497,Q38022,P206,Q1497,ib:infobox river|discharge3_location,infobox/link/single/relation,link,True
+G0268,overlap,Q17,Q17,P530,Q865,s1,prose/link/multi/relation,link,True
+G0269,overlap,Q1156,Q1156,P17,Q668,s14,prose/unlinked/single/relation,unique,True
+G0270,overlap,Q12140,Q12140,P1889,Q11190,ib:infobox medical intervention|synonyms,infobox/unlinked/multi/relation,one_sense,True
+G0271,overlap,Q458,Q11150,P17,Q458,ib:infobox country|official_languages,infobox/link/single/relation,link,True
+G0272,overlap,Q212,Q212,P31,Q7270,ib:infobox country|government_type,infobox/link/multi/relation,link,False
+G0273,overlap,Q11051,Q1617,P4913,Q11051,ib:infobox language|script,infobox/unlinked/single/relation,unique,True
+G0274,overlap,Q458,Q458,P38,Q131645,ib:infobox country|currency,infobox/link/single/relation,link,True
+G0275,overlap,Q1747689,Q913582,P17,Q1747689,s2,prose/link/single/relation,link,True
+G0276,overlap,Q836,Q836,P6,Q36740,s18,prose/link/multi/relation,link,False
+G0277,overlap,Q1286,Q108077,P138,Q1286,s5,prose/unlinked/single/relation,commonness,False
+G0278,overlap,Q43,Q431095,P17,Q43,s22,prose/unlinked/multi/relation,unique,True
+G0279,overlap,Q764,Q764,P105,Q36732,s1,prose/link/single/relation,link,True
+G0280,overlap,Q9610,Q9610,P2341,Q902,ib:infobox language|agency,infobox/link/multi/relation,link,False
+G0281,overlap,Q361,Q40787,P607,Q361,ib:infobox military conflict|commander1,infobox/link/single/relation,link,True
+G0282,overlap,Q262,Q2742537,P1001,Q262,s1,prose/link/multi/relation,link,False
+G0283,overlap,Q55,Q55,P37,Q33856,ib:infobox political division|languages,infobox/link/multi/relation,link,True
+G0284,overlap,Q869,Q131217,P17,Q869,s0,prose/link/multi/relation,link,True
+G0285,overlap,Q833,Q7247431,P17,Q833,ib:infobox country|established_event4,infobox/link/single/relation,link,True
+G0286,overlap,Q2920921,Q2920921,P1269,Q43229,s8,prose/unlinked/single/relation,unique,False
+G0287,overlap,Q7873,Q42395,P361,Q7873,s5,prose/link/multi/relation,link,False
+G0288,overlap,Q41642,Q41642,P36,Q82070,ib:infobox former country|capital,infobox/link/multi/relation,link,False
+G0289,overlap,Q389688,Q389688,P156,Q83958,s7,prose/unlinked/single/relation,unique,True
+G0290,overlap,Q41642,Q36734,P17,Q41642,ib:infobox former country|title_leader,infobox/unlinked/multi/relation,one_sense,True
+G0291,overlap,Q15180,Q2895,P17,Q15180,ib:infobox former country|p3,infobox/unlinked/multi/relation,unique,True
+G0292,overlap,Q1497,Q1509,P1589,Q1497,s5,prose/link/single/relation,link,True
+G0293,overlap,Q258,Q1156228,P17,Q258,ib:infobox country|official_languages,infobox/link/single/relation,link,True
+G0294,overlap,Q843,Q843,P6,Q2096387,ib:infobox country|leader_name2,infobox/link/multi/relation,link,False
+G0295,overlap,Q12271,Q1136352,P279,Q12271,s22,prose/unlinked/single/relation,unique,False
+G0296,overlap,Q1065,Q219693,P749,Q1065,s15,prose/link/multi/relation,link,True
+G0297,overlap,Q851,Q7795,P463,Q851,s29,prose/link/multi/relation,link,False
+G0298,overlap,Q11774,Q11774,P122,Q7269,ib:infobox former country|s8,infobox/unlinked/single/relation,unique,False
+G0299,overlap,Q220,Q220,P17,Q170174,s15,prose/link/multi/relation,link,False
+G0300,overlap,Q4918,Q4918,P17,Q219060,s15,prose/link/single/relation,link,True
+G0301,overlap,Q114,Q115,P47,Q114,s5,prose/link/multi/relation,link,False
+G0302,overlap,Q668,Q33296,P3842,Q668,s21,prose/link/single/relation,link,True
+G0303,overlap,Q833,Q648596,P17,Q833,ib:infobox country|national_anthem,infobox/link/multi/relation,link,False
+G0304,overlap,Q362,Q362,P1542,Q488,s3,prose/link/single/relation,link,True
+G0305,overlap,Q10908,Q53663,P171,Q10908,s5,prose/link/single/relation,link,True
+G0306,overlap,Q11442,Q11442,P366,Q2215841,s6,prose/link/multi/relation,link,False
+G0307,overlap,Q38,Q4345530,P17,Q38,s11,prose/link/multi/relation,link,True
+G0308,overlap,Q11399,Q484641,P361,Q11399,ib:infobox music genre|fusiongenres,infobox/link/multi/relation,link,False
+G0309,overlap,Q801,Q801,P47,Q39760,s1,prose/link/multi/relation,link,False
+G0310,overlap,Q5484,Q159,P206,Q5484,ib:infobox body of water|cities,infobox/unlinked/multi/relation,unique,False
+G0311,overlap,Q764,Q83093,P361,Q764,s0,prose/link/multi/relation,link,False
+G0312,overlap,Q33296,Q2347558,P17,Q33296,ib:infobox former country|religion,infobox/link/multi/relation,link,True
+G0313,overlap,Q336,Q395,P366,Q336,s2,prose/link/single/relation,link,True
+G0314,overlap,Q878,Q878,P1365,Q1852345,ib:infobox country|established_event8,infobox/link/multi/relation,link,False
+G0315,overlap,Q167037,Q7049051,P279,Q167037,s13,prose/unlinked/single/relation,unique,False
+G0316,overlap,Q928,Q33239,P17,Q928,ib:infobox country|recognized_regional_languages,infobox/link/multi/relation,link,True
+G0317,overlap,Q188,Q32,P2936,Q188,ib:infobox language|states,infobox/link/multi/relation,link,False
+G0318,overlap,Q11344,Q11344,P828,Q23809,s12,prose/unlinked/multi/relation,unique,False
+G0319,overlap,Q155,Q30,P530,Q155,s20,prose/link/multi/relation,link,True
+G0320,overlap,Q1353,Q1353,P131,Q668,s18,prose/unlinked/multi/relation,unique,False
+G0321,overlap,Q2111,Q2111,P1269,Q11406,s12,prose/unlinked/single/relation,unique,False
+G0322,overlap,Q38,Q145694,P17,Q38,s1,prose/link/single/relation,link,True
+G0323,overlap,Q80702,Q80702,P527,Q910648,ib:infobox former country|event6,infobox/link/multi/relation,link,True
+G0324,overlap,Q5089,Q1163759,P9700,Q5089,ib:infobox river|mouth_location,infobox/link/single/relation,link,True
+G0325,overlap,Q7209,Q7210,P2348,Q7209,ib:infobox former country|leader1,infobox/link/single/relation,link,True
+G0326,overlap,Q11567,Q12916,P461,Q11567,s18,prose/unlinked/multi/relation,unique,True
+G0327,overlap,Q18,Q18,P527,Q3769,s3,prose/link/multi/relation,link,False
+G0328,overlap,Q12544,Q12544,P140,Q5043,s9,prose/unlinked/single/relation,unique,True
+G0329,overlap,Q17,Q17,P2936,Q5287,ib:infobox country|demonym,infobox/unlinked/multi/relation,one_sense,False
+G0330,overlap,Q43,Q1859259,P17,Q43,s21,prose/link/multi/relation,link,True
+G0331,single,Q39809,Q39809,P527,Q2424752,s5,prose/unlinked/single/relation,unique,False
+G0332,single,Q12560,Q12560,P122,Q184558,ib:infobox country|government_type,infobox/link/single/relation,link,True
+G0333,single,Q98,Q98,P706,Q2,s9,prose/unlinked/single/relation,unique,False
+G0334,single,Q46,Q1048268,P276,Q46,s20,prose/link/single/relation,link,True
+G0335,single,Q1489,Q1489,P1376,Q96,s8,prose/unlinked/multi/relation,unique,False
+G0336,single,Q3783,Q244451,P138,Q3783,s3,prose/link/multi/relation,link,False
+G0337,single,Q869,Q1065112,P495,Q869,ib:infobox country|royal_anthem,infobox/link/single/relation,link,True
+G0338,single,Q262,Q2087341,P276,Q262,ib:infobox country|demonym,infobox/link/multi/relation,link,False
+G0339,single,Q18,Q18,P527,Q717,s3,prose/link/multi/relation,link,False
+G0340,single,Q881,Q1043568,P1001,Q881,ib:infobox country|leader_title3,infobox/link/multi/relation,link,False
+G0341,single,Q36963,Q849944,P279,Q36963,s13,prose/link/single/relation,link,True
+G0342,single,Q43,Q256,P2341,Q43,ib:infobox country|official_languages,infobox/link/multi/relation,link,False
+G0343,single,Q634,Q634,P361,Q206717,s6,prose/unlinked/multi/relation,unique,False
+G0344,single,Q7377,Q10990,P1582,Q7377,s22,prose/link/multi/relation,link,False
+G0345,single,Q1065,Q1065,P37,Q1860,ib:infobox geopolitical organization|languages,infobox/link/single/relation,link,True
+G0346,single,Q15180,Q15180,P37,Q7737,ib:infobox former country|official_languages,infobox/link/multi/relation,link,True
+G0347,single,Q11254,Q11254,P527,Q726460,s16,prose/link/single/relation,link,False
+G0348,single,Q262,Q4918,P205,Q262,s8,prose/unlinked/multi/relation,unique,True
+G0349,single,Q794,Q18234383,P3842,Q794,ib:infobox country|established_event6,infobox/link/single/relation,link,True
+G0350,single,Q5484,Q239379,P361,Q5484,s2,prose/link/single/relation,link,True
+G0351,single,Q10693,Q9106,P800,Q10693,s10,prose/link/multi/relation,link,False
+G0352,single,Q150,Q150,P17,Q38,ib:infobox language|nation,infobox/link/multi/relation,link,True
+G0353,single,Q111,Q716774,P276,Q111,s11,prose/link/single/relation,link,True
+G0354,single,Q184716,Q184716,P527,Q918254,s11,prose/link/single/relation,link,True
+G0355,single,Q362,Q38789,P361,Q362,s16,prose/link/single/relation,link,True
+G0356,single,Q1075,Q1075,P527,Q166902,s14,prose/link/multi/relation,link,False
+G0357,single,Q869,Q277252,P527,Q869,s14,prose/link/multi/relation,link,False
+G0358,single,Q405,Q405,P31,Q85793519,s2,prose/link/single/relation,link,False
+G0359,single,Q43478,Q20124,P921,Q43478,s15,prose/link/single/relation,link,True
+G0360,single,Q884,Q499208,P17,Q884,s16,prose/link/multi/relation,link,True
+G0361,single,Q884,Q9176,P2341,Q884,ib:infobox country|official_languages,infobox/link/multi/relation,link,False
+G0362,single,Q15,Q27407,P361,Q15,s22,prose/link/multi/relation,link,False
+G0363,single,Q748,Q172175,P279,Q748,s13,prose/link/multi/relation,link,True
+G0364,single,Q115,Q115,P2936,Q33864,ib:infobox country|official_languages,infobox/link/multi/relation,link,True
+G0365,single,Q5463,Q5463,P131,Q1212,s11,prose/unlinked/single/relation,unique,True
+G0366,single,Q6583,Q6583,P17,Q912,ib:infobox valley|country4,infobox/link/multi/relation,link,False
+G0367,single,Q174,Q82941,P138,Q174,s12,prose/link/multi/relation,link,False
+G0368,single,Q11469,Q1473346,P186,Q11469,s11,prose/link/single/relation,link,True
+G0369,single,Q12544,Q41866,P27,Q12544,ib:infobox country|leader5,infobox/link/single/relation,link,True
+G0370,single,Q3,Q3,P279,Q2996394,s7,prose/unlinked/multi/relation,unique,True
+G0371,single,Q11399,Q613408,P279,Q11399,ib:infobox music genre|fusiongenres,infobox/link/single/relation,link,True
+G0372,single,Q8445,Q8445,P1269,Q9174,s14,prose/unlinked/multi/relation,unique,False
+G0373,single,Q188,Q32,P2936,Q188,s2,prose/link/multi/relation,link,False
+G0374,single,Q843,Q148,P530,Q843,s4,prose/link/multi/relation,link,False
+G0375,single,Q865,Q865,P150,Q181557,s5,prose/link/multi/relation,link,False
+G0376,single,Q9268,Q9268,P31,Q1189816,s0,prose/link/single/relation,link,True
+G0377,single,Q4692,Q12554,P156,Q4692,s5,prose/unlinked/multi/relation,unique,True
+G0378,single,Q11051,Q1617,P4913,Q11051,ib:infobox language|iso1comment,infobox/unlinked/single/relation,unique,True
+G0379,single,Q11575,Q618739,P186,Q11575,s5,prose/link/single/relation,link,True
+G0380,single,Q9268,Q3001185,P361,Q9268,s15,prose/link/multi/relation,link,False
+G0381,single,Q12204,Q12204,P828,Q130971,ib:infobox medical condition (new)|causes,infobox/link/multi/relation,link,True
+G0382,single,Q902,Q739,P530,Q902,s4,prose/unlinked/multi/relation,unique,False
+G0383,single,Q414,Q2365041,P17,Q414,ib:infobox country|demonym,infobox/link/multi/relation,link,False
+G0384,single,Q5456,Q5456,P17,Q298,ib:infobox mountain|country,infobox/link/single/relation,link,True
+G0385,single,Q7850,Q7850,P31,Q25295,s4,prose/link/single/relation,link,True
+G0386,single,Q9237,Q6752340,P366,Q9237,ib:infobox language|sign,infobox/link/multi/relation,link,False
+G0387,single,Q13955,Q398,P37,Q13955,ib:infobox language|nation,infobox/link/multi/relation,link,True
+G0388,single,Q55,Q622783,P3842,Q55,ib:infobox political division|established_date,infobox/link/single/relation,link,True
+G0389,single,Q869,Q207868,P17,Q869,ib:infobox country|national_anthem,infobox/link/multi/relation,link,False
+G0390,single,Q5146,Q155,P37,Q5146,s1,prose/link/multi/relation,link,True
+G0391,single,Q11344,Q755992,P279,Q11344,s15,prose/link/single/relation,link,True
+G0392,single,Q252,Q40285,P17,Q252,s1,prose/link/single/relation,link,True
+G0393,single,Q15180,Q15180,P6,Q1394,ib:infobox former country|deputy1,infobox/unlinked/multi/relation,unique,False
+G0394,single,Q11772,Q162277,P840,Q11772,s1,prose/unlinked/single/relation,commonness,False
+G0395,single,Q262,Q262,P361,Q27381,s0,prose/link/multi/relation,link,False
+G0396,single,Q668,Q837,P530,Q668,s2,prose/link/multi/relation,link,False
+G0397,single,Q80702,Q80702,P527,Q29,s0,prose/link/multi/relation,link,False
+G0398,single,Q188,Q31,P37,Q188,s19,prose/unlinked/multi/relation,unique,True
+G0399,single,Q801,Q620988,P17,Q801,s20,prose/link/multi/relation,link,True
+G0400,single,Q220,Q38,P36,Q220,s0,prose/link/multi/relation,link,False
+G0401,single,Q869,Q668,P530,Q869,s1,prose/link/multi/relation,link,True
+G0402,single,Q974,Q974,P47,Q971,ib:infobox country|national_anthem,infobox/unlinked/multi/relation,one_sense,False
+G0403,single,Q8229,Q41670,P279,Q8229,s0,prose/link/multi/relation,link,False
+G0404,single,Q851,Q850168,P1001,Q851,s16,prose/link/multi/relation,link,False
+G0405,single,Q18,Q18,P527,Q734,ib:infobox continent|countries,infobox/link/multi/relation,link,False
+G0406,single,Q155,Q155,P206,Q97,s6,prose/link/multi/relation,link,False
+G0407,single,Q159,Q159,P1344,Q110999040,s18,prose/link/multi/relation,link,False
+G0408,single,Q2840,Q2840,P780,Q86,s1,prose/unlinked/single/relation,unique,True
+G0409,single,Q3783,Q10264912,P9700,Q3783,ib:infobox river|discharge2_location,infobox/link/single/relation,link,True
+G0410,single,Q881,Q37660,P17,Q881,s3,prose/link/multi/relation,link,True
+G0411,single,Q96,Q6826046,P17,Q96,s23,prose/link/single/relation,link,True
+G0412,single,Q49,Q7053766,P2341,Q49,ib:infobox continent|list_countries,infobox/unlinked/single/relation,unique,False
+G0413,single,Q84,Q84,P7959,Q19186,s4,prose/link/single/relation,link,True
+G0414,single,Q794,Q794,P2936,Q33657,ib:infobox country|regional_languages,infobox/link/multi/relation,link,False
+G0415,single,Q6206,Q555911,P1269,Q6206,s0,prose/link/multi/relation,link,True
+G0416,single,Q794,Q794,P1365,Q107258515,ib:infobox country|established_event10,infobox/link/multi/relation,link,False
+G0417,single,Q3630,Q3630,P47,Q3724,s10,prose/link/multi/relation,link,True
+G0418,single,Q414,Q1486,P1376,Q414,ib:infobox country|capital,infobox/link/multi/relation,link,True
+G0419,single,Q12969754,Q34777,P31,Q12969754,s23,prose/unlinked/single/relation,unique,True
+G0420,single,Q96,Q96,P31,Q6256,s31,prose/unlinked/single/relation,unique,False
+G0421,single,Q974,Q3838,P1376,Q974,ib:infobox country|largest_city,infobox/unlinked/multi/relation,one_sense,True
+G0422,single,Q794,Q5484,P17,Q794,s1,prose/link/multi/relation,link,True
+G0423,single,Q878,Q187712,P17,Q878,ib:infobox country|established_event3,infobox/link/multi/relation,link,True
+G0424,single,Q928,Q695,P530,Q928,s3,prose/link/multi/relation,link,True
+G0425,single,Q220,Q52747878,P131,Q220,ib:infobox settlement|founder,infobox/unlinked/single/relation,unique,False
+G0426,single,Q677,Q677,P31,Q11426,s8,prose/unlinked/single/relation,unique,True
+G0427,single,Q928,Q33800,P17,Q928,ib:infobox country|recognized_regional_languages,infobox/link/multi/relation,link,True
+G0428,single,Q321,Q321,P527,Q33187,s10,prose/link/multi/relation,link,True
+G0429,single,Q150,Q1965,P37,Q150,s9,prose/link/multi/relation,link,True
+G0430,single,Q397,Q499083,P279,Q397,s10,prose/link/single/relation,link,True
+G0431,single,Q7946,Q7946,P1552,Q895901,s0,prose/link/single/relation,link,True
+G0432,single,Q11768,Q11768,P2184,Q766876,s2,prose/link/multi/relation,link,False
+G0433,single,Q23498,Q463923,P279,Q23498,s14,prose/link/single/relation,link,True
+G0434,single,Q7184,Q55,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G0435,single,Q843,Q1617,P17,Q843,ib:infobox country|national_languages,infobox/unlinked/multi/relation,unique,False
+G0436,single,Q878,Q57655,P27,Q878,ib:infobox country|leader_name3,infobox/link/multi/relation,link,True
+G0437,single,Q155,Q119158,P131,Q155,s3,prose/link/multi/relation,link,False
+G0438,single,Q1065,Q1065,P457,Q171328,s4,prose/link/single/relation,link,True
+G0439,single,Q1400881,Q1400881,P527,Q555911,s9,prose/unlinked/multi/relation,unique,False
+G0440,single,Q43,Q43,P1365,Q12560,s14,prose/unlinked/single/relation,unique,True
+G0441,single,Q8683,Q8683,P710,Q170541,s12,prose/unlinked/multi/relation,unique,False
+G0442,single,Q9683,Q17368868,P495,Q9683,s8,prose/unlinked/single/relation,unique,False
+G0443,single,Q7590,Q1420,P366,Q7590,s8,prose/link/single/relation,link,False
+G0444,single,Q15180,Q16957,P530,Q15180,ib:infobox former country|p15,infobox/unlinked/multi/relation,one_sense,False
+G0445,single,Q3968,Q159943,P279,Q3968,s7,prose/unlinked/multi/relation,one_sense,True
+G0446,single,Q37073,Q37073,P144,Q7749,ib:infobox music genre|stylistic_origins,infobox/link/single/relation,link,True
+G0447,single,Q9418,Q212980,P425,Q9418,s4,prose/unlinked/multi/relation,unique,False
+G0448,single,Q29,Q1800230,P17,Q29,ib:infobox|data1,infobox/link/single/relation,link,True
+G0449,single,Q12560,Q4298662,P276,Q12560,s14,prose/link/multi/relation,link,False
+G0450,single,Q1490,Q1490,P85,Q11525332,ib:infobox settlement|anthem,infobox/unlinked/single/relation,unique,False
+G0451,single,Q5505,Q924,P47,Q5505,ib:infobox body of water|cities,infobox/unlinked/multi/relation,unique,False
+G0452,single,Q7204,Q7204,P17,Q79,s10,prose/unlinked/multi/relation,unique,True
+G0453,single,Q174,Q174,P31,Q515,s21,prose/unlinked/single/relation,unique,False
+G0454,single,Q902,Q80338,P17,Q902,s10,prose/unlinked/multi/relation,unique,True
+G0455,single,Q28567,Q28567,P31,Q202390,s29,prose/unlinked/single/relation,unique,True
+G0456,single,Q79,Q878,P530,Q79,s15,prose/unlinked/multi/relation,unique,False
+G0457,single,Q16,Q1930,P1376,Q16,s4,prose/link/multi/relation,link,True
+G0458,single,Q148,Q14773,P131,Q148,ib:infobox country|drives_on,infobox/link/multi/relation,link,False
+G0459,single,Q5413,Q5413,P205,Q148,ib:infobox river|subdivision_name1,infobox/link/multi/relation,link,True
+G0460,single,Q649,Q649,P190,Q1486,s8,prose/unlinked/multi/relation,unique,False
+G0461,single,Q7850,Q7850,P460,Q33857,ib:infobox language|glottorefname,infobox/unlinked/multi/relation,unique,False
+G0462,single,Q5891,Q223557,P2579,Q5891,s3,prose/unlinked/single/relation,unique,False
+G0463,single,Q11567,Q12916,P461,Q11567,s15,prose/unlinked/multi/relation,unique,True
+G0464,single,Q865,Q16165653,P17,Q865,ib:infobox country|established_date9,infobox/unlinked/single/relation,unique,True
+G0465,single,Q2840,Q2840,P1542,Q2723958,s24,prose/unlinked/multi/relation,unique,False
+G0466,single,Q9089,Q618680,P1269,Q9089,s10,prose/link/single/relation,link,True
+G0467,single,Q15180,Q15180,P35,Q30487,ib:infobox former country|representative2,infobox/unlinked/multi/relation,unique,False
+G0468,single,Q17,Q865,P47,Q17,s1,prose/link/multi/relation,link,False
+G0469,single,Q212,Q212,P6,Q66094865,ib:infobox country|leader_name2,infobox/link/multi/relation,link,False
+G0470,single,Q1489,Q13695,P1366,Q1489,ib:infobox settlement|founder,infobox/unlinked/multi/relation,unique,True
+G0471,single,Q1069,Q520549,P425,Q1069,s9,prose/link/multi/relation,link,False
+G0472,single,Q1033,Q16155102,P131,Q1033,ib:infobox country|demonym,infobox/link/multi/relation,link,False
+G0473,single,Q142,Q203396,P17,Q142,ib:infobox country|dst_note,infobox/unlinked/multi/relation,unique,True
+G0474,single,Q928,Q13580,P131,Q928,s5,prose/link/multi/relation,link,False
+G0475,single,Q5107,Q46,P31,Q5107,s5,prose/link/single/relation,link,True
+G0476,single,Q36,Q36,P38,Q123213,ib:infobox country|currency,infobox/link/multi/relation,link,True
+G0477,single,Q902,Q771405,P527,Q902,s0,prose/link/multi/relation,link,True
+G0478,single,Q159,Q159,P155,Q2184,s15,prose/unlinked/multi/relation,unique,False
+G0479,single,Q29,Q191045,P27,Q29,ib:infobox country|leader_name1,infobox/link/multi/relation,link,True
+G0480,single,Q212,Q15224558,P17,Q212,s15,prose/link/multi/relation,link,True
+G0481,single,Q9610,Q80338,P2936,Q9610,s0,prose/link/single/relation,link,True
+G0482,single,Q29,Q458,P150,Q29,s17,prose/unlinked/multi/relation,unique,False
+G0483,single,Q316,Q316,P1889,Q1210705,s8,prose/link/multi/relation,link,True
+G0484,single,Q150,Q150,P282,Q8229,ib:infobox language|script,infobox/link/single/relation,link,True
+G0485,single,Q362,Q43056,P607,Q362,s18,prose/unlinked/multi/relation,unique,True
+G0486,single,Q38,Q46,P527,Q38,s9,prose/link/multi/relation,link,False
+G0487,single,Q668,Q542146,P17,Q668,s15,prose/link/multi/relation,link,True
+G0488,single,Q662860,Q7212330,P279,Q662860,s13,prose/link/multi/relation,link,False
+G0489,single,Q1218,Q1218,P2936,Q13955,ib:infobox settlement|population_demonyms,infobox/unlinked/single/relation,unique,True
+G0490,single,Q395,Q395,P527,Q3968,s13,prose/unlinked/multi/relation,unique,True
+G0491,single,Q833,Q252,P530,Q833,s3,prose/unlinked/multi/relation,unique,False
+G0492,single,Q148,Q64543,P27,Q148,ib:infobox country|leader_name4,infobox/link/single/relation,link,True
+G0493,single,Q739,Q30324155,P17,Q739,s16,prose/link/single/relation,link,True
+G0494,single,Q836,Q902,P530,Q836,s2,prose/link/multi/relation,link,False
+G0495,single,Q851,Q796,P47,Q851,s2,prose/link/multi/relation,link,True
+G0496,single,Q12560,Q182062,P276,Q12560,s11,prose/link/multi/relation,link,False
+G0497,single,Q7150,Q37813,P2579,Q7150,s1,prose/link/multi/relation,link,False
+G0498,single,Q9404,Q9404,P527,Q47273,s4,prose/unlinked/multi/relation,unique,False
+G0499,single,Q458,Q38,P463,Q458,s12,prose/unlinked/multi/relation,unique,False
+G0500,single,Q142,Q17054,P17,Q142,ib:infobox country|calling_code,infobox/link/multi/relation,link,True
+G0501,single,Q18,Q18,P527,Q733,ib:infobox continent|countries,infobox/link/multi/relation,link,False
+G0502,single,Q843,Q794,P47,Q843,s0,prose/unlinked/multi/relation,unique,False
+G0503,single,Q7150,Q7150,P2578,Q37813,s15,prose/unlinked/multi/relation,unique,True
+G0504,single,Q96,Q242,P47,Q96,s1,prose/link/multi/relation,link,False
+G0505,single,Q96,Q29,P530,Q96,s12,prose/unlinked/multi/relation,unique,True
+G0506,single,Q629,Q629,P31,Q11344,s17,prose/unlinked/single/relation,unique,True
+G0507,single,Q428,Q428,P674,Q9458,s10,prose/unlinked/multi/relation,unique,False
+G0508,single,Q11051,Q1568,P1889,Q11051,ib:infobox language|iso2comment,infobox/unlinked/multi/relation,one_sense,False
+G0509,single,Q1,Q1,P527,Q221392,s7,prose/unlinked/multi/relation,unique,False
+G0510,single,Q38,Q237,P47,Q38,s2,prose/link/multi/relation,link,False
+G0511,single,Q408,Q408,P31,Q3624078,s0,prose/link/single/relation,link,True
+G0512,single,Q16,Q6780723,P27,Q16,ib:infobox country|leader_name2,infobox/link/single/relation,link,True
+G0513,single,Q668,Q668,P140,Q9089,s11,prose/unlinked/single/relation,unique,True
+G0514,single,Q60,Q60,P150,Q18424,s9,prose/link/multi/relation,link,False
+G0515,single,Q12544,Q31755,P27,Q12544,ib:infobox country|leader8,infobox/link/single/relation,link,True
+G0516,single,Q389688,Q230025,P1376,Q389688,ib:infobox country|capital,infobox/link/multi/relation,link,True
+G0517,single,Q21201,Q21201,P527,Q847034,s4,prose/link/multi/relation,link,False
+G0518,single,Q37073,Q373342,P1889,Q37073,s1,prose/unlinked/multi/relation,unique,False
+G0519,single,Q1497,Q1497,P974,Q1507416,ib:infobox river|tributaries_left,infobox/link/multi/relation,link,False
+G0520,single,Q35535,Q35535,P527,Q384593,s17,prose/unlinked/multi/relation,unique,False
+G0521,single,Q525,Q649112,P398,Q525,ib:infobox|data13,infobox/unlinked/multi/relation,unique,False
+G0522,single,Q878,Q878,P38,Q200294,ib:infobox country|currency,infobox/link/multi/relation,link,True
+G0523,single,Q333,Q560575,P361,Q333,s19,prose/link/multi/relation,link,False
+G0524,single,Q43478,Q206913,P279,Q43478,s9,prose/link/single/relation,link,True
+G0525,single,Q58734,Q4693969,P279,Q58734,s4,prose/link/single/relation,link,True
+G0526,single,Q5891,Q5891,P2578,Q9081,s8,prose/link/single/relation,link,True
+G0527,single,Q902,Q902,P361,Q771405,s29,prose/unlinked/multi/relation,unique,False
+G0528,single,Q794,Q2718840,P17,Q794,s10,prose/link/multi/relation,link,True
+G0529,single,Q794,Q5703610,P27,Q794,ib:infobox country|leader_name3,infobox/link/single/relation,link,True
+G0530,single,Q148,Q19211,P1001,Q148,ib:infobox country|legislature,infobox/link/multi/relation,link,False
+G0531,single,Q159,Q186473,P1001,Q159,ib:infobox country|upper_house,infobox/link/multi/relation,link,False
+G0532,single,Q9730,Q4797274,P279,Q9730,s16,prose/link/single/relation,link,True
+G0533,single,Q258,Q258,P122,Q4198907,s20,prose/link/single/relation,link,True
+G0534,single,Q334,Q334,P2936,Q1860,ib:infobox country|languages,infobox/link/multi/relation,link,False
+G0535,single,Q58734,Q183129,P31,Q58734,s7,prose/link/single/relation,link,True
+G0536,single,Q8680,Q8680,P30,Q48,s16,prose/unlinked/single/relation,unique,True
+G0537,single,Q843,Q843,P1622,Q13196750,ib:infobox country|drives_on,infobox/unlinked/multi/relation,unique,False
+G0538,single,Q212,Q166,P205,Q212,s2,prose/link/multi/relation,link,True
+G0539,single,Q23540,Q173893,P140,Q23540,s8,prose/link/single/relation,link,True
+G0540,single,Q843,Q843,P530,Q863,s5,prose/link/multi/relation,link,False
+G0541,single,Q801,Q801,P9241,Q968767,ib:infobox country|ethnic_groups,infobox/link/multi/relation,link,False
+G0542,single,Q3783,Q3783,P403,Q97,s9,prose/link/single/relation,link,True
+G0543,single,Q9404,Q9404,P527,Q47273,s20,prose/unlinked/multi/relation,unique,False
+G0544,single,Q28567,Q181172,P2596,Q28567,s13,prose/link/single/relation,link,True
+G0545,single,Q924,Q618456,P17,Q924,ib:infobox country|native_name,infobox/unlinked/single/relation,unique,False
+G0546,single,Q148,Q148,P172,Q145665,s19,prose/link/single/relation,link,False
+G0547,single,Q928,Q928,P2936,Q34140,ib:infobox country|recognized_regional_languages,infobox/link/multi/relation,link,False
+G0548,single,Q28823,Q1048148,P279,Q28823,s7,prose/link/single/relation,link,True
+G0549,single,Q902,Q902,P47,Q668,s2,prose/link/multi/relation,link,False
+G0550,single,Q956,Q956,P138,Q5119,s12,prose/unlinked/multi/relation,unique,False
+G0551,single,Q2840,Q383260,P1924,Q2840,ib:infobox medical condition (new)|prevention,infobox/link/single/relation,link,False
+G0552,single,Q794,Q794,P47,Q874,s1,prose/link/multi/relation,link,False
+G0553,single,Q334,Q334,P2936,Q9192,ib:infobox country|languages,infobox/link/multi/relation,link,False
+G0554,single,Q12560,Q43,P1365,Q12560,ib:infobox country|s1,infobox/unlinked/single/relation,unique,True
+G0555,single,Q21198,Q80993,P279,Q21198,s8,prose/link/single/relation,link,True
+G0556,single,Q155,Q97,P205,Q155,s6,prose/link/multi/relation,link,True
+G0557,single,Q7184,Q215,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G0558,single,Q836,Q836,P463,Q1065,s16,prose/link/single/relation,link,True
+G0559,single,Q10693,Q10693,P180,Q11344,s0,prose/link/multi/relation,link,True
+G0560,single,Q96,Q61306,P17,Q96,s10,prose/link/single/relation,link,False
+G0561,single,Q37073,Q37073,P495,Q30,ib:infobox music genre|cultural_origins,infobox/unlinked/single/relation,unique,False
+G0562,single,Q1747689,Q1747689,P527,Q2277,s17,prose/unlinked/multi/relation,unique,True
+G0563,single,Q8261,Q5682,P136,Q8261,s12,prose/link/single/relation,link,True
+G0564,single,Q12557,Q12557,P122,Q584683,ib:infobox former country|government_type,infobox/link/single/relation,link,True
+G0565,single,Q405,Q405,P397,Q2,s4,prose/unlinked/multi/relation,unique,True
+G0566,single,Q865,Q208526,P17,Q865,ib:infobox country|currency_code,infobox/unlinked/multi/relation,unique,False
+G0567,single,Q150,Q1008,P37,Q150,s17,prose/link/multi/relation,link,True
+G0568,single,Q46,Q458,P1889,Q46,s20,prose/unlinked/multi/relation,unique,False
+G0569,single,Q9237,Q9237,P1889,Q15065,ib:infobox language|stand2,infobox/link/multi/relation,link,False
+G0570,single,Q869,Q869,P31,Q41614,ib:infobox country|government_type,infobox/link/multi/relation,link,False
+G0571,single,Q12135,Q12135,P279,Q12136,s4,prose/unlinked/single/relation,unique,False
+G0572,single,Q739,Q739,P463,Q123759,s19,prose/link/single/relation,link,True
+G0573,single,Q15180,Q714552,P27,Q15180,ib:infobox former country|deputy2,infobox/link/multi/relation,link,True
+G0574,single,Q80702,Q80702,P527,Q29,ib:infobox former country|s1,infobox/unlinked/multi/relation,unique,False
+G0575,single,Q90,Q995653,P131,Q90,s19,prose/link/multi/relation,link,True
+G0576,single,Q8094,Q853213,P279,Q8094,s11,prose/link/single/relation,link,True
+G0577,single,Q8445,Q8445,P279,Q736922,s3,prose/unlinked/single/relation,unique,False
+G0578,single,Q432,Q428858,P140,Q432,s12,prose/link/single/relation,link,True
+G0579,single,Q851,Q151509,P945,Q851,s14,prose/link/multi/relation,link,False
+G0580,single,Q114,Q58188,P27,Q114,ib:infobox country|leader_name4,infobox/link/single/relation,link,True
+G0581,single,Q7850,Q7850,P460,Q33857,ib:infobox language|fam2,infobox/link/multi/relation,link,False
+G0582,single,Q43,Q55624817,P17,Q43,s24,prose/link/single/relation,link,True
+G0583,single,Q7850,Q42740,P103,Q7850,ib:infobox chinese|l,infobox/link/single/relation,link,True
+G0584,single,Q7184,Q7184,P37,Q1860,ib:infobox organization|language,infobox/link/single/relation,link,True
+G0585,single,Q836,Q4999452,P138,Q836,ib:infobox country|demonym,infobox/link/multi/relation,link,False
+G0586,single,Q19860,Q19860,P31,Q25295,ib:infobox language family|family,infobox/link/single/relation,link,True
+G0587,single,Q397,Q397,P282,Q41670,ib:infobox language|script,infobox/link/multi/relation,link,True
+G0588,single,Q39950,Q39950,P361,Q9089,ib:infobox religious text|religion,infobox/link/multi/relation,link,False
+G0589,single,Q2348,Q2348,P361,Q37147,s1,prose/link/single/relation,link,True
+G0590,single,Q333,Q3635271,P279,Q333,s11,prose/link/single/relation,link,True
+G0591,single,Q12136,Q8084905,P279,Q12136,s3,prose/link/single/relation,link,False
+G0592,single,Q12199,Q12199,P828,Q15787,ib:infobox medical condition (new)|causes,infobox/link/multi/relation,link,False
+G0593,single,Q8683,Q633862,P361,Q8683,s24,prose/link/single/relation,link,True
+G0594,single,Q627,Q422960,P527,Q627,s18,prose/unlinked/single/relation,unique,False
+G0595,single,Q902,Q902,P361,Q771405,s18,prose/unlinked/multi/relation,unique,False
+G0596,single,Q8094,Q43302,P618,Q8094,s15,prose/link/multi/relation,link,True
+G0597,single,Q414,Q414,P530,Q733,s2,prose/link/multi/relation,link,False
+G0598,single,Q414,Q3242421,P17,Q414,ib:infobox country|leader_title5,infobox/link/single/relation,link,True
+G0599,single,Q851,Q851,P206,Q34675,s5,prose/unlinked/multi/relation,unique,False
+G0600,single,Q801,Q801,P457,Q223732,s10,prose/unlinked/multi/relation,unique,False
+G0601,single,Q334,Q833,P47,Q334,s11,prose/link/multi/relation,link,False
+G0602,single,Q188,Q213,P2936,Q188,s3,prose/link/multi/relation,link,False
+G0603,single,Q12271,Q4787128,P279,Q12271,s15,prose/unlinked/single/relation,unique,False
+G0604,single,Q756,Q11973077,P171,Q756,s6,prose/unlinked/single/relation,unique,True
+G0605,single,Q252,Q252,P1365,Q188161,s14,prose/link/multi/relation,link,False
+G0606,single,Q5089,Q5089,P974,Q695610,ib:infobox river|tributaries_left,infobox/link/multi/relation,link,False
+G0607,single,Q36133,Q36133,P1889,Q2,s9,prose/unlinked/multi/relation,unique,False
+G0608,single,Q12544,Q12544,P156,Q12490507,s13,prose/link/multi/relation,link,True
+G0609,single,Q5456,Q5456,P31,Q46831,s0,prose/unlinked/single/relation,unique,False
+G0610,single,Q17,Q696251,P17,Q17,s15,prose/link/single/relation,link,True
+G0611,single,Q7204,Q7204,P527,Q43,s12,prose/unlinked/multi/relation,unique,False
+G0612,single,Q458,Q458,P47,Q28,ib:infobox country|membership,infobox/link/multi/relation,link,False
+G0613,single,Q174,Q1920091,P131,Q174,s12,prose/link/single/relation,link,True
+G0614,single,Q1286,Q43311297,P138,Q1286,ib:infobox mountain|native_name,infobox/unlinked/single/relation,unique,False
+G0615,single,Q252,Q12496183,P17,Q252,ib:infobox country|religion,infobox/link/single/relation,link,False
+G0616,single,Q1400881,Q1400881,P1552,Q6498684,s5,prose/unlinked/multi/relation,unique,True
+G0617,single,Q8434,Q352842,P1889,Q8434,s15,prose/link/multi/relation,link,True
+G0618,single,Q8646,Q31015,P1001,Q8646,s10,prose/link/multi/relation,link,False
+G0619,single,Q12544,Q41852,P27,Q12544,s10,prose/link/multi/relation,link,True
+G0620,single,Q8680,Q8680,P17,Q145,s16,prose/unlinked/single/relation,unique,True
+G0621,single,Q5484,Q5484,P200,Q626,ib:infobox body of water|inflow,infobox/link/multi/relation,link,False
+G0622,single,Q38,Q50001,P1269,Q38,ib:infobox country|demonym,infobox/link/multi/relation,link,True
+G0623,single,Q33296,Q1353,P131,Q33296,ib:infobox former country|capital,infobox/link/multi/relation,link,False
+G0624,single,Q634,Q339,P31,Q634,s12,prose/link/single/relation,link,False
+G0625,single,Q9129,Q36748,P4913,Q9129,ib:infobox language|ld5,infobox/link/multi/relation,link,True
+G0626,single,Q2736,Q253414,P641,Q2736,s12,prose/unlinked/multi/relation,one_sense,True
+G0627,single,Q11051,Q96385514,P4913,Q11051,ib:infobox language|dia5,infobox/link/multi/relation,link,False
+G0628,single,Q836,Q637909,P17,Q836,ib:infobox country|ethnic_groups,infobox/link/multi/relation,link,False
+G0629,single,Q8673,Q8673,P17,Q1033,s2,prose/unlinked/multi/relation,one_sense,False
+G0630,single,Q7162,Q7162,P361,Q420,s1,prose/link/multi/relation,link,False
+G0631,single,Q836,Q836,P1313,Q887124,ib:infobox country|established_event9,infobox/link/multi/relation,link,False
+G0632,single,Q283,Q23392,P186,Q283,s20,prose/unlinked/multi/relation,unique,True
+G0633,single,Q1344,Q210675,P279,Q1344,s11,prose/unlinked/single/relation,unique,True
+G0634,single,Q865,Q865,P150,Q115256,s5,prose/link/multi/relation,link,False
+G0635,single,Q21198,Q21198,P527,Q11660,s12,prose/unlinked/multi/relation,unique,False
+G0636,single,Q36,Q36,P1889,Q207272,s15,prose/link/multi/relation,link,False
+G0637,single,Q96,Q214426,P17,Q96,s18,prose/link/multi/relation,link,True
+G0638,single,Q884,Q8684,P1376,Q884,ib:infobox country|capital,infobox/link/multi/relation,link,True
+G0639,single,Q362,Q134949,P361,Q362,s9,prose/link/multi/relation,link,False
+G0640,single,Q928,Q1413694,P2341,Q928,ib:infobox country|official_languages,infobox/link/single/relation,link,True
+G0641,single,Q18,Q298,P30,Q18,ib:infobox continent|countries,infobox/link/multi/relation,link,True
+G0642,single,Q649,Q649,P1376,Q159,s15,prose/unlinked/multi/relation,one_sense,True
+G0643,single,Q869,Q472834,P17,Q869,ib:infobox country|ethnic_groups,infobox/link/multi/relation,link,False
+G0644,single,Q15180,Q15180,P47,Q36,ib:infobox former country|p8,infobox/unlinked/multi/relation,unique,False
+G0645,single,Q79,Q15618993,P17,Q79,ib:infobox country|leader_title1,infobox/link/multi/relation,link,True
+G0646,single,Q43,Q43,P463,Q1065,s27,prose/link/multi/relation,link,False
+G0647,single,Q23540,Q37577,P140,Q23540,s10,prose/link/single/relation,link,True
+G0648,single,Q9610,Q9610,P17,Q902,s10,prose/unlinked/multi/relation,unique,False
+G0649,single,Q11451,Q131512,P425,Q11451,s2,prose/unlinked/multi/relation,unique,False
+G0650,single,Q1489,Q1489,P194,Q2867085,s14,prose/link/multi/relation,link,False
+G0651,single,Q668,Q5268914,P27,Q668,ib:infobox country|leader_name4,infobox/link/single/relation,link,True
+G0652,single,Q35535,Q384593,P1889,Q35535,s17,prose/unlinked/multi/relation,unique,True
+G0653,single,Q9404,Q9404,P527,Q47273,s28,prose/unlinked/multi/relation,unique,False
+G0654,single,Q9232,Q9232,P112,Q9422,s1,prose/link/multi/relation,link,False
+G0655,single,Q12192,Q12192,P780,Q38933,ib:infobox medical condition (new)|symptoms,infobox/unlinked/single/relation,unique,False
+G0656,single,Q8081,Q8081,P1889,Q490600,s9,prose/link/multi/relation,link,True
+G0657,single,Q1033,Q2635070,P1001,Q1033,ib:infobox country|legislature,infobox/link/multi/relation,link,False
+G0658,single,Q6256,Q3624078,P279,Q6256,s6,prose/unlinked/single/relation,unique,True
+G0659,single,Q155,Q155,P1313,Q5176750,ib:infobox country|leader_title1,infobox/link/multi/relation,link,False
+G0660,single,Q7873,Q37187,P361,Q7873,s5,prose/link/multi/relation,link,False
+G0661,single,Q869,Q869,P2936,Q9217,ib:infobox country|ethnic_groups,infobox/unlinked/multi/relation,one_sense,False
+G0662,single,Q924,Q22279305,P27,Q924,ib:infobox country|leader_name2,infobox/link/single/relation,link,True
+G0663,single,Q283,Q255722,P279,Q283,s12,prose/link/single/relation,link,True
+G0664,single,Q865,Q865,P1889,Q13426199,ib:infobox country|established_event5,infobox/link/multi/relation,link,False
+G0665,single,Q37073,Q484641,P279,Q37073,ib:infobox music genre|fusiongenres,infobox/link/multi/relation,link,True
+G0666,single,Q836,Q519718,P17,Q836,s7,prose/link/single/relation,link,True
+G0667,single,Q2294,Q2294,P61,Q9123,s7,prose/link/single/relation,link,True
+G0668,single,Q9683,Q565370,P27,Q9683,s18,prose/link/single/relation,link,True
+G0669,single,Q333,Q6999,P2579,Q333,s12,prose/unlinked/multi/relation,unique,False
+G0670,single,Q928,Q928,P36,Q1461,s11,prose/unlinked/multi/relation,one_sense,False
+G0671,single,Q865,Q9068556,P27,Q865,ib:infobox country|leader_name6,infobox/link/single/relation,link,True
+G0672,single,Q7737,Q23427,P37,Q7737,ib:infobox language|nation,infobox/link/single/relation,link,False
+G0673,single,Q851,Q398,P47,Q851,s3,prose/link/multi/relation,link,True
+G0674,single,Q5806,Q5806,P17,Q851,ib:infobox settlement|subdivision_name,infobox/link/single/relation,link,True
+G0675,single,Q16,Q390776,P17,Q16,ib:infobox country|leader_title2,infobox/link/multi/relation,link,True
+G0676,single,Q283,Q283,P462,Q5148636,s1,prose/link/single/relation,link,True
+G0677,single,Q4692,Q12554,P156,Q4692,s18,prose/unlinked/multi/relation,unique,True
+G0678,single,Q11442,Q161798,P361,Q11442,ib:infobox machine|components,infobox/link/multi/relation,link,False
+G0679,single,Q43,Q1922067,P1001,Q43,ib:infobox country|leader_title1,infobox/link/multi/relation,link,False
+G0680,single,Q7430,Q7430,P527,Q28745,s6,prose/unlinked/single/relation,unique,True
+G0681,single,Q12557,Q20987562,P17,Q12557,s10,prose/link/single/relation,link,True
+G0682,single,Q319,Q634,P5869,Q319,s6,prose/unlinked/single/relation,unique,True
+G0683,single,Q1065,Q1065,P527,Q220563,s15,prose/link/multi/relation,link,False
+G0684,single,Q150,Q16,P2936,Q150,ib:infobox language|nation,infobox/link/multi/relation,link,False
+G0685,single,Q668,Q843,P47,Q668,s38,prose/unlinked/multi/relation,one_sense,False
+G0686,single,Q15180,Q167634,P17,Q15180,s24,prose/link/multi/relation,link,True
+G0687,single,Q55,Q56192579,P17,Q55,ib:infobox political division|national_representation1,infobox/link/single/relation,link,True
+G0688,single,Q16,Q16,P2936,Q1860,s12,prose/unlinked/multi/relation,commonness,False
+G0689,single,Q408,Q7604669,P1001,Q408,s11,prose/link/multi/relation,link,False
+G0690,single,Q414,Q2365041,P495,Q414,ib:infobox country|demonym,infobox/link/multi/relation,link,False
+G0691,single,Q96,Q5440529,P17,Q96,ib:infobox country|official_languages,infobox/link/multi/relation,link,False
+G0692,single,Q12198,Q12198,P828,Q166231,s0,prose/link/multi/relation,link,False
+G0693,single,Q902,Q1354,P1376,Q902,ib:infobox country|largest_city,infobox/unlinked/multi/relation,one_sense,True
+G0694,single,Q7184,Q31,P361,Q7184,ib:infobox organization|headquarters,infobox/unlinked/multi/relation,unique,False
+G0695,single,Q40050,Q8486,P279,Q40050,s3,prose/link/single/relation,link,True
+G0696,single,Q36133,Q36133,P279,Q1783121,s2,prose/unlinked/single/relation,unique,True
+G0697,single,Q148,Q148,P5658,Q13196750,ib:infobox country|drives_on,infobox/unlinked/single/relation,unique,False
+G0698,single,Q142,Q142,P122,Q188961,s9,prose/unlinked/single/relation,unique,False
+G0699,single,Q3783,Q3783,P885,Q200174,ib:infobox river|tributaries_left,infobox/link/multi/relation,link,False
+G0700,single,Q38,Q38,P463,Q458,ib:infobox country|established_event4,infobox/link/multi/relation,link,False
+G0701,single,Q851,Q851,P47,Q805,s2,prose/link/multi/relation,link,False
+G0702,single,Q7204,Q7204,P17,Q43,ib:infobox continent|countries,infobox/link/multi/relation,link,True
+G0703,single,Q794,Q672729,P910,Q794,s17,prose/link/multi/relation,link,True
+G0704,single,Q362,Q362,P276,Q98,s16,prose/unlinked/single/relation,unique,False
+G0705,single,Q1344,Q785479,P279,Q1344,s5,prose/link/single/relation,link,True
+G0706,single,Q148,Q27231,P17,Q148,s0,prose/link/multi/relation,link,True
+G0707,single,Q17888,Q1165905,P1889,Q17888,s8,prose/unlinked/multi/relation,unique,True
+G0708,single,Q928,Q928,P530,Q30,s14,prose/unlinked/multi/relation,unique,False
+G0709,single,Q974,Q974,P31,Q6256,s23,prose/unlinked/single/relation,unique,False
+G0710,single,Q252,Q2670027,P17,Q252,ib:infobox country|lower_house,infobox/link/multi/relation,link,True
+G0711,single,Q1321,Q80702,P2936,Q1321,s7,prose/unlinked/multi/relation,unique,False
+G0712,single,Q414,Q899213,P1444,Q414,s11,prose/link/single/relation,link,True
+G0713,single,Q739,Q804,P530,Q739,s1,prose/link/multi/relation,link,True
+G0714,single,Q928,Q928,P2633,Q1418238,ib:infobox country|area_link,infobox/unlinked/single/relation,unique,False
+G0715,single,Q96,Q1209676,P27,Q96,ib:infobox country|native_name,infobox/unlinked/multi/relation,unique,True
+G0716,single,Q15180,Q2184,P131,Q15180,s8,prose/unlinked/multi/relation,unique,False
+G0717,single,Q974,Q974,P530,Q953,s4,prose/link/multi/relation,link,True
+G0718,single,Q18,Q18,P150,Q733,ib:infobox continent|countries,infobox/link/multi/relation,link,False
+G0719,single,Q111,Q2887477,P376,Q111,s5,prose/link/single/relation,link,True
+G0720,single,Q5287,Q182695,P407,Q5287,ib:infobox language|ancestor2,infobox/link/single/relation,link,True
+G0721,single,Q142,Q142,P1546,Q251583,ib:infobox country|englishmotto,infobox/unlinked/single/relation,unique,True
+G0722,single,Q1156,Q1156,P31,Q515,s15,prose/unlinked/multi/relation,unique,False
+G0723,single,Q812767,Q524158,P1049,Q812767,s4,prose/link/single/relation,link,True
+G0724,single,Q571,Q193495,P279,Q571,s13,prose/link/single/relation,link,True
+G0725,single,Q7184,Q41,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G0726,single,Q80702,Q80702,P30,Q828,s1,prose/link/single/relation,link,True
+G0727,single,Q38,Q38,P47,Q215,s2,prose/link/multi/relation,link,False
+G0728,single,Q55,Q1027807,P17,Q55,s9,prose/link/single/relation,link,True
+G0729,single,Q1353,Q1353,P37,Q1568,s14,prose/unlinked/multi/relation,unique,True
+G0730,single,Q408,Q408,P463,Q41550,s20,prose/link/single/relation,link,True
+G0731,single,Q801,Q801,P463,Q41550,s24,prose/link/single/relation,link,True
+G0732,single,Q8341,Q591990,P279,Q8341,ib:infobox music genre|other_topics,infobox/link/single/relation,link,True
+G0733,single,Q1033,Q1033,P1622,Q14565199,ib:infobox country|drives_on,infobox/unlinked/single/relation,unique,False
+G0734,single,Q84,Q84,P31,Q5119,s0,prose/unlinked/single/relation,unique,True
+G0735,single,Q258,Q258,P463,Q19771,s22,prose/link/multi/relation,link,True
+G0736,single,Q5505,Q5505,P47,Q924,ib:infobox body of water|cities,infobox/unlinked/multi/relation,unique,False
+G0737,single,Q974,Q974,P460,Q6500954,s12,prose/link/multi/relation,link,False
+G0738,single,Q1072,Q72711,P361,Q1072,s11,prose/link/single/relation,link,False
+G0739,single,Q12192,Q12192,P5642,Q199804,ib:infobox medical condition (new)|differential,infobox/link/single/relation,link,True
+G0740,single,Q7590,Q7590,P121,Q42889,s2,prose/link/multi/relation,link,False
+G0741,single,Q9598,Q190393,P1269,Q9598,ib:infobox chinese|l,infobox/unlinked/single/relation,unique,True
+G0742,single,Q3392,Q179528,P9700,Q3392,ib:infobox river|mouth_location,infobox/link/single/relation,link,True
+G0743,single,Q15180,Q15180,P35,Q30487,ib:infobox former country|leader8,infobox/link/multi/relation,link,False
+G0744,single,Q15180,Q15180,P150,Q545205,ib:infobox former country|p4,infobox/unlinked/multi/relation,one_sense,False
+G0745,single,Q11051,Q11051,P1889,Q1568,s11,prose/link/multi/relation,link,False
+G0746,single,Q7838,Q7838,P17,Q114,s0,prose/link/multi/relation,link,False
+G0747,single,Q361,Q192050,P1536,Q361,s6,prose/link/multi/relation,link,True
+G0748,single,Q414,Q1048750,P276,Q414,s16,prose/link/multi/relation,link,False
+G0749,single,Q114,Q114,P1622,Q13196750,ib:infobox country|drives_on,infobox/unlinked/multi/relation,unique,False
+G0750,single,Q739,Q739,P150,Q26855,ib:infobox country|recognized_regional_languages,infobox/link/multi/relation,link,False
+G0751,single,Q1420,Q999646,P2283,Q1420,s16,prose/unlinked/single/relation,unique,True
+G0752,single,Q739,Q739,P1906,Q853475,ib:infobox country|leader_title1,infobox/link/multi/relation,link,False
+G0753,single,Q12557,Q12557,P35,Q7521,s8,prose/link/multi/relation,link,False
+G0754,single,Q458,Q142,P361,Q458,ib:infobox country|membership,infobox/link/multi/relation,link,False
+G0755,single,Q801,Q208487,P1001,Q801,ib:infobox country|leader_title2,infobox/link/multi/relation,link,False
+G0756,single,Q881,Q881,P47,Q148,s7,prose/unlinked/multi/relation,unique,False
+G0757,single,Q333,Q1268276,P279,Q333,s8,prose/link/single/relation,link,True
+G0758,single,Q361,Q362,P155,Q361,s20,prose/link/multi/relation,link,False
+G0759,single,Q869,Q869,P35,Q548733,ib:infobox country|leader_name1,infobox/link/multi/relation,link,False
+G0760,single,Q220,Q689859,P159,Q220,s22,prose/link/multi/relation,link,True
+G0761,single,Q37200,Q37200,P17,Q79,s2,prose/link/single/relation,link,True
+G0762,single,Q17,Q17,P206,Q41602,s1,prose/link/multi/relation,link,False
+G0763,single,Q114,Q114,P36,Q3870,ib:infobox country|capital,infobox/link/multi/relation,link,False
+G0764,single,Q336,Q336,P1056,Q9081,s9,prose/unlinked/single/relation,unique,True
+G0765,single,Q12548,Q12548,P1906,Q181765,ib:infobox former country|title_leader,infobox/link/multi/relation,link,False
+G0766,single,Q84,Q84,P30,Q46,s13,prose/unlinked/single/relation,unique,False
+G0767,single,Q2920921,Q14431238,P279,Q2920921,s1,prose/unlinked/single/relation,unique,False
+G0768,single,Q928,Q3545938,P1001,Q928,ib:infobox country|established_date3,infobox/unlinked/single/relation,unique,False
+G0769,single,Q7377,Q7377,P171,Q189069,s7,prose/unlinked/single/relation,unique,True
+G0770,single,Q739,Q717,P47,Q739,s1,prose/link/multi/relation,link,False
+G0771,single,Q174,Q174,P17,Q155,ib:infobox settlement|subdivision_name,infobox/link/single/relation,link,True
+G0772,single,Q212,Q212,P1344,Q110999040,s17,prose/unlinked/multi/relation,unique,False
+G0773,single,Q623,Q623,P31,Q11344,s7,prose/unlinked/single/relation,unique,True
+G0774,single,Q7204,Q7204,P17,Q796,ib:infobox continent|dependencies,infobox/link/multi/relation,link,True
+G0775,single,Q11024,Q52946,P366,Q11024,s11,prose/unlinked/multi/relation,unique,False
+G0776,single,Q114,Q1774690,P17,Q114,s6,prose/link/single/relation,link,True
+G0777,single,Q7748,Q482752,P279,Q7748,s10,prose/link/single/relation,link,False
+G0778,single,Q414,Q414,P463,Q1065,s21,prose/link/multi/relation,link,False
+G0779,single,Q5089,Q80484,P206,Q5089,s9,prose/link/single/relation,link,True
+G0780,single,Q649,Q649,P30,Q46,s13,prose/unlinked/single/relation,unique,False
+G0781,single,Q851,Q851,P361,Q27293,s0,prose/link/multi/relation,link,False
+G0782,single,Q928,Q928,P47,Q252,s3,prose/link/multi/relation,link,False
+G0783,single,Q515,Q162442,P31,Q515,s15,prose/link/single/relation,link,True
+G0784,single,Q1033,Q657,P47,Q1033,s3,prose/link/multi/relation,link,False
+G0785,single,Q739,Q739,P361,Q18,s20,prose/unlinked/multi/relation,unique,False
+G0786,single,Q801,Q1218,P17,Q801,ib:infobox country|capital,infobox/link/multi/relation,link,False
+G0787,single,Q7838,Q7838,P2341,Q721854,ib:infobox ethnonym|people,infobox/link/multi/relation,link,False
+G0788,single,Q4918,Q41,P206,Q4918,s15,prose/link/multi/relation,link,False
+G0789,single,Q114,Q6978858,P1001,Q114,ib:infobox country|leader_title3,infobox/link/multi/relation,link,False
+G0790,single,Q5505,Q5505,P17,Q1036,ib:infobox body of water|cities,infobox/unlinked/multi/relation,unique,True
+G0791,single,Q8646,Q8646,P530,Q14773,s7,prose/link/multi/relation,link,False
+G0792,single,Q851,Q851,P2936,Q56467,ib:infobox country|official_languages,infobox/link/multi/relation,link,False
+G0793,single,Q5413,Q1515792,P403,Q5413,ib:infobox river|tributaries_right,infobox/link/multi/relation,link,False
+G0794,single,Q188,Q35,P2936,Q188,ib:infobox language|minority,infobox/unlinked/multi/relation,unique,False
+G0795,single,Q159,Q159,P1365,Q2184,s15,prose/unlinked/multi/relation,unique,False
+G0796,single,Q148,Q17,P47,Q148,s24,prose/unlinked/multi/relation,unique,False
+G0797,single,Q41642,Q36734,P17,Q41642,ib:infobox former country|common_languages,infobox/link/multi/relation,link,True
+G0798,single,Q2920921,Q2920921,P1269,Q43229,s15,prose/unlinked/single/relation,unique,False
+G0799,single,Q1497,Q4915,P403,Q1497,ib:infobox river|tributaries_left,infobox/link/multi/relation,link,True
+G0800,single,Q114,Q47494765,P27,Q114,ib:infobox country|leader_name2,infobox/link/single/relation,link,True
+G0801,single,Q9268,Q9268,P457,Q34990,s9,prose/unlinked/multi/relation,unique,True
+G0802,single,Q851,Q817,P47,Q851,s2,prose/link/multi/relation,link,False
+G0803,single,Q739,Q739,P38,Q244819,ib:infobox country|currency_code,infobox/unlinked/multi/relation,unique,True
+G0804,single,Q96,Q1209676,P17,Q96,ib:infobox country|demonym,infobox/link/multi/relation,link,False
+G0805,single,Q5891,Q5891,P31,Q11862829,s6,prose/unlinked/single/relation,unique,False
+G0806,single,Q414,Q414,P463,Q19771,s20,prose/link/multi/relation,link,True
+G0807,single,Q13955,Q413993,P37,Q13955,ib:infobox language|agency,infobox/link/multi/relation,link,False
+G0808,single,Q8087,Q126017,P361,Q8087,s3,prose/link/single/relation,link,True
+G0809,single,Q12554,Q5308718,P155,Q12554,s22,prose/link/multi/relation,link,False
+G0810,single,Q159,Q76986,P6193,Q159,ib:infobox country|established_date9,infobox/unlinked/single/relation,unique,True
+G0811,single,Q262,Q262,P1622,Q14565199,ib:infobox country|drives_on,infobox/unlinked/single/relation,unique,False
+G0812,single,Q2840,Q2840,P1605,Q5,s6,prose/unlinked/multi/relation,unique,False
+G0813,single,Q36,Q545,P17,Q36,s5,prose/link/multi/relation,link,False
+G0814,single,Q7184,Q7184,P461,Q41644,s4,prose/link/multi/relation,link,False
+G0815,single,Q865,Q16056704,P17,Q865,s9,prose/unlinked/single/relation,unique,False
+G0816,single,Q902,Q16156581,P17,Q902,ib:infobox country|leader_title3,infobox/link/multi/relation,link,True
+G0817,single,Q150,Q983,P2936,Q150,ib:infobox language|nation,infobox/link/multi/relation,link,False
+G0818,single,Q12548,Q181765,P17,Q12548,s14,prose/unlinked/multi/relation,unique,False
+G0819,single,Q2840,Q2840,P780,Q9690,ib:infobox medical condition (new)|symptoms,infobox/link/single/relation,link,True
+G0820,single,Q28823,Q49007,P279,Q28823,s15,prose/unlinked/single/relation,unique,True
+G0821,single,Q7184,Q236,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G0822,single,Q17,Q5287,P2341,Q17,ib:infobox country|official_languages,infobox/link/multi/relation,link,False
+G0823,single,Q668,Q58705,P205,Q668,s2,prose/link/multi/relation,link,False
+G0824,single,Q458,Q511733,P17,Q458,s9,prose/link/single/relation,link,False
+G0825,single,Q1321,Q750,P2936,Q1321,ib:infobox language|nation,infobox/link/multi/relation,link,False
+G0826,single,Q18,Q18,P527,Q3769,ib:infobox continent|dependencies,infobox/link/multi/relation,link,False
+G0827,single,Q432,Q432,P457,Q428,s3,prose/unlinked/multi/relation,unique,True
+G0828,single,Q10693,Q9106,P101,Q10693,s11,prose/unlinked/multi/relation,unique,True
+G0829,single,Q801,Q151622,P710,Q801,s20,prose/unlinked/multi/relation,commonness,False
+G0830,single,Q12557,Q12557,P35,Q7520,ib:infobox former country|leader3,infobox/link/multi/relation,link,False
+G0831,single,Q142,Q3769,P131,Q142,s2,prose/link/multi/relation,link,False
+G0832,single,Q258,Q193619,P1366,Q258,ib:infobox country|established_event1,infobox/link/single/relation,link,True
+G0833,single,Q79,Q1780431,P276,Q79,s11,prose/link/multi/relation,link,False
+G0834,single,Q159,Q159,P78,Q36541,ib:infobox country|cctld,infobox/link/multi/relation,link,False
+G0835,single,Q974,Q34173,P17,Q974,ib:infobox country|native_name,infobox/unlinked/multi/relation,unique,False
+G0836,single,Q2348,Q2348,P517,Q11418,ib:infobox particle|interaction,infobox/link/single/relation,link,True
+G0837,single,Q11002,Q4027534,P460,Q11002,s17,prose/unlinked/single/relation,unique,True
+G0838,single,Q1497,Q8321,P403,Q1497,ib:infobox river|tributaries_left,infobox/link/multi/relation,link,True
+G0839,single,Q79,Q79,P530,Q810,s2,prose/link/multi/relation,link,False
+G0840,single,Q1353,Q1353,P31,Q515,s21,prose/unlinked/single/relation,unique,False
+G0841,single,Q12548,Q12548,P3075,Q75809,ib:infobox former country|religion,infobox/link/multi/relation,link,True
+G0842,single,Q3630,Q1199713,P1889,Q3630,s0,prose/link/multi/relation,link,False
+G0843,single,Q16,Q4720310,P17,Q16,s17,prose/link/single/relation,link,True
+G0844,single,Q8341,Q6168370,P136,Q8341,s12,prose/unlinked/single/relation,unique,True
+G0845,single,Q878,Q878,P2936,Q56385,ib:infobox country|common_languages,infobox/link/multi/relation,link,False
+G0846,single,Q159,Q159,P37,Q7737,ib:infobox country|languages,infobox/link/multi/relation,link,True
+G0847,single,Q114,Q3870,P1376,Q114,s2,prose/link/multi/relation,link,True
+G0848,single,Q80702,Q80702,P527,Q29,s9,prose/unlinked/multi/relation,unique,False
+G0849,single,Q9683,Q5598658,P17,Q9683,s22,prose/link/single/relation,link,False
+G0850,single,Q8673,Q8673,P31,Q174844,s8,prose/unlinked/single/relation,unique,True
+G0851,single,Q79,Q101583,P17,Q79,s7,prose/link/single/relation,link,True
+G0852,single,Q174,Q2422478,P159,Q174,s12,prose/link/multi/relation,link,True
+G0853,single,Q878,Q145,P530,Q878,ib:infobox country|established_event8,infobox/unlinked/multi/relation,unique,False
+G0854,single,Q362,Q8683,P155,Q362,s25,prose/link/multi/relation,link,False
+G0855,single,Q668,Q668,P1622,Q13196750,ib:infobox country|drives_on,infobox/unlinked/multi/relation,unique,False
+G0856,single,Q142,Q7880,P17,Q142,s4,prose/link/single/relation,link,True
+G0857,single,Q1353,Q1568,P2341,Q1353,s14,prose/unlinked/multi/relation,unique,False
+G0858,single,Q159,Q159,P807,Q15180,ib:infobox country|established_event7,infobox/link/multi/relation,link,False
+G0859,single,Q333,Q181505,P279,Q333,s9,prose/link/single/relation,link,True
+G0860,single,Q4918,Q801,P206,Q4918,s15,prose/link/multi/relation,link,False
+G0861,single,Q38,Q38,P361,Q46,s13,prose/unlinked/multi/relation,unique,False
+G0862,single,Q726,Q726,P366,Q179226,s15,prose/link/multi/relation,link,True
+G0863,single,Q10693,Q10693,P527,Q83306,s6,prose/unlinked/multi/relation,unique,True
+G0864,single,Q96,Q4944709,P17,Q96,s1,prose/link/multi/relation,link,True
+G0865,single,Q5806,Q234167,P36,Q5806,s0,prose/link/multi/relation,link,False
+G0866,single,Q1156,Q1156,P131,Q2627082,s11,prose/link/multi/relation,link,False
+G0867,single,Q865,Q727694,P17,Q865,ib:infobox country|official_languages,infobox/link/single/relation,link,True
+G0868,single,Q1239,Q118394,P206,Q1239,ib:infobox body of water|max-depth,infobox/link/single/relation,link,False
+G0869,single,Q11768,Q180568,P17,Q11768,s3,prose/unlinked/single/relation,unique,True
+G0870,single,Q2840,Q2840,P1605,Q5,s10,prose/unlinked/multi/relation,unique,False
+G0871,single,Q174,Q174,P31,Q515,s9,prose/unlinked/single/relation,unique,False
+G0872,single,Q11473,Q44432,P2579,Q11473,s6,prose/unlinked/multi/relation,unique,False
+G0873,single,Q5107,Q3960,P31,Q5107,s5,prose/link/single/relation,link,True
+G0874,single,Q60,Q60,P1376,Q30,s0,prose/link/multi/relation,link,True
+G0875,single,Q96,Q96,P47,Q774,s1,prose/link/multi/relation,link,False
+G0876,single,Q7850,Q56546,P279,Q7850,ib:infobox language|dia10,infobox/link/single/relation,link,True
+G0877,single,Q956,Q1073828,P131,Q956,s25,prose/link/multi/relation,link,False
+G0878,single,Q5505,Q87982,P527,Q5505,ib:infobox body of water|location,infobox/link/multi/relation,link,True
+G0879,single,Q12135,Q12135,P461,Q317309,s14,prose/unlinked/multi/relation,unique,False
+G0880,single,Q1845,Q5043,P457,Q1845,s0,prose/link/multi/relation,link,True
+G0881,single,Q188,Q504636,P1412,Q188,s9,prose/unlinked/single/relation,unique,False
+G0882,single,Q36,Q2305266,P276,Q36,s16,prose/link/single/relation,link,True
+G0883,single,Q49,Q30,P30,Q49,ib:infobox continent|demonym,infobox/unlinked/multi/relation,commonness,True
+G0884,single,Q389688,Q389688,P36,Q230025,ib:infobox country|capital,infobox/link/multi/relation,link,False
+G0885,single,Q414,Q2118303,P1001,Q414,ib:infobox country|upper_house,infobox/link/multi/relation,link,False
+G0886,single,Q15180,Q179121,P17,Q15180,ib:infobox former country|government_type,infobox/link/single/relation,link,True
+G0887,single,Q13955,Q56231,P279,Q13955,s19,prose/link/single/relation,link,True
+G0888,single,Q878,Q613,P17,Q878,s3,prose/link/multi/relation,link,True
+G0889,single,Q252,Q41588,P17,Q252,ib:infobox country|currency,infobox/link/multi/relation,link,False
+G0890,single,Q212,Q66094865,P27,Q212,ib:infobox country|leader_name2,infobox/link/multi/relation,link,True
+G0891,single,Q668,Q1139536,P17,Q668,ib:infobox country|established_date2,infobox/link/multi/relation,link,True
+G0892,single,Q5806,Q9458,P551,Q5806,s7,prose/unlinked/multi/relation,unique,False
+G0893,single,Q252,Q49332,P495,Q252,s10,prose/link/single/relation,link,True
+G0894,single,Q924,Q183,P530,Q924,s11,prose/unlinked/multi/relation,unique,False
+G0895,single,Q2736,Q2736,P2184,Q83479,ib:infobox sport|first,infobox/link/multi/relation,link,False
+G0896,single,Q11575,Q11575,P366,Q12117,s9,prose/unlinked/multi/relation,unique,True
+G0897,single,Q188,Q188,P17,Q347,s1,prose/link/multi/relation,link,False
+G0898,single,Q1,Q221392,P1889,Q1,ib:infobox|data2,infobox/link/multi/relation,link,False
+G0899,single,Q9598,Q9598,P279,Q9174,ib:infobox chinese|l,infobox/unlinked/multi/relation,unique,False
+G0900,single,Q5089,Q5089,P974,Q930773,ib:infobox river|name_other,infobox/unlinked/single/relation,unique,True
+G0901,single,Q90,Q90,P1376,Q142,s11,prose/unlinked/multi/relation,one_sense,True
+G0902,single,Q14373,Q11202642,P1889,Q14373,s10,prose/link/multi/relation,link,True
+G0903,single,Q634,Q111,P31,Q634,s9,prose/unlinked/multi/relation,unique,True
+G0904,single,Q11051,Q1568,P279,Q11051,ib:infobox language|iso2,infobox/unlinked/multi/relation,unique,True
+G0905,single,Q159,Q34266,P1889,Q159,s10,prose/link/multi/relation,link,True
+G0906,single,Q623,Q623,P138,Q24489,s19,prose/link/multi/relation,link,False
+G0907,single,Q12560,Q182062,P710,Q12560,s11,prose/link/multi/relation,link,True
+G0908,single,Q8201,Q875344,P144,Q8201,s11,prose/link/single/relation,link,True
+G0909,single,Q13955,Q842,P37,Q13955,ib:infobox language|nation,infobox/link/multi/relation,link,True
+G0910,single,Q18,Q18,P421,Q6536,ib:infobox continent|time,infobox/link/multi/relation,link,False
+G0911,single,Q361,Q361,P706,Q98,ib:infobox military conflict|place,infobox/unlinked/single/relation,unique,False
+G0912,single,Q60,Q60,P150,Q11299,ib:infobox settlement|subdivision_name4,infobox/link/multi/relation,link,False
+G0913,single,Q9730,Q9730,P31,Q188451,s16,prose/unlinked/single/relation,unique,False
+G0914,single,Q627,Q627,P31,Q11344,s6,prose/unlinked/single/relation,unique,True
+G0915,single,Q60,Q60,P1376,Q30,ib:infobox settlement|subdivision_name,infobox/unlinked/multi/relation,one_sense,True
+G0916,single,Q11473,Q44432,P2579,Q11473,s4,prose/unlinked/multi/relation,unique,False
+G0917,single,Q748,Q668188,P279,Q748,s12,prose/link/single/relation,link,True
+G0918,single,Q5484,Q227,P1589,Q5484,ib:infobox body of water|cities,infobox/unlinked/multi/relation,unique,False
+G0919,single,Q1353,Q1353,P31,Q467745,ib:infobox indian state or territory|type,infobox/unlinked/single/relation,unique,True
+G0920,single,Q2,Q2,P1889,Q11081619,s2,prose/unlinked/multi/relation,unique,True
+G0921,single,Q333,Q3635271,P279,Q333,s14,prose/unlinked/single/relation,unique,True
+G0922,single,Q865,Q213099,P17,Q865,ib:infobox country|established_event7,infobox/link/multi/relation,link,True
+G0923,single,Q29,Q29,P38,Q4916,ib:infobox country|currency_code,infobox/unlinked/multi/relation,unique,True
+G0924,single,Q11399,Q2566660,P279,Q11399,ib:infobox music genre|regional_scenes,infobox/link/single/relation,link,False
+G0925,single,Q2920921,Q999897,P425,Q2920921,s11,prose/link/multi/relation,link,False
+G0926,single,Q836,Q928,P530,Q836,s18,prose/unlinked/multi/relation,unique,False
+G0927,single,Q12192,Q677449,P1542,Q12192,ib:infobox medical condition (new)|causes,infobox/link/multi/relation,link,False
+G0928,single,Q59115,Q3017532,P101,Q59115,s14,prose/link/single/relation,link,True
+G0929,single,Q212,Q159,P47,Q212,s17,prose/unlinked/multi/relation,one_sense,False
+G0930,single,Q9237,Q9237,P1889,Q15065,s8,prose/unlinked/multi/relation,unique,False
+G0931,single,Q12192,Q662860,P1542,Q12192,ib:infobox medical condition (new)|prevention,infobox/unlinked/multi/relation,commonness,False
+G0932,single,Q6534,Q620965,P361,Q6534,s0,prose/link/multi/relation,link,False
+G0933,single,Q544,Q544,P2670,Q2199,s16,prose/unlinked/single/relation,unique,True
+G0934,single,Q17,Q17,P1313,Q274948,ib:infobox country|leader_title2,infobox/link/multi/relation,link,False
+G0935,single,Q1368,Q747699,P279,Q1368,s1,prose/link/single/relation,link,True
+G0936,single,Q8216,Q36510,P282,Q8216,s8,prose/unlinked/single/relation,unique,True
+G0937,single,Q336,Q386724,P361,Q336,s11,prose/unlinked/single/relation,unique,False
+G0938,single,Q43,Q23522,P17,Q43,s0,prose/link/multi/relation,link,True
+G0939,single,Q15180,Q15180,P112,Q2184,ib:infobox former country|p1,infobox/unlinked/multi/relation,unique,False
+G0940,single,Q5043,Q302,P1049,Q5043,s5,prose/unlinked/multi/relation,one_sense,True
+G0941,single,Q3,Q3,P1552,Q1057,s6,prose/unlinked/single/relation,unique,True
+G0942,single,Q146,Q146,P366,Q39201,s14,prose/unlinked/multi/relation,unique,False
+G0943,single,Q16,Q16,P8744,Q840925,s15,prose/link/multi/relation,link,False
+G0944,single,Q458,Q38,P361,Q458,s12,prose/unlinked/multi/relation,unique,False
+G0945,single,Q1497,Q1813795,P403,Q1497,ib:infobox river|tributaries_right,infobox/link/multi/relation,link,True
+G0946,single,Q12199,Q15787,P1542,Q12199,ib:infobox medical condition (new)|synonyms,infobox/unlinked/multi/relation,unique,False
+G0947,single,Q212,Q36,P530,Q212,s2,prose/link/multi/relation,link,True
+G0948,single,Q115,Q3624,P131,Q115,s22,prose/unlinked/multi/relation,one_sense,False
+G0949,single,Q881,Q881,P47,Q148,s2,prose/link/multi/relation,link,False
+G0950,single,Q869,Q869,P2936,Q565110,ib:infobox country|languages2,infobox/link/multi/relation,link,False
+G0951,single,Q1353,Q1353,P31,Q515,s0,prose/unlinked/single/relation,unique,False
+G0952,single,Q36,Q36,P47,Q37,s7,prose/link/multi/relation,link,False
+G0953,single,Q3968,Q727659,P361,Q3968,s4,prose/link/single/relation,link,True
+G0954,single,Q1,Q11379,P361,Q1,ib:infobox|label4,infobox/link/single/relation,link,True
+G0955,single,Q80702,Q80702,P1366,Q29,s25,prose/unlinked/multi/relation,unique,False
+G0956,single,Q12548,Q22722,P1001,Q12548,s13,prose/link/single/relation,link,True
+G0957,single,Q458,Q458,P421,Q190252,ib:infobox country|time_zone,infobox/link/single/relation,link,True
+G0958,single,Q23540,Q6423963,P279,Q23540,s16,prose/link/single/relation,link,True
+G0959,single,Q5873,Q5873,P1889,Q290,s5,prose/unlinked/multi/relation,unique,False
+G0960,single,Q11051,Q1568,P1889,Q11051,ib:infobox language|altname,infobox/unlinked/multi/relation,one_sense,False
+G0961,single,Q15180,Q15180,P92,Q76986,ib:infobox former country|event_end,infobox/link/multi/relation,link,False
+G0962,single,Q3783,Q155,P206,Q3783,s8,prose/link/multi/relation,link,False
+G0963,single,Q37073,Q997481,P279,Q37073,ib:infobox music genre|subgenres,infobox/link/single/relation,link,True
+G0964,single,Q9268,Q951353,P279,Q9268,s14,prose/link/single/relation,link,True
+G0965,single,Q9268,Q801,P3075,Q9268,s24,prose/unlinked/single/relation,unique,True
+G0966,single,Q6583,Q6583,P31,Q8514,s6,prose/unlinked/single/relation,unique,True
+G0967,single,Q878,Q851,P47,Q878,s1,prose/link/multi/relation,link,True
+G0968,single,Q334,Q5642345,P27,Q334,ib:infobox country|leader_name1,infobox/link/multi/relation,link,True
+G0969,single,Q542,Q11783626,P641,Q542,s8,prose/unlinked/single/relation,unique,False
+G0970,single,Q150,Q134102,P37,Q150,s7,prose/link/single/relation,link,True
+G0971,single,Q58734,Q83405,P1542,Q58734,s4,prose/link/single/relation,link,True
+G0972,single,Q3783,Q3783,P205,Q155,ib:infobox river|mouth_location,infobox/link/multi/relation,link,False
+G0973,single,Q10884,Q10884,P2670,Q217651,s11,prose/unlinked/single/relation,unique,False
+G0974,single,Q397,Q397,P2989,Q185077,s4,prose/unlinked/single/relation,unique,False
+G0975,single,Q9237,Q252,P2936,Q9237,s6,prose/unlinked/multi/relation,unique,False
+G0976,single,Q902,Q902,P1589,Q38684,s5,prose/unlinked/multi/relation,unique,False
+G0977,single,Q33296,Q1353,P1376,Q33296,ib:infobox former country|capital,infobox/link/multi/relation,link,False
+G0978,single,Q150,Q1473289,P279,Q150,ib:infobox language|ancestor6,infobox/link/single/relation,link,True
+G0979,single,Q334,Q19840821,P27,Q334,s19,prose/link/multi/relation,link,True
+G0980,single,Q851,Q851,P31,Q6256,s7,prose/unlinked/single/relation,unique,False
+G0981,single,Q96,Q96,P5658,Q14565199,ib:infobox country|drives_on,infobox/unlinked/multi/relation,unique,False
+G0982,single,Q3392,Q3392,P403,Q4918,s1,prose/link/multi/relation,link,True
+G0983,single,Q40050,Q2647467,P279,Q40050,s6,prose/link/single/relation,link,False
+G0984,single,Q15180,Q15180,P138,Q7272,ib:infobox former country|p2,infobox/unlinked/single/relation,unique,False
+G0985,single,Q262,Q262,P38,Q199674,ib:infobox country|currency_code,infobox/unlinked/multi/relation,unique,True
+G0986,single,Q9268,Q9268,P172,Q7325,s5,prose/unlinked/multi/relation,unique,False
+G0987,single,Q794,Q7204,P17,Q794,s20,prose/unlinked/multi/relation,unique,True
+G0988,single,Q3630,Q3630,P31,Q25466816,ib:infobox settlement|official_name,infobox/unlinked/single/relation,unique,False
+G0989,single,Q37073,Q842324,P279,Q37073,ib:infobox music genre|fusiongenres,infobox/link/single/relation,link,True
+G0990,single,Q80702,Q80702,P1365,Q217196,ib:infobox former country|p1,infobox/unlinked/single/relation,unique,True
+G0991,single,Q9683,Q313605,P27,Q9683,s17,prose/link/multi/relation,link,True
+G0992,single,Q928,Q30,P530,Q928,s14,prose/unlinked/multi/relation,unique,True
+G0993,single,Q28573,Q30505028,P921,Q28573,s15,prose/unlinked/single/relation,unique,False
+G0994,single,Q9610,Q9610,P1018,Q3350196,ib:infobox language|agency,infobox/link/multi/relation,link,True
+G0995,single,Q188,Q458,P37,Q188,s8,prose/link/single/relation,link,True
+G0996,single,Q878,Q1519,P1376,Q878,s2,prose/link/multi/relation,link,False
+G0997,single,Q18,Q18,P31,Q5107,s12,prose/unlinked/single/relation,unique,True
+G0998,single,Q5413,Q5413,P31,Q4022,ib:infobox chinese|altname,infobox/unlinked/multi/relation,unique,False
+G0999,single,Q9237,Q833,P2936,Q9237,ib:infobox language|states,infobox/link/multi/relation,link,False
+G1000,single,Q928,Q928,P31,Q6256,ib:infobox country|national_motto,infobox/unlinked/single/relation,unique,False
+G1001,single,Q85,Q85,P30,Q15,s14,prose/unlinked/single/relation,unique,False
+G1002,single,Q7150,Q2855609,P279,Q7150,s3,prose/link/single/relation,link,True
+G1003,single,Q60,Q60,P460,Q14435,ib:infobox settlement|nickname,infobox/link/single/relation,link,True
+G1004,single,Q12557,Q487829,P17,Q12557,ib:infobox former country|s1,infobox/unlinked/multi/relation,unique,True
+G1005,single,Q11442,Q305026,P361,Q11442,s0,prose/link/multi/relation,link,False
+G1006,single,Q7850,Q8733,P37,Q7850,s14,prose/link/single/relation,link,True
+G1007,single,Q11402,Q11402,P1552,Q2151613,s4,prose/unlinked/single/relation,unique,False
+G1008,single,Q851,Q851,P206,Q23406,s5,prose/unlinked/multi/relation,unique,False
+G1009,single,Q794,Q9168,P17,Q794,ib:infobox country|demonym,infobox/unlinked/multi/relation,commonness,False
+G1010,single,Q9268,Q9268,P3095,Q133485,ib:infobox religion|ministers,infobox/link/single/relation,link,True
+G1011,single,Q220,Q2604547,P276,Q220,s12,prose/unlinked/single/relation,unique,False
+G1012,single,Q851,Q805,P47,Q851,s2,prose/link/multi/relation,link,True
+G1013,single,Q974,Q3838,P17,Q974,s3,prose/link/multi/relation,link,False
+G1014,single,Q12548,Q150995,P1891,Q12548,ib:infobox former country|event3,infobox/link/single/relation,link,True
+G1015,single,Q3,Q3,P1552,Q483921,s6,prose/link/single/relation,link,True
+G1016,single,Q114,Q114,P172,Q1276025,ib:infobox country|ethnic_groups,infobox/link/multi/relation,link,True
+G1017,single,Q1072,Q1072,P2789,Q9609,s14,prose/link/multi/relation,link,True
+G1018,single,Q15180,Q765165,P27,Q15180,ib:infobox former country|leader5,infobox/link/multi/relation,link,True
+G1019,single,Q397,Q2277,P2936,Q397,s1,prose/link/multi/relation,link,False
+G1020,single,Q51,Q51,P61,Q76754,s10,prose/link/single/relation,link,True
+G1021,single,Q739,Q739,P463,Q7817,s14,prose/link/single/relation,link,True
+G1022,single,Q5806,Q5806,P1376,Q234167,ib:infobox settlement|subdivision_name1,infobox/link/multi/relation,link,True
+G1023,single,Q441,Q861699,P361,Q441,s5,prose/link/single/relation,link,False
+G1024,single,Q7184,Q224,P463,Q7184,ib:infobox organization|membership,infobox/unlinked/single/relation,unique,False
+G1025,single,Q4918,Q4918,P17,Q858,s15,prose/link/multi/relation,link,True
+G1026,single,Q748,Q48362,P279,Q748,s12,prose/unlinked/multi/relation,unique,True
+G1027,single,Q361,Q2988921,P607,Q361,s13,prose/unlinked/single/relation,unique,False
+G1028,single,Q1065,Q11297,P127,Q1065,ib:infobox geopolitical organization|admin_center,infobox/link/single/relation,link,True
+G1029,single,Q43,Q2914903,P495,Q43,s13,prose/unlinked/single/relation,commonness,False
