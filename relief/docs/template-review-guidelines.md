@@ -211,7 +211,7 @@ Do **not** judge grammar details that do not change the meaning: "works as a {ob
 *actor*; NLI models ignore such slips. Do not judge whether the examples are true in reality.
 
 ### 5.1 The past-tense rule
-Past facts count as expressed (annotation guidelines §3a): a former spouse or a past club is a true triple, and
+Past facts count as expressed (annotation guidelines §10): a former spouse or a past club is a true triple, and
 Wikipedia mostly writes about people in the past tense ("He played for Napoli from 1984 to 1991."). NLI models can be
 strict about tense: present-tense templates alone may miss such evidence.
 

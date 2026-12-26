@@ -4,7 +4,7 @@ RElation extraction via LexIcal-matching and Entailment-based Filtering: a new g
 
 - Plan and decisions: `RELIEF-plan.md` (thesis folder)
 - What counts as ground truth: [`docs/ground-truth-policy.md`](docs/ground-truth-policy.md)
-- Gold-set labelling: [`docs/annotation-guidelines.md`](docs/annotation-guidelines.md)
+- Gold-set labelling: [`docs/annotation-guidelines-explained.md`](docs/annotation-guidelines-explained.md)
 - Template-bank review: [`docs/template-review-guidelines.md`](docs/template-review-guidelines.md)
 - What changed in the code since the published ground truth, and its effect (about 1.6% of the facts, nearly all in 17 seeds): [`docs/rebuilding-the-ground-truth.md`](docs/rebuilding-the-ground-truth.md)
 

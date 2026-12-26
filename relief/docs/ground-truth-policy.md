@@ -2,7 +2,7 @@
 
 Status: **agreed** (Phase 0, 2026-11-17). The meta-entity class lists in §5 are finalised against the pilot data in Phase 1.
 
-This document defines *what* counts as a ground-truth summary triple. The pipeline (R1–R8, see `RELIEF-plan.md`) is how RELIEF approximates it; the gold set (see `annotation-guidelines.md`) is how we measure the approximation.
+This document defines *what* counts as a ground-truth summary triple. The pipeline (R1–R8, see `RELIEF-plan.md`) is how RELIEF approximates it; the gold set (see `annotation-guidelines-explained.md`) is how we measure the approximation.
 
 ## 1. Definition
 For a root entity *r* with an English Wikipedia article, a Wikidata triple *(s, p, o)* is a **summary triple of r** if and only if:

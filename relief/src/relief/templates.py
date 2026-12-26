@@ -62,7 +62,7 @@ def prompt_for(prop: PropertyInfo) -> str:
 
 
 # labels that are verb or prepositional phrases are read straight ("A is influenced by B"), nouns take "'s"
-# ("A's spouse is B"): the triple-reading rule of the annotation guidelines (§3)
+# ("A's spouse is B"): the triple-reading rule of the annotation guidelines (§6)
 PREPOSITIONS = {"of", "in", "by", "at", "for", "to", "from", "on", "with", "after", "as", "into", "about"}
 
 

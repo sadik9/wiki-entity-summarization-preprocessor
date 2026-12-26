@@ -1,4 +1,4 @@
-"""Gold-set sampling: stratified annotation sheets from a `relief extract` run (see docs/annotation-guidelines.md).
+"""Gold-set sampling: stratified annotation sheets from a `relief extract` run (see docs/annotation-guidelines-explained.md).
 
     relief gold sample --run-id pilot-r1r4-v3 --n 1000 --overlap 300 --calibration 30
 
@@ -112,7 +112,7 @@ def write_sheets(run_dir: Path, instances: list[dict], labels: dict, predicates:
 #     relief gold report --gold-dir relief/pilot/gold-pilot-r1r4-v4 --instances <run>/instances.jsonl
 # writes <gold-dir>/gold_labels.csv (one final label per item) and prints the report (also as gold_report.json).
 
-LABELS = {"yes", "no", "unsure"}          # unsure: left out of every figure and of τ, but counted (guidelines §5)
+LABELS = {"yes", "no", "unsure"}          # unsure: left out of every figure and of τ, but counted (guidelines §16.3)
 REASONS = {"wrong_entity", "wrong_relation", "wrong_direction", "not_stated", "not_about_root"}
 
 

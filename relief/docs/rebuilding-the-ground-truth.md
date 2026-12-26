@@ -1,8 +1,8 @@
 # Rebuilding the published ground truth with newer code
 
-**In one sentence:** the published RELIEF ground truth (run `seeds-v1`, dataset version `1.0.5-relief`) was made with commit `a5e7382` and stays as it is; rebuilding it with today's code would remove **about 640 of 39,154 facts (1.6%, estimated)** that rest on the article body of 17 seeds, and change 3 others (measured).
+**In one sentence:** the published RELIEF ground truth (run `seeds-v1`, dataset version `1.0.5-relief`) was made with commit `a5e7382` and stays as it is; rebuilding it with today's code would remove **642 of 39,154 facts (1.6%, measured)**, 641 of them because they rest on the article body of 17 seeds, and change 3 others.
 
-This page lists every change to the extraction since then and what it does to the published seeds, on the 2023-05-01 data. The first four were measured on 2026-12-21; the last two were found on 2026-12-24 and their effect is **estimated** until the affected seeds are run again.
+This page lists every change to the extraction since then and what it does to the published seeds, on the 2023-05-01 data. The first four were measured on 2026-12-21, the last two on 2026-12-24, by running the 22 affected seeds with the code before and after the fix.
 
 | Change | Commit | Effect on the 1,457 published seeds |
 |---|---|---|
@@ -10,8 +10,8 @@ This page lists every change to the extraction since then and what it does to th
 | Infobox footnote fields (`footnote_a`) are no evidence | `fe8cf8d` | none (same check) |
 | Sub-articles about a region ("Islam in Australia") are excluded through any property, policy §5.3 | `fe8cf8d` | none (same check) |
 | **Equally frequent link texts are chosen in alphabetical order** | `e74cc67` | **63 instances in 47 roots, 3 facts** |
-| **The lead ends at the first heading, also after an unclosed italic mark** | the commit that added this line | **17 seeds, about 641 facts (estimate)** |
-| Picture fields of the Chinese-name infobox (`pic`, `piccap`) are no evidence | the same | 12 instances in 5 seeds, at most 1 fact (estimate) |
+| **The lead ends at the first heading, also after an unclosed italic mark** | `cc4085a` | **17 seeds, 641 facts gone, none new** |
+| Picture fields of the Chinese-name infobox (`pic`, `piccap`) are no evidence | `cc4085a` | 12 instances in 5 seeds, 1 fact gone |
 
 The first three matter for new seed sets with countries and places; the published seeds have no such cases.
 
@@ -22,7 +22,13 @@ Only the lead and the infobox are evidence (policy §3). The lead ends at the fi
 
 **The seeds:** Berthe Morisot, Liza Minnelli, Josephine Baker, Olivia Newton-John, Franck Ribéry, Djibril Cissé, Sheryl Crow, David Lynch, Lea Michele, Cassandra Clare, Tarja Halonen, Johnny Depp, William Faulkner, Patti Smith, Liam Neeson, 50 Cent, Kate Bush.
 
-**The estimate:** a published fact counts as lost if none of its accepted passages is an infobox field or a sentence of the true lead. That gives 641 of these seeds' 1,131 facts; none for Tarja Halonen. Cassandra Clare would keep 7 facts and fall below the minimum of 10. The facts aren't wrong as such; the text that states them is outside the agreed scope.
+**The effect, measured:** 641 of these seeds' 1,131 facts go, none for Tarja Halonen, and no fact is new. Cassandra Clare keeps 7 of 30 facts and falls below the minimum of 10. The facts aren't wrong as such; the text that states them is outside the agreed scope. Together with the picture fields, all 1,457 seeds would have 38,512 facts instead of 39,154 (26.45 per root instead of 26.89), and 85.6% of the original ground truth instead of 87.1%.
+
+**In the dataset files** (`1.0.5-relief`, share of the facts that would go; full file / test file): WikiLitArt 1.5% / 2.1%, WikiCinema 1.6% / 0, WikiPro 0.4% / 0, WikiProFem 3.2% / 11.4% (4 of its 68 test roots: Olivia Newton-John, Kate Bush, Berthe Morisot, Cassandra Clare).
+
+**The original WikES ground truth has the same error.** Its annotator (`extract_raw_abstract` in `commons/utils.py`) takes the first section from the same parser. Of the original facts of the 17 seeds, 95% have evidence in the text up to the wrong cut and only 40% in the true lead; for all other seeds it is 97.8%. That code is unchanged.
+
+**Decision (2026-12-24):** the published files stay, and the benchmark is also reported without the 17 seeds, for both ground truths.
 
 **The fix:** the first heading is looked for with italic and bold marks switched off, and only the text before it is parsed (`text.section0`). On the 3,343 pages this changes exactly the 19 affected ones.
 
