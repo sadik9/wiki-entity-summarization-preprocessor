@@ -1,0 +1,50 @@
+{
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "model_revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "decoding": "greedy, thinking off",
+  "answers_from_cache": 0,
+  "prompt_sha256": "c101ab4afa3ff8a0",
+  "git_commit": "fbf7dfa",
+  "properties": 1499,
+  "answers_parsed": 1499,
+  "templates_generated": 8994,
+  "format_ok": 7940,
+  "format_issues": {
+    "wrong_start": 993,
+    "placeholders": 41,
+    "duplicate": 13,
+    "too_long": 1,
+    "digits": 6
+  },
+  "properties_with_ok_template": {
+    "forward": 1487,
+    "inverse": 1490
+  },
+  "load_seconds": 74,
+  "seconds": 1444,
+  "created_at": "2026-12-03T00:29:39Z",
+  "checks": {
+    "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "nli_revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+    "templates": 8994,
+    "usable": 7185,
+    "failed": {
+      "format": 1054,
+      "direction": 712,
+      "agreement": 43
+    },
+    "with_agreement_check": 767,
+    "directions_without_usable_template": 81,
+    "thresholds": {
+      "entail": 0.5,
+      "direction": "p_true >= p_swapped",
+      "symmetric": 0.5,
+      "agreement": 0.7,
+      "min_instances": 5
+    }
+  },
+  "review": {
+    "reviewed_directions": 200,
+    "reviewed_coverage": 0.9901
+  }
+}

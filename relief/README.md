@@ -5,7 +5,8 @@ RElation extraction via LexIcal-matching and Entailment-based Filtering: a new g
 - Plan and decisions: `RELIEF-plan.md` (thesis folder)
 - What counts as ground truth: [`docs/ground-truth-policy.md`](docs/ground-truth-policy.md)
 - Gold-set labelling: [`docs/annotation-guidelines-explained.md`](docs/annotation-guidelines-explained.md)
-- Template-bank review: [`docs/template-review-guidelines.md`](docs/template-review-guidelines.md)
+- **Your own articles: [`docs/reuse.md`](docs/reuse.md)**, a guide from the list of titles to the finished ground truth
+- Template-bank review: [`docs/template-review-guidelines.md`](docs/template-review-guidelines.md); the banks themselves: [`template-bank/`](template-bank/README.md)
 - What changed in the code since the published ground truth, and its effect (about 1.6% of the facts, nearly all in 17 seeds): [`docs/rebuilding-the-ground-truth.md`](docs/rebuilding-the-ground-truth.md)
 
 ## Running it (Docker)
@@ -31,17 +32,17 @@ docker compose run --rm -e RELIEF_INTEGRATION=1 --entrypoint pytest relief -q
 - On Docker Desktop (Windows + WSL2), run `docker compose` from the WSL distribution that holds the data, not from Windows.
 
 ## A new seed set
-The steps and thresholds are in `RELIEF-plan.md`, "Phase 7 in detail"; the full guide (`docs/reuse.md`) is still to be written.
+**The guide is [`docs/reuse.md`](docs/reuse.md):** what each step brings, what to do and when to stop. The commands at a glance:
 
 ```bash
 relief seeds from-titles --titles titles.csv --seed-set NAME --out seeds.csv
 relief extract --seeds seeds.csv --run-id RUN                         # skips roots with more than 1,000,000 edges
-relief score --run-id RUN --bank /runs/bank/full-v1                   # GPU; one scores folder per bank
-relief seeds check --run-id RUN --bank /runs/bank/full-v1 --write-run RUN-usable
-relief templates new-version --from /runs/bank/full-v1 --to /runs/bank/full-v2
-relief templates review-sheet --bank /runs/bank/full-v2 --usage-run RUN-usable --scores /runs/RUN-usable/scores/roberta_full-v1/pairs.jsonl
-relief templates apply-review --bank /runs/bank/full-v2 --usage-run RUN-usable --sheet /runs/filled_sheet.csv
-relief score --run-id RUN-usable --bank /runs/bank/full-v2
+relief score --run-id RUN --bank /runs/bank/full-v2                   # GPU; one scores folder per bank
+relief seeds check --run-id RUN --bank /runs/bank/full-v2 --reference "" --write-run RUN-usable
+relief templates new-version --from /runs/bank/full-v2 --to /runs/bank/NEW
+relief templates review-sheet --bank /runs/bank/NEW --usage-run RUN-usable --scores /runs/RUN-usable/scores/roberta_full-v2/pairs.jsonl
+relief templates apply-review --bank /runs/bank/NEW --usage-run RUN-usable --sheet /runs/filled_sheet.csv
+relief score --run-id RUN-usable --bank /runs/bank/NEW
 relief gold sample --run-id RUN-usable                                # then copy the sheets out and label them
 relief gold report --gold-dir DIR --agreement-only                    # after the overlap; `gold second-round` if it fails
 relief gold report --gold-dir DIR --instances INSTANCES               # writes gold_labels.csv
@@ -49,7 +50,7 @@ relief evaluate --gold-dir DIR --instances INSTANCES --scores PAIRS [--scores PA
 relief evaluate ... --stability --out OUT/settings                    # all settings: which one wins, and how much the choice flatters it
 relief compare --gold-dir DIR --instances INSTANCES --seeds seeds.csv --system A=PAIRS@0.63 --system B=PAIRS2@T --out OUT/compare
 relief evaluate ... --final --out OUT/final                           # opens the test part: once, with every bank in this one call
-relief summarise --run-id RUN-usable --bank /runs/bank/full-v2 --tau T
+relief summarise --run-id RUN-usable --bank /runs/bank/NEW --tau T
 relief stats --run-id RUN-usable --seeds seeds.csv
 relief gold label-count --gold-dir DIR --instances INSTANCES --scores PAIRS       # after --final: would fewer labels have been enough?
 ```
@@ -104,9 +105,9 @@ relief check          # reads the repository's .env; DB_HOST/NEO4J_HOST=localhos
 | `src/relief/{scoring,evaluate,summaries,relations,stats}.py` | Phases 3–4: NLI scores, τ on the gold set, ground truth, statistics |
 | `src/relief/{compare,label_count}.py` | Phase 7: chosen settings on the same labels, and how many labels are enough |
 | `src/relief/seed_check.py`, `seeds.py` | Phase 7: is a new seed set usable, seed files from titles |
-| `docs/` | ground-truth policy, annotation guidelines, template-review guidelines, effect of later code changes on the published ground truth |
+| `docs/` | guide for your own articles, ground-truth policy, annotation guidelines, template-review guidelines, effect of later code changes on the published ground truth |
 | `pilot/` | pilot seeds and gold-set annotation sheets (one folder per sample) |
-| `template-bank/` | template-bank review sheets (one folder per bank, e.g. `full-v1`) |
+| `template-bank/` | the template banks and our review sheets (one folder per bank, e.g. `full-v2`) |
 | `seeds/` | seed files (`wikies_seeds.csv`) and the titles of the Phase 7 seed set (`vital3_titles.csv`) |
 | `scripts/` | `property_resource.py` (builds `resources/wikidata-properties-2023.tsv`), `vital_articles.py` (Phase 7 titles), `check_gold_sheet.py` (checks labelled gold sheets when they are handed in, and lists where two annotators differ) |
 | `tests/` | unit tests, plus integration tests against the restored 2023 databases |
