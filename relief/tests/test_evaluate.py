@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from relief.evaluate import choose_tau, curve, decide, evaluate, instance_scores, is_past, metrics, norm_unit, pick_tau, \
+from relief.evaluate import curve, decide, evaluate, instance_scores, is_past, metrics, norm_unit, pick_tau, \
     verdict, weigh, weighted_counts
 
 
@@ -59,10 +59,10 @@ def test_metrics_are_weighted_by_stratum():
     assert m["precision"] == pytest.approx(10 / 11) and m["recall"] == pytest.approx(10 / 11)
 
 
-def test_choose_tau_takes_highest_recall_at_target_precision():
+def test_the_rule_takes_the_highest_recall_at_the_target_precision():
     items = [item("a", True, s) for s in (0.95, 0.9, 0.8, 0.6)] + [item("a", False, s) for s in (0.7, 0.3)]
     # τ <= 0.7 lets the false item at 0.7 in: precision 4/5 = 0.8 < 0.9; τ in (0.7, 0.8] keeps 3 of 4 true items
-    assert choose_tau(items, {"a": 6}) == 0.71
+    assert pick_tau(items, {"a": 6}) == (0.71, True)
 
 
 POP = {"a": 6}
@@ -80,10 +80,9 @@ def test_curve_gives_the_same_numbers_as_metrics():
 
 def test_a_target_reached_with_almost_no_recall_does_not_count():
     items = [item("a", True, 0.95)] + [item("a", True, 0.6)] * 4 + [item("a", False, 0.7)] + [item("a", False, 0.2)] * 4
-    assert choose_tau(items, POP) == 0.71                               # precision 1.0 with one of five facts
+    assert pick_tau(items, POP, min_recall=0.0) == (0.71, True)         # precision 1.0 with one of five facts
     tau, reached = pick_tau(items, POP, min_recall=0.5)
     assert not reached and metrics(items, tau, POP)["recall"] == 1.0 and tau > 0.2
-    assert pick_tau(items, POP, min_recall=0.0) == (0.71, True)
     assert pick_tau(items, POP, target=0.8, min_recall=0.5)[1]          # users may change the target
 
 
@@ -94,7 +93,7 @@ def gold_folder(tmp_path, n=20, with_generated=False):
     scores.mkdir(parents=True)
     instances = [{"root": f"Q{i}", "subject": f"Q{i}", "predicate": "P1", "object": "Q0", "unit": "s1",
                   "evidence_type": "prose", "mention_source": "link", "multi_predicate": False, "naming": False,
-                  "root_is_subject": True, "mention": "m", "evidence": "e", "context": ""} for i in range(1, n + 1)]
+                  "root_is_subject": True, "mention": "m", "evidence": "e", "context": "", "in_original_gt": False} for i in range(1, n + 1)]
     with open(gold / "key.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["item_id", "root", "subject", "predicate", "object", "unit", "stratum"])

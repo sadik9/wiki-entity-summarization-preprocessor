@@ -1,7 +1,7 @@
 model,bank,setting,tau_kind,tau,reached,part,unsure,items,accepted,precision,precision_ci95,recall,recall_ci95,wrong_instances,missed_instances
-roberta,full-v2,reviewed/mean/none,rule,0.8619,False,dev,left_out,617,234,0.7815,"[0.7289, 0.838]",0.5399,"[0.4874, 0.5927]",1706,5200
-roberta,full-v2,reviewed/mean/none,rule,0.8619,False,dev,as_no,617,234,0.7815,"[0.7289, 0.838]",0.5399,"[0.4874, 0.5927]",1706,5200
-roberta,full-v2,reviewed/mean/none,rule,0.8619,False,dev,as_yes,617,234,0.7815,"[0.7289, 0.838]",0.5399,"[0.4874, 0.5927]",1706,5200
-deberta,full-v2,reviewed/mean/none,rule,0.992085,False,dev,left_out,617,210,0.8129,"[0.7589, 0.8643]",0.5139,"[0.4621, 0.5662]",1337,5493
-deberta,full-v2,reviewed/mean/none,rule,0.992085,False,dev,as_no,617,210,0.8129,"[0.7589, 0.8643]",0.5139,"[0.4621, 0.5662]",1337,5493
-deberta,full-v2,reviewed/mean/none,rule,0.992085,False,dev,as_yes,617,210,0.8129,"[0.7589, 0.8643]",0.5139,"[0.4621, 0.5662]",1337,5493
+roberta,full-v2,reviewed/mean/none,rule,0.862076,False,dev,left_out,617,233,0.785,"[0.7308, 0.8394]",0.5399,"[0.4874, 0.5927]",1671,5200
+roberta,full-v2,reviewed/mean/none,rule,0.862076,False,dev,as_no,617,233,0.785,"[0.7308, 0.8394]",0.5399,"[0.4874, 0.5927]",1671,5200
+roberta,full-v2,reviewed/mean/none,rule,0.862076,False,dev,as_yes,617,233,0.785,"[0.7308, 0.8394]",0.5399,"[0.4874, 0.5927]",1671,5200
+deberta,full-v2,reviewed/mean/none,rule,0.992856,False,dev,left_out,617,205,0.8235,"[0.7731, 0.8733]",0.5081,"[0.4549, 0.558]",1231,5559
+deberta,full-v2,reviewed/mean/none,rule,0.992856,False,dev,as_no,617,205,0.8235,"[0.7731, 0.8733]",0.5081,"[0.4549, 0.558]",1231,5559
+deberta,full-v2,reviewed/mean/none,rule,0.992856,False,dev,as_yes,617,205,0.8235,"[0.7731, 0.8733]",0.5081,"[0.4549, 0.558]",1231,5559

@@ -45,13 +45,40 @@ relief score --run-id RUN-usable --bank /runs/bank/full-v2
 relief gold sample --run-id RUN-usable                                # then copy the sheets out and label them
 relief gold report --gold-dir DIR --agreement-only                    # after the overlap; `gold second-round` if it fails
 relief gold report --gold-dir DIR --instances INSTANCES               # writes gold_labels.csv
-relief evaluate --gold-dir DIR --instances INSTANCES --scores PAIRS [--scores PAIRS2] --seeds seeds.csv --tau 0.63 --out OUT
-relief evaluate ... --final                                           # opens the test part: once, with every bank in this one call
+relief evaluate --gold-dir DIR --instances INSTANCES --scores PAIRS [--scores PAIRS2] --seeds seeds.csv --tau 0.63 --out OUT/evaluate
+relief evaluate ... --stability --out OUT/settings                    # all settings: which one wins, and how much the choice flatters it
+relief compare --gold-dir DIR --instances INSTANCES --seeds seeds.csv --system A=PAIRS@0.63 --system B=PAIRS2@T --out OUT/compare
+relief evaluate ... --final --out OUT/final                           # opens the test part: once, with every bank in this one call
 relief summarise --run-id RUN-usable --bank /runs/bank/full-v2 --tau T
 relief stats --run-id RUN-usable --seeds seeds.csv
+relief gold label-count --gold-dir DIR --instances INSTANCES --scores PAIRS       # after --final: would fewer labels have been enough?
 ```
 
-`gold report`, `gold second-round` and `evaluate` need neither a database nor a GPU; run them where the labelled sheets are. Keep `roots.jsonl` next to `instances.jsonl` for the results by infobox and edges.
+**Which command answers what**
+
+| Question | Command and file |
+|---|---|
+| Which τ and which setting? | `evaluate`: `summary.json` (`winner`) and the first row of `settings.csv`, `floors.csv` (best precision if a given recall must be kept) |
+| How much is the winner a matter of luck? | `evaluate --stability`: `summary.json` (`stability`) |
+| What does a chosen setting reach, and what changes from one to the next? | `compare`: `systems.csv`, `differences.csv` (paired, with intervals), `flips.csv` |
+| Where does it work, where not? | `compare`: `groups.csv`, `relations.csv`, `templates.csv` (what each sentence would accept alone), `errors.csv` |
+| Are unreviewed templates or new relations the problem? | `compare --bank OLD/bank.tsv [--bank NEW/bank.tsv] --reference <other run>/instances.jsonl`: `groups.csv` |
+| How good is the original ground truth on the same items? | `compare`: the rows `original` |
+| Which relations are lost or pass unchecked, before anything is labelled? | `summarise`: `acceptance.csv`; `stats`: `warnings` |
+| Which facts and roots does a variant gain or lose? | `stats --variant NEW --minus OLD` (a fact stated the other way round counts as the same) |
+
+A setting is written `templates/aggregation/guard`, e.g. `C=PAIRS@0.99215@reviewed_present/mean/none`. `reviewed_present` (without the past-tense templates the review added) and
+`generated` need a run scored with `--baseline-bank /runs/bank/full-v1/before-review`; `summarise --templates reviewed_present` makes the ground truth of such a setting.
+Without that bank they are refused.
+
+**The τ rule:** the highest recall at precision ≥ `--precision-target`, with recall ≥ `--min-recall`. If no τ reaches the target: the highest recall among those within one point of the best precision. With equal recall the higher precision decides.
+The winner is found over all settings together and has the same τ in every file; each other setting has the τ the rule gives for it alone.
+
+**One folder per call:** `evaluate` and `compare` refuse an `--out` that holds the other command's result, or a result made with `--final` when `--final` isn't given.
+
+Wrong input (a missing or cut-off file, scores of another run, a label with a typing error) gives one line that says what is wrong, and nothing is written. `RELIEF_TRACEBACK=1` shows the full error.
+
+`gold report`, `gold second-round`, `gold label-count`, `evaluate` and `compare` need neither a database nor a GPU; run them where the labelled sheets are. Keep `roots.jsonl` next to `instances.jsonl` for the results by infobox and edges.
 
 The Docker image only contains the repository as it was built: put your own files (titles, seeds, filled-in sheets) into the mounted runs folder and refer to them as `/runs/...`. Folders the container creates belong to root, so copy files into the runs folder itself, not into those.
 
@@ -75,12 +102,13 @@ relief check          # reads the repository's .env; DB_HOST/NEO4J_HOST=localhos
 | `src/relief/templates.py` | Phase 2: template bank (generated with a local LLM) |
 | `src/relief/nli.py`, `template_checks.py`, `review.py` | Phase 2: NLI checks, review sheet, review import |
 | `src/relief/{scoring,evaluate,summaries,relations,stats}.py` | Phases 3–4: NLI scores, τ on the gold set, ground truth, statistics |
+| `src/relief/{compare,label_count}.py` | Phase 7: chosen settings on the same labels, and how many labels are enough |
 | `src/relief/seed_check.py`, `seeds.py` | Phase 7: is a new seed set usable, seed files from titles |
 | `docs/` | ground-truth policy, annotation guidelines, template-review guidelines, effect of later code changes on the published ground truth |
 | `pilot/` | pilot seeds and gold-set annotation sheets (one folder per sample) |
 | `template-bank/` | template-bank review sheets (one folder per bank, e.g. `full-v1`) |
 | `seeds/` | seed files (`wikies_seeds.csv`) and the titles of the Phase 7 seed set (`vital3_titles.csv`) |
-| `scripts/` | `property_resource.py` (builds `resources/wikidata-properties-2023.tsv`), `vital_articles.py` (Phase 7 titles), `label_count.py` (how many gold labels are enough), `check_gold_sheet.py` (checks labelled gold sheets when they are handed in, and lists where two annotators differ) |
+| `scripts/` | `property_resource.py` (builds `resources/wikidata-properties-2023.tsv`), `vital_articles.py` (Phase 7 titles), `check_gold_sheet.py` (checks labelled gold sheets when they are handed in, and lists where two annotators differ) |
 | `tests/` | unit tests, plus integration tests against the restored 2023 databases |
 | `requirements.lock` | exact versions of the working environment on `sol` (CUDA 12.6 PyTorch) |
 | `Dockerfile`, `docker-build.sh` | the image |

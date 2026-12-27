@@ -1,0 +1,206 @@
+{
+  "command": "compare",
+  "final": false,
+  "used": 617,
+  "unsure_left_out": 0,
+  "not_labelled_yet": 0,
+  "systems": [
+    {
+      "name": "A",
+      "scores": "../../phase7-data/vital3-v3/scores/roberta_full-v1/pairs.jsonl",
+      "tau": 0.63,
+      "setting": "reviewed/mean/none"
+    },
+    {
+      "name": "B",
+      "scores": "../../phase7-data/vital3-v3/scores/roberta_full-v2/pairs.jsonl",
+      "tau": 0.63,
+      "setting": "reviewed/mean/none"
+    },
+    {
+      "name": "C",
+      "scores": "../../phase7-data/vital3-v3-c32/scores/deberta_full-v2/pairs.jsonl",
+      "tau": 0.99215,
+      "setting": "reviewed_present/mean/none"
+    }
+  ],
+  "without_instance": [],
+  "figures": [
+    {
+      "part": "dev",
+      "system": "A",
+      "tau": 0.63,
+      "items": 617,
+      "yes": 333,
+      "accepted": 360,
+      "precision": 0.700205,
+      "precision_ci95": [
+        0.6555,
+        0.748
+      ],
+      "recall": 0.745703,
+      "recall_ci95": [
+        0.6999,
+        0.7927
+      ],
+      "f1": 0.722238,
+      "wrong_instances": 3608,
+      "missed_instances": 2874,
+      "true_accepted": 0.745703,
+      "wrong_accepted": 0.3891,
+      "run_accepted": 11572,
+      "run_instances": 20572,
+      "run_within_0.01": 328,
+      "run_within_0.001": 29,
+      "auc": 0.7421,
+      "auc_same_relation": 0.5614,
+      "missed_though_one_template_reaches_tau": 37,
+      "precision_ci95_articles": [
+        0.652,
+        0.7485
+      ],
+      "recall_ci95_articles": [
+        0.6931,
+        0.7953
+      ]
+    },
+    {
+      "part": "dev",
+      "system": "B",
+      "tau": 0.63,
+      "items": 617,
+      "yes": 333,
+      "accepted": 366,
+      "precision": 0.693689,
+      "precision_ci95": [
+        0.6466,
+        0.7399
+      ],
+      "recall": 0.74848,
+      "recall_ci95": [
+        0.7015,
+        0.7962
+      ],
+      "f1": 0.720044,
+      "wrong_instances": 3735,
+      "missed_instances": 2842,
+      "true_accepted": 0.74848,
+      "wrong_accepted": 0.4028,
+      "run_accepted": 11893,
+      "run_instances": 20572,
+      "run_within_0.01": 377,
+      "run_within_0.001": 31,
+      "auc": 0.7501,
+      "auc_same_relation": 0.6201,
+      "missed_though_one_template_reaches_tau": 53,
+      "precision_ci95_articles": [
+        0.6456,
+        0.7429
+      ],
+      "recall_ci95_articles": [
+        0.6944,
+        0.8004
+      ]
+    },
+    {
+      "part": "dev",
+      "system": "C",
+      "tau": 0.99215,
+      "items": 617,
+      "yes": 333,
+      "accepted": 209,
+      "precision": 0.832034,
+      "precision_ci95": [
+        0.7813,
+        0.8822
+      ],
+      "recall": 0.524401,
+      "recall_ci95": [
+        0.4729,
+        0.5785
+      ],
+      "f1": 0.643333,
+      "wrong_instances": 1196,
+      "missed_instances": 5374,
+      "true_accepted": 0.524401,
+      "wrong_accepted": 0.129,
+      "run_accepted": 6817,
+      "run_instances": 20572,
+      "run_within_0.01": 8075,
+      "run_within_0.001": 450,
+      "auc": 0.7886,
+      "auc_same_relation": 0.6322,
+      "missed_though_one_template_reaches_tau": 66,
+      "precision_ci95_articles": [
+        0.782,
+        0.8786
+      ],
+      "recall_ci95_articles": [
+        0.4695,
+        0.5832
+      ]
+    },
+    {
+      "part": "dev",
+      "system": "original",
+      "tau": null,
+      "items": 617,
+      "yes": 333,
+      "accepted": 292,
+      "precision": 0.562887,
+      "precision_ci95": [
+        0.5021,
+        0.619
+      ],
+      "recall": 0.481322,
+      "recall_ci95": [
+        0.4313,
+        0.5307
+      ],
+      "f1": 0.518919,
+      "wrong_instances": 4224,
+      "missed_instances": 5861,
+      "true_accepted": 0.481322,
+      "wrong_accepted": 0.4556,
+      "run_accepted": 9853,
+      "run_instances": 20572,
+      "precision_ci95_articles": [
+        0.4994,
+        0.6236
+      ],
+      "recall_ci95_articles": [
+        0.4215,
+        0.5386
+      ]
+    }
+  ],
+  "wrong_by_reason": {
+    "dev/A": {
+      "not_stated": 43,
+      "wrong_relation": 35,
+      "wrong_entity": 27,
+      "not_about_root": 5,
+      "wrong_direction": 1
+    },
+    "dev/B": {
+      "not_stated": 46,
+      "wrong_relation": 42,
+      "wrong_entity": 23,
+      "not_about_root": 4,
+      "wrong_direction": 1
+    },
+    "dev/C": {
+      "not_stated": 22,
+      "not_about_root": 5,
+      "wrong_entity": 5,
+      "wrong_relation": 2,
+      "wrong_direction": 1
+    },
+    "dev/original": {
+      "wrong_relation": 65,
+      "not_stated": 48,
+      "wrong_entity": 16,
+      "not_about_root": 1
+    }
+  }
+}

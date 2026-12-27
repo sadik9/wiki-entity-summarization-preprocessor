@@ -1,11 +1,12 @@
 {
+  "command": "evaluate",
   "gold_items": 1029,
-  "used": 1029,
+  "used": 617,
   "unsure_left_out": 0,
   "not_labelled_yet": 0,
   "without_instance": [],
   "dev": 617,
-  "test": 412,
+  "test": null,
   "final": false,
   "precision_target": 0.9,
   "min_recall": 0.5,
@@ -17,13 +18,24 @@
     "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
     "bank": "full-v2-present",
     "templates": "reviewed",
-    "aggregation": "max",
+    "aggregation": "mean",
     "guard": "none",
-    "tau": 0.99625,
+    "tau": 0.992155,
     "reached": false,
-    "dev_precision": 0.7804,
-    "dev_recall": 0.6421,
-    "dev_f1": 0.7045
+    "name": "deberta/full-v2-present/reviewed/mean/none",
+    "best_precision": 0.8418,
+    "auc": 0.7886,
+    "auc_same_relation": 0.6322,
+    "dev_precision": 0.832,
+    "dev_recall": 0.5244,
+    "dev_f1": 0.6433
+  },
+  "winner": {
+    "setting": "deberta/full-v2-present/reviewed/mean/none",
+    "tau": 0.992155,
+    "dev_precision": 0.832,
+    "dev_recall": 0.5244,
+    "reached": false
   },
   "primary": [
     {

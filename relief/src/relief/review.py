@@ -51,13 +51,15 @@ def apply_template_review(bank_rows: list[dict], sheet: list[dict]) -> tuple[lis
         listed = {t.strip() for t in row.get("usable_templates", "").split("|") if t.strip()}
         decided[key] = (decision, corrected, listed)
     out = []
+    reviewed_texts = {(r["property_id"], r["direction"], r["template"]) for r in bank_rows if r["source"] == "reviewed"}
     for row in bank_rows:
         key = (row["property_id"], row["direction"])
         if key in decided and row["source"] in ("generated", "reviewed"):
             decision, _, listed = decided[key]
             if row["source"] == "reviewed" and (decision != "ok" or (listed and row["template"] not in listed)):
                 continue                      # replaced by this import; ok keeps exactly the templates the sheet showed
-            if decision == "ok" and row["template"] in listed:
+            # a sentence an earlier review wrote out again isn't switched on a second time as the generated one
+            if decision == "ok" and row["template"] in listed and (row["source"] == "reviewed" or (*key, row["template"]) not in reviewed_texts):
                 row = {**row, "usable": True}
         if row["source"] == "generated" and key in decided:
             decision = decided[key][0]

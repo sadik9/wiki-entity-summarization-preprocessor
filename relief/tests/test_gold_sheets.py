@@ -8,9 +8,6 @@ from relief.csvio import read_csv
 from relief.gold import _text, agreement, write_sheets
 
 SCRIPT = Path(__file__).parent.parent / "scripts" / "check_gold_sheet.py"
-spec = importlib.util.spec_from_file_location("check_gold_sheet", SCRIPT)
-check_gold_sheet = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(check_gold_sheet)
 
 
 def test_descriptions_are_cleaned():
@@ -61,7 +58,11 @@ def test_a_wrong_label_stops_the_report_before_anything_is_written(tmp_path):
     assert not (tmp_path / "gold_labels.csv").exists()
 
 
+@pytest.mark.skipif(not SCRIPT.exists(), reason="the Docker image has no scripts/")
 def test_check_of_filled_sheets():
+    spec = importlib.util.spec_from_file_location("check_gold_sheet", SCRIPT)
+    check_gold_sheet = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check_gold_sheet)
     empty = {"subject_label": "s", "predicate_label": "p", "object_label": "o", "mention": "April 1917", "label": "", "reason": "", "note": ""}
     original = [{"item_id": f"G{i}", **empty} for i in range(1, 7)]
     answers = [("yes", "", ""), ("no", "", ""), ("yes", "not_stated", ""), ("unsure", "", ""), ("", "", "")]

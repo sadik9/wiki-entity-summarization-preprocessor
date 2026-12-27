@@ -146,3 +146,10 @@ def test_a_sheet_from_another_folder_can_be_imported(tmp_path):
     sheet.write_text("property_id;direction;decision;corrected_templates\nP54;forward;ok;\n", encoding="utf-8-sig")
     result = apply_review(tmp_path, [{"predicate": "P54", "root_is_subject": True}], sheet)
     assert result["written"] and result["reviewed_coverage"] == 1.0
+
+
+def test_ok_does_not_switch_the_generated_copy_of_a_reviewed_sentence_on_again():
+    bank = [{"property_id": "P463", "direction": "forward", "rank": 1, "template": t, "source": source, "usable": source == "reviewed", "reviewed": True}
+            for t, source in (("{subject} is a member of {object}.", "generated"), ("{subject} is a member of {object}.", "reviewed"))]
+    rows, problems, _ = apply_template_review(bank, [_sheet_row("P463", "forward", "{subject} is a member of {object}.", "ok", "")])
+    assert problems == [] and [(r["source"], r["usable"]) for r in rows] == [("generated", False), ("reviewed", True)]

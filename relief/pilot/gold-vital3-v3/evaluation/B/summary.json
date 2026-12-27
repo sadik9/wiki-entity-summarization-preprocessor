@@ -1,11 +1,12 @@
 {
+  "command": "evaluate",
   "gold_items": 1029,
-  "used": 1029,
+  "used": 617,
   "unsure_left_out": 0,
   "not_labelled_yet": 0,
   "without_instance": [],
   "dev": 617,
-  "test": 412,
+  "test": null,
   "final": false,
   "precision_target": 0.9,
   "min_recall": 0.5,
@@ -21,15 +22,26 @@
     "guard": "none",
     "tau": 0.94527,
     "reached": false,
+    "name": "roberta/full-v2/reviewed/max/none",
+    "best_precision": 0.7921,
+    "auc": 0.7554,
+    "auc_same_relation": 0.6595,
     "dev_precision": 0.7836,
     "dev_recall": 0.5683,
     "dev_f1": 0.6588
+  },
+  "winner": {
+    "setting": "roberta/full-v2/reviewed/max/none",
+    "tau": 0.94527,
+    "dev_precision": 0.7836,
+    "dev_recall": 0.5683,
+    "reached": false
   },
   "primary": [
     {
       "model": "roberta",
       "bank": "full-v2",
-      "tau": 0.8619,
+      "tau": 0.862076,
       "reached": false
     }
   ]

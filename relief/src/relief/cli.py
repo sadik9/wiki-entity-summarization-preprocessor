@@ -3,9 +3,33 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import sys
 
 from relief.config import Settings
+
+
+def _share(text: str) -> float:
+    """An argument between 0 and 1: a τ, a precision or a recall."""
+    value = float(text)
+    if not 0 <= value <= 1:                                               # also refuses nan
+        raise argparse.ArgumentTypeError(f"{text} doesn't lie between 0 and 1")
+    return value
+
+
+def _positive(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"{text} isn't at least 1")
+    return value
+
+
+def _variant(text: str) -> str:
+    """A folder name inside <run>/summaries/: an empty one would mean the ground truth itself."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", text):
+        raise argparse.ArgumentTypeError(f"{text!r} isn't a name of letters, digits, '.', '_' and '-'")
+    return text
 
 
 def _check(args, settings: Settings) -> int:
@@ -145,32 +169,72 @@ def _summarise(args, settings: Settings) -> int:
         loaded = relations.load(pg, settings.runs_dir)
         result = summarise(pg, Path(settings.runs_dir) / args.run_id, Path(args.bank), loaded, settings.git_commit,
                            model=args.model, tau=args.tau, aggregation=args.aggregation, write_db=not args.no_db,
-                           variant=args.variant)
+                           templates=args.templates, variant=args.variant)
     print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _run_context(args) -> tuple[list, dict, dict]:
+    """The instances of a run, its roots (roots.jsonl next to them) and the topic of each root (--seeds)."""
+    from pathlib import Path
+
+    from relief.csvio import read_jsonl, read_table
+    from relief.evaluate import INSTANCE_FIELDS
+
+    instances = read_jsonl(args.instances, INSTANCE_FIELDS)
+    roots, topics = {}, {}
+    reports = Path(args.instances).with_name("roots.jsonl")
+    if reports.exists():
+        roots = {r["root"]: r for r in read_jsonl(reports, ("root",))}
+    else:
+        print(f"no {reports.name} next to the instances: the results by infobox and edges stay 'unknown'", file=sys.stderr)
+    if args.seeds:
+        topics = {r["qid"]: r["categories"].split("|")[0] for r in read_table(args.seeds, ("qid", "categories"))}
+    else:
+        print("no --seeds: the results by topic stay empty", file=sys.stderr)
+    return instances, roots, topics
+
+
+def _compare(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.compare import compare, parse_system
+    from relief.csvio import read_jsonl
+
+    systems = [parse_system(s) for s in args.system]
+    if len(args.bank) > 2:
+        raise ValueError("--bank: give one bank (reviewed or not) or two (the older and the newer version)")
+    instances, roots, topics = _run_context(args)
+    reference = read_jsonl(args.reference, ("predicate", "root_is_subject")) if args.reference else None
+    summary = compare(Path(args.gold_dir), instances, systems, Path(args.out), args.final, roots, topics,
+                      [Path(b) for b in args.bank], reference, args.borderline_word.lower())
+    print(json.dumps(summary["figures"], indent=2, ensure_ascii=False))
+    return 0
+
+
+def _gold_label_count(args, settings: Settings) -> int:
+    from pathlib import Path
+
+    from relief.csvio import read_jsonl
+    from relief.evaluate import INSTANCE_FIELDS
+    from relief.label_count import label_count
+
+    rows = label_count(Path(args.gold_dir), read_jsonl(args.instances, INSTANCE_FIELDS), Path(args.scores), args.sizes, args.draws, args.precision_target,
+                       args.min_recall, args.templates, args.aggregation)
+    print(json.dumps(rows, indent=2, ensure_ascii=False))
     return 0
 
 
 def _evaluate(args, settings: Settings) -> int:
     from pathlib import Path
 
-    from relief.csvio import read_csv
     from relief.evaluate import evaluate
 
-    with open(args.instances, encoding="utf-8") as f:
-        instances = [json.loads(line) for line in f]
-    roots, topics = {}, {}
-    reports = Path(args.instances).with_name("roots.jsonl")
-    if reports.exists():
-        with open(reports, encoding="utf-8") as f:
-            roots = {r["root"]: r for r in map(json.loads, f)}
-    if args.seeds:
-        topics = {r["qid"]: r["categories"].split("|")[0] for r in read_csv(args.seeds)}
-    else:
-        print("no --seeds: the results by topic stay empty", file=sys.stderr)
+    instances, roots, topics = _run_context(args)
     templates, aggregation, guard = args.setting.split("/")
     summary = evaluate(Path(args.gold_dir), instances, [Path(s) for s in args.scores], Path(args.out),
                        args.precision_target, args.min_recall, tuple(args.tau), args.final, roots, topics,
-                       (templates, aggregation, None if guard == "none" else float(guard)))
+                       (templates, aggregation, None if guard == "none" else float(guard)), args.stability)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 
@@ -247,7 +311,7 @@ def _stats(args, settings: Settings) -> int:
 
     from relief.stats import seed_set_stats
 
-    result = seed_set_stats(Path(settings.runs_dir) / args.run_id, Path(args.seeds), args.variant)
+    result = seed_set_stats(Path(settings.runs_dir) / args.run_id, Path(args.seeds), args.variant, args.minus)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
@@ -516,7 +580,8 @@ def build_parser() -> argparse.ArgumentParser:
     stats = commands.add_parser("stats", help="RELIEF summaries vs the original SUMMARY edges, per root and seed set")
     stats.add_argument("--run-id", required=True, help="a summarised run")
     stats.add_argument("--seeds", default="seeds/wikies_seeds.csv", help="CSV with qid and seed_sets columns")
-    stats.add_argument("--variant", help="a `summarise --variant` folder")
+    stats.add_argument("--variant", type=_variant, help="a `summarise --variant` folder")
+    stats.add_argument("--minus", type=_variant, help="another variant of the run: facts kept, gone and new against it")
     stats.set_defaults(handler=_stats)
 
     infobox = commands.add_parser("infobox-stats", help="infobox field statistic (diagnostic; relief_infobox_* tables)")
@@ -563,11 +628,16 @@ def build_parser() -> argparse.ArgumentParser:
     summarise.add_argument("--run-id", required=True)
     summarise.add_argument("--bank", required=True, help="bank folder the run was scored with (template ids)")
     summarise.add_argument("--model", choices=["roberta", "deberta"], default="roberta")
-    summarise.add_argument("--tau", type=float, required=True,
+    summarise.add_argument("--tau", type=_share, required=True,
                            help="threshold of this seed set: 0.63 for the WikES seeds, else from `relief evaluate`")
-    summarise.add_argument("--variant", help="write only to <run>/summaries/<NAME>/, to compare settings")
+    summarise.add_argument("--variant", type=_variant, help="write only to <run>/summaries/<NAME>/, to compare settings")
     summarise.add_argument("--aggregation", choices=["mean", "max"], default="mean")
-    summarise.add_argument("--no-db", action="store_true", help="only write <run>/summaries/, not the tables")
+    summarise.add_argument("--templates", choices=["reviewed", "reviewed_present", "generated", "generic"], default="reviewed",
+                           help="reviewed_present: without the past-tense templates the review added; generated and "
+                                "reviewed_present need a run scored with --baseline-bank")
+    summarise.add_argument("--no-db", action="store_true",
+                           help="only write <run>/summaries/, not the tables; which properties are inverse or symmetric is still "
+                                "read from the database")
     summarise.set_defaults(handler=_summarise)
     score.add_argument("--batch-size", type=int, default=64)
     score.add_argument("--dtype", choices=["float32", "float16"], default="float32",
@@ -578,10 +648,10 @@ def build_parser() -> argparse.ArgumentParser:
     evaluation.add_argument("--gold-dir", required=True, help="folder with key.csv and gold_labels.csv")
     evaluation.add_argument("--instances", required=True, help="instances.jsonl of the scored run (stratum sizes)")
     evaluation.add_argument("--scores", required=True, action="append", help="pairs.jsonl of `relief score`; repeatable")
-    evaluation.add_argument("--out", required=True, help="folder for settings.csv, summary.json")
-    evaluation.add_argument("--tau", type=float, action="append", default=[], help="also test this fixed τ; repeatable")
-    evaluation.add_argument("--precision-target", type=float, default=0.90)
-    evaluation.add_argument("--min-recall", type=float, default=0.50,
+    evaluation.add_argument("--out", required=True, help="folder for settings.csv, summary.json; one per call")
+    evaluation.add_argument("--tau", type=_share, action="append", default=[], help="also test this fixed τ; repeatable")
+    evaluation.add_argument("--precision-target", type=_share, default=0.90)
+    evaluation.add_argument("--min-recall", type=_share, default=0.50,
                             help="a τ with less recall doesn't count as reaching the target")
     evaluation.add_argument("--final", action="store_true",
                             help="open the test part (40%%); do this once, when everything is decided")
@@ -591,7 +661,28 @@ def build_parser() -> argparse.ArgumentParser:
                             help="for the detailed files, if another setting won on dev, e.g. reviewed/max/none; --tau always "
                                  "tests reviewed/mean/none")
     evaluation.add_argument("--seeds", help="seed file with categories, for the results by topic")
+    evaluation.add_argument("--stability", action="store_true",
+                            help="also: how often the winning setting wins in resamples, and how it does on items it wasn't chosen on")
     evaluation.set_defaults(handler=_evaluate)
+
+    comparison = commands.add_parser("compare", help="chosen settings on the same labels: figures with intervals, differences, "
+                                                     "groups, relations, single templates, errors")
+    comparison.add_argument("--gold-dir", required=True, help="folder with key.csv, gold_labels.csv and the annotators' sheets")
+    comparison.add_argument("--instances", required=True, help="instances.jsonl of the run the sample was drawn from")
+    comparison.add_argument("--system", required=True, action="append", metavar="NAME=PAIRS@TAU[@SETTING]",
+                            help="a scored setting, e.g. A=<run>/scores/roberta_full-v1/pairs.jsonl@0.63 or "
+                                 "C=<run>/scores/deberta_full-v2/pairs.jsonl@0.99215@reviewed_present/mean/none; repeatable, "
+                                 "each one is compared with those before it")
+    comparison.add_argument("--out", required=True, help="folder for systems.csv, differences.csv, groups.csv, ...; one per call")
+    comparison.add_argument("--seeds", help="seed file with categories, for the results by topic")
+    comparison.add_argument("--bank", action="append", default=[], help="bank.tsv: results by reviewed or not; a second one, the "
+                                                                        "newer version: also by changed or kept")
+    comparison.add_argument("--reference", help="instances.jsonl of the seed set the setting was made for: results by whether a "
+                                                "relation occurs there")
+    comparison.add_argument("--borderline-word", default="borderline", help="an item counts as borderline if a note has this word")
+    comparison.add_argument("--final", action="store_true",
+                            help="open the test part (40%%); do this once, when everything is decided")
+    comparison.set_defaults(handler=_compare)
 
     extract = commands.add_parser("extract", help="R1-R4: candidate instances (edge x evidence) for a list of roots")
     extract.add_argument("--seeds", default="pilot/pilot_seeds.csv", help="CSV with a `qid` column")
@@ -625,6 +716,18 @@ def build_parser() -> argparse.ArgumentParser:
     source.add_argument("--run-id", help="extract run whose instances give the stratum sizes")
     source.add_argument("--instances", help="instances.jsonl path, instead of --run-id")
     gold_report.set_defaults(handler=_gold_report)
+    gold_count = gold_commands.add_parser(
+        "label-count", help="how many labels are enough to choose τ (uses all labels: only after the final comparison)")
+    gold_count.add_argument("--gold-dir", required=True, help="folder with key.csv and gold_labels.csv")
+    gold_count.add_argument("--instances", required=True, help="instances.jsonl of the scored run")
+    gold_count.add_argument("--scores", required=True, help="pairs.jsonl of `relief score`")
+    gold_count.add_argument("--sizes", type=_positive, nargs="+", default=[330, 600, 1030], help="numbers of labels to try")
+    gold_count.add_argument("--draws", type=_positive, default=300, help="random samples per number of labels")
+    gold_count.add_argument("--precision-target", type=_share, default=0.90)
+    gold_count.add_argument("--min-recall", type=_share, default=0.50)
+    gold_count.add_argument("--templates", choices=["reviewed", "reviewed_present", "generated", "generic"], default="reviewed")
+    gold_count.add_argument("--aggregation", choices=["mean", "max"], default="mean")
+    gold_count.set_defaults(handler=_gold_label_count)
     return parser
 
 
@@ -636,8 +739,18 @@ def main(argv=None) -> int:
         load_dotenv(find_dotenv(usecwd=True), override=False)
     except ImportError:
         pass
+    for stream in (sys.stdout, sys.stderr):                               # piped on Windows they can't write "τ" otherwise
+        if (stream.encoding or "").lower().replace("-", "") != "utf8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     args = build_parser().parse_args(argv)
-    return args.handler(args, Settings.from_env())
+    try:
+        return args.handler(args, Settings.from_env())
+    except (ValueError, OSError) as error:
+        # these commands read files people make and name by hand; RELIEF_TRACEBACK=1 shows where an error comes from
+        if args.handler not in (_evaluate, _compare, _gold_label_count, _summarise, _stats) or os.environ.get("RELIEF_TRACEBACK"):
+            raise
+        print(f"relief {args.command}: {error}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

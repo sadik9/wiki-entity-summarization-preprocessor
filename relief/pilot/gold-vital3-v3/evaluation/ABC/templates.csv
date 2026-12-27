@@ -1,0 +1,1261 @@
+part,system,property_id,direction,template,true_items,true_accepted_alone,wrong_items,wrong_accepted_alone
+dev,A,P1001,inverse,{object} is the applicable area for {subject}.,13,12,3,2
+dev,A,P1001,inverse,{object} is the jurisdiction to which {subject} applies.,13,12,3,1
+dev,A,P1001,inverse,{object} is the jurisdiction where {subject} is in force.,13,12,3,1
+dev,A,P101,inverse,{object} is the discipline in which {subject} works.,1,0,0,0
+dev,A,P101,inverse,{object} is the field of work of {subject}.,1,1,0,0
+dev,A,P1018,forward,{subject} has {object} as its language regulatory body.,1,0,0,0
+dev,A,P1018,forward,{subject} is regulated by {object}.,1,0,0,0
+dev,A,P103,inverse,{object} is the first language spoken by {subject}.,0,0,1,0
+dev,A,P103,inverse,{object} is the mother tongue of {subject}.,0,0,1,0
+dev,A,P103,inverse,{object} is the native language of {subject}.,0,0,1,1
+dev,A,P1049,inverse,{object} is the religion that worships {subject}.,1,1,0,0
+dev,A,P1049,inverse,{object} venerates {subject}.,1,1,0,0
+dev,A,P1049,inverse,{object} worships {subject}.,1,1,0,0
+dev,A,P105,forward,{subject} has the taxon rank of {object}.,2,2,0,0
+dev,A,P105,forward,{subject} is a {object}.,2,2,0,0
+dev,A,P105,forward,{subject} is ranked as a {object} in taxonomy.,2,2,0,0
+dev,A,P105,forward,{subject}'s taxon rank is {object}.,2,2,0,0
+dev,A,P1056,inverse,{object} is created by {subject}.,0,0,1,1
+dev,A,P1056,inverse,{object} is manufactured by {subject}.,0,0,1,1
+dev,A,P1056,inverse,{object} is produced by {subject}.,0,0,1,1
+dev,A,P111,inverse,{object} is the physical quantity measured by {subject}.,1,1,0,0
+dev,A,P112,forward,{subject} was established by {object}.,0,0,1,0
+dev,A,P112,forward,{subject} was founded by {object}.,0,0,1,0
+dev,A,P112,forward,{subject} was started by {object}.,0,0,1,0
+dev,A,P112,inverse,{object} established {subject}.,1,0,0,0
+dev,A,P112,inverse,{object} founded {subject}.,1,0,0,0
+dev,A,P112,inverse,{object} started {subject}.,1,0,0,0
+dev,A,P121,forward,{subject} controls the {object}.,0,0,1,0
+dev,A,P121,forward,{subject} operates the {object}.,0,0,1,0
+dev,A,P121,forward,{subject} uses the {object} in its fleet.,0,0,1,0
+dev,A,P122,forward,{subject} has a basic form of government of {object}.,3,3,0,0
+dev,A,P122,forward,{subject} is governed by a {object}.,3,3,0,0
+dev,A,P1269,forward,{subject} is a facet of {object}.,2,1,1,0
+dev,A,P1269,forward,{subject} is a subtopic of {object}.,2,0,1,0
+dev,A,P1269,forward,{subject} is an aspect of {object}.,2,1,1,0
+dev,A,P1269,inverse,{object} has {subject} as a facet.,2,2,0,0
+dev,A,P1269,inverse,{object} includes {subject} as an aspect.,2,2,0,0
+dev,A,P127,inverse,{object} holds the ownership of {subject}.,0,0,1,1
+dev,A,P127,inverse,{object} is the owner of {subject}.,0,0,1,0
+dev,A,P127,inverse,{object} owned {subject}.,0,0,1,0
+dev,A,P127,inverse,{object} owns {subject}.,0,0,1,0
+dev,A,P127,inverse,{object} was the owner of {subject}.,0,0,1,0
+dev,A,P131,forward,{subject} falls within the administrative boundaries of {object}.,1,1,0,0
+dev,A,P131,forward,{subject} is located in the administrative territorial entity {object}.,1,1,0,0
+dev,A,P131,inverse,{object} is an administrative entity containing {subject}.,7,5,3,0
+dev,A,P131,inverse,{object} is an administrative territory in which {subject} is located.,7,3,3,0
+dev,A,P131,inverse,{object} is the administrative region that contains {subject}.,7,1,3,0
+dev,A,P131,inverse,{object} is the administrative territory in which {subject} is situated.,7,1,3,0
+dev,A,P1313,forward,{subject} has {object} as its office held by head of government.,0,0,3,2
+dev,A,P1313,forward,{subject}'s head of government holds the office of {object}.,0,0,3,2
+dev,A,P1336,forward,{subject} is claimed by {object}.,0,0,1,0
+dev,A,P1336,forward,{subject} is territory claimed by {object}.,0,0,1,0
+dev,A,P1336,forward,{subject} is under the territorial claim of {object}.,0,0,1,0
+dev,A,P1344,forward,{subject} competes in {object}.,1,0,1,1
+dev,A,P1344,forward,{subject} is a participant in {object}.,1,0,1,1
+dev,A,P1344,forward,{subject} participated in {object}.,1,0,1,1
+dev,A,P1344,forward,{subject} takes part in {object}.,1,0,1,1
+dev,A,P1344,forward,{subject} took part in {object}.,1,0,1,1
+dev,A,P1365,forward,{subject} is the successor to {object}.,2,0,3,1
+dev,A,P1365,forward,{subject} replaces {object}.,2,0,3,1
+dev,A,P1366,forward,{subject} is replaced by {object}.,0,0,1,0
+dev,A,P1366,forward,{subject} is succeeded by {object}.,0,0,1,0
+dev,A,P1366,forward,{subject} is superseded by {object}.,0,0,1,0
+dev,A,P1366,forward,{subject} was replaced by {object}.,0,0,1,0
+dev,A,P1366,forward,{subject} was succeeded by {object}.,0,0,1,0
+dev,A,P1366,forward,{subject} was superseded by {object}.,0,0,1,0
+dev,A,P1366,inverse,{object} replaces {subject}.,1,1,1,0
+dev,A,P1366,inverse,{object} succeeds {subject}.,1,0,1,0
+dev,A,P1366,inverse,{object} supersedes {subject}.,1,0,1,0
+dev,A,P1376,forward,{subject} is the capital of {object}.,3,2,3,0
+dev,A,P1376,forward,{subject} serves as the administrative seat of {object}.,3,0,3,0
+dev,A,P1376,inverse,{object} designates {subject} as its governmental center.,4,3,1,0
+dev,A,P1376,inverse,{object} has {subject} as its capital.,4,3,1,1
+dev,A,P1376,inverse,{object} is the administrative division for which {subject} is the seat.,4,0,1,0
+dev,A,P138,forward,{subject} is named after {object}.,0,0,2,1
+dev,A,P138,forward,{subject} is named in honor of {object}.,0,0,2,0
+dev,A,P138,forward,{subject} takes its name from {object}.,0,0,2,0
+dev,A,P138,forward,{subject} was named after {object}.,0,0,2,0
+dev,A,P138,inverse,{object} inspired the name of {subject}.,0,0,4,0
+dev,A,P138,inverse,{object} is the namesake of {subject}.,0,0,4,1
+dev,A,P140,forward,{subject} adheres to the worldview of {object}.,2,0,0,0
+dev,A,P140,forward,{subject} follows the religion of {object}.,2,1,0,0
+dev,A,P140,forward,{subject} is a member of the {object} faith.,2,1,0,0
+dev,A,P140,forward,{subject} is associated with the religion or worldview {object}.,2,2,0,0
+dev,A,P140,forward,{subject}'s religion or worldview is {object}.,2,1,0,0
+dev,A,P140,forward,{subject}'s religion or worldview was {object}.,2,1,0,0
+dev,A,P140,inverse,{object} is the faith followed by {subject}.,1,1,1,0
+dev,A,P140,inverse,{object} is the religion of {subject}.,1,1,1,0
+dev,A,P140,inverse,{object} is the worldview held by {subject}.,1,0,1,0
+dev,A,P1412,inverse,{object} is a language used by {subject}.,0,0,1,0
+dev,A,P1412,inverse,{object} is spoken by {subject}.,0,0,1,0
+dev,A,P1412,inverse,{object} is written by {subject}.,0,0,1,0
+dev,A,P144,forward,{subject} is based on {object}.,1,1,0,0
+dev,A,P144,forward,{subject} is derived from {object}.,1,1,0,0
+dev,A,P144,inverse,{object} is the basis for {subject}.,0,0,1,1
+dev,A,P144,inverse,{object} is the source material for {subject}.,0,0,1,1
+dev,A,P144,inverse,{object} is the work that {subject} is based on.,0,0,1,0
+dev,A,P1444,inverse,{object} is the destination point of {subject}.,1,0,0,0
+dev,A,P1444,inverse,{object} is where {subject} ends.,1,0,0,0
+dev,A,P1444,inverse,{object} serves as the destination for {subject}.,1,0,0,0
+dev,A,P150,forward,{subject} contains the administrative territorial entity {object}.,3,3,2,2
+dev,A,P150,forward,{subject} has {object} as an administrative division.,3,0,2,0
+dev,A,P150,forward,{subject} is divided into {object}.,3,2,2,1
+dev,A,P150,inverse,{object} is an administrative division of {subject}.,0,0,1,0
+dev,A,P150,inverse,{object} is an administrative subdivision of {subject}.,0,0,1,0
+dev,A,P150,inverse,{object} is contained in {subject}.,0,0,1,1
+dev,A,P150,inverse,{object} is part of {subject}.,0,0,1,1
+dev,A,P1535,forward,{subject} is employed by {object}.,1,1,0,0
+dev,A,P1535,forward,{subject} is used by {object}.,1,1,0,0
+dev,A,P1535,forward,{subject} is utilized by {object}.,1,1,0,0
+dev,A,P1542,forward,{subject} causes {object}.,0,0,2,2
+dev,A,P1542,forward,{subject} has the effect of {object}.,0,0,2,2
+dev,A,P1542,forward,{subject} results in {object}.,0,0,2,2
+dev,A,P1542,inverse,{object} is a result of {subject}.,0,0,1,1
+dev,A,P1542,inverse,{object} is an effect of {subject}.,0,0,1,1
+dev,A,P1542,inverse,{object} is caused by {subject}.,0,0,1,1
+dev,A,P155,inverse,{object} is followed by {subject}.,3,3,0,0
+dev,A,P155,inverse,{object} is the predecessor of {subject}.,3,3,0,0
+dev,A,P155,inverse,{object} preceded {subject}.,3,3,0,0
+dev,A,P155,inverse,{object} precedes {subject}.,3,3,0,0
+dev,A,P1552,forward,{subject} has the quality of {object}.,2,2,1,1
+dev,A,P1552,forward,{subject} is characterized by {object}.,2,1,1,0
+dev,A,P1552,forward,{subject} possesses the attribute {object}.,2,2,1,1
+dev,A,P156,forward,{subject} comes before {object}.,1,1,2,1
+dev,A,P156,forward,{subject} is followed by {object}.,1,0,2,1
+dev,A,P156,forward,{subject} is succeeded by {object}.,1,0,2,1
+dev,A,P156,forward,{subject} was followed by {object}.,1,0,2,2
+dev,A,P156,inverse,{object} comes after {subject}.,1,0,1,0
+dev,A,P156,inverse,{object} followed {subject}.,1,1,1,0
+dev,A,P156,inverse,{object} follows {subject}.,1,1,1,0
+dev,A,P156,inverse,{object} is the successor of {subject}.,1,0,1,0
+dev,A,P1589,forward,{subject} has {object} as its lowest point.,0,0,1,0
+dev,A,P1589,forward,{subject}'s lowest point is {object}.,0,0,1,0
+dev,A,P1589,inverse,{object} is the lowest point in {subject}.,0,0,2,0
+dev,A,P1589,inverse,{object} is the lowest point of {subject}.,0,0,2,0
+dev,A,P159,inverse,{object} is the headquarters location of {subject}.,1,1,3,2
+dev,A,P159,inverse,{object} is where {subject} is headquartered.,1,1,3,2
+dev,A,P159,inverse,{object} serves as the headquarters for {subject}.,1,1,3,2
+dev,A,P1605,forward,{subject} has {object} as its natural reservoir.,0,0,1,0
+dev,A,P1605,forward,{subject} is endemic in {object}.,0,0,1,0
+dev,A,P1622,forward,{subject} drives on the {object}.,3,3,0,0
+dev,A,P1622,forward,{subject} has a {object} driving side.,3,3,0,0
+dev,A,P17,forward,{subject} is in the country of {object}.,9,6,4,0
+dev,A,P17,forward,{subject} is located in {object}.,9,6,4,0
+dev,A,P17,forward,{subject}'s country is {object}.,9,5,4,0
+dev,A,P17,inverse,{object} contains {subject}.,44,44,25,25
+dev,A,P17,inverse,{object} is the country of {subject}.,44,30,25,17
+dev,A,P17,inverse,{object} is where {subject} is located.,44,33,25,21
+dev,A,P171,inverse,{object} is the higher taxon for {subject}.,0,0,1,0
+dev,A,P171,inverse,{object} is the parent taxon of {subject}.,0,0,1,0
+dev,A,P172,forward,{subject} belongs to the {object} ethnic group.,0,0,1,0
+dev,A,P172,forward,{subject} identifies as {object}.,0,0,1,1
+dev,A,P172,forward,{subject} is of {object} ethnicity.,0,0,1,0
+dev,A,P172,forward,{subject}'s ethnic group is {object}.,0,0,1,0
+dev,A,P186,inverse,{object} is the material used to make {subject}.,2,2,0,0
+dev,A,P186,inverse,{object} is what {subject} is made of.,2,2,0,0
+dev,A,P186,inverse,{object} serves as the raw material for {subject}.,2,2,0,0
+dev,A,P1889,forward,{subject} is different from {object}.,1,0,10,1
+dev,A,P1889,forward,{subject} is not the same as {object}.,1,0,10,0
+dev,A,P1889,inverse,{object} is different from {subject}.,2,1,10,2
+dev,A,P1889,inverse,{object} is not the same as {subject}.,2,1,10,0
+dev,A,P1891,inverse,{object} is a signatory of {subject}.,0,0,1,0
+dev,A,P1891,inverse,{object} is listed as a signatory for {subject}.,0,0,1,0
+dev,A,P1891,inverse,{object} signed {subject}.,0,0,1,0
+dev,A,P1906,forward,{subject} is headed by the office of {object}.,0,0,2,2
+dev,A,P1906,forward,{subject}'s office held by head of state is {object}.,0,0,2,2
+dev,A,P1924,inverse,{object} is the disease that {subject} is a vaccine for.,1,1,0,0
+dev,A,P1924,inverse,{object} is the target disease of {subject}.,1,0,0,0
+dev,A,P1924,inverse,{object} is what {subject} protects against.,1,1,0,0
+dev,A,P194,forward,{subject} has {object} as its legislative body.,1,1,0,0
+dev,A,P194,forward,{subject} is governed by {object}.,1,1,0,0
+dev,A,P201,forward,{subject} drains into {object}.,1,1,0,0
+dev,A,P201,forward,{subject} flows out into {object}.,1,1,0,0
+dev,A,P201,forward,{subject} has {object} as its lake outflow.,1,1,0,0
+dev,A,P205,forward,{subject} drains into {object}.,1,1,1,1
+dev,A,P205,inverse,{object} contains the drainage basin of {subject}.,1,0,1,0
+dev,A,P205,inverse,{object} is the basin country of {subject}.,1,0,1,0
+dev,A,P205,inverse,{object} is the country where {subject} is located.,1,1,1,0
+dev,A,P206,forward,{subject} is located next to {object}.,4,2,0,0
+dev,A,P206,forward,{subject} is situated on {object}.,4,2,0,0
+dev,A,P206,inverse,{object} borders {subject}.,3,0,3,2
+dev,A,P206,inverse,{object} is a body of water located next to {subject}.,3,0,3,2
+dev,A,P206,inverse,{object} is the body of water on which {subject} is located.,3,2,3,2
+dev,A,P210,forward,{subject}'s party chief representative is {object}.,0,0,1,0
+dev,A,P2184,forward,{subject} features {object} as its timeline of topic.,1,0,0,0
+dev,A,P2184,forward,{subject} has {object} as its history of topic.,1,0,0,0
+dev,A,P2184,forward,{subject} is associated with {object} as its chronology of topic.,1,1,0,0
+dev,A,P2238,forward,{subject} has {object} as its official symbol.,0,0,1,0
+dev,A,P2238,forward,{subject} uses {object} as an official emblem.,0,0,1,0
+dev,A,P2238,forward,{subject}'s official symbol is {object}.,0,0,1,0
+dev,A,P2283,inverse,{object} is made use of by {subject}.,1,1,0,0
+dev,A,P2283,inverse,{object} is used by {subject}.,1,1,0,0
+dev,A,P2283,inverse,{object} is wielded by {subject}.,1,1,0,0
+dev,A,P2341,forward,{subject} is endemic to {object}.,0,0,2,0
+dev,A,P2341,forward,{subject} is indigenous to {object}.,0,0,2,0
+dev,A,P2341,forward,{subject} is native to {object}.,0,0,2,0
+dev,A,P2341,inverse,{object} is the native region of {subject}.,0,0,4,1
+dev,A,P2341,inverse,{object} is the place where {subject} is indigenous.,0,0,4,1
+dev,A,P2341,inverse,{object} is where {subject} is endemic.,0,0,4,0
+dev,A,P2348,inverse,{object} is the era in which {subject} occurred.,1,1,0,0
+dev,A,P2348,inverse,{object} is the historic period associated with {subject}.,1,1,0,0
+dev,A,P2348,inverse,{object} is the time period of {subject}.,1,1,0,0
+dev,A,P2578,forward,{subject} is the academic field for {object}.,1,0,1,0
+dev,A,P2578,forward,{subject} is the study of {object}.,1,1,1,1
+dev,A,P2578,forward,{subject} studies {object}.,1,1,1,1
+dev,A,P2579,inverse,{object} is the field that researches {subject}.,6,3,0,0
+dev,A,P2579,inverse,{object} is the science that studies {subject}.,6,4,0,0
+dev,A,P2579,inverse,{object} studies {subject}.,6,5,0,0
+dev,A,P2633,forward,{subject} deals with the geography of {object}.,1,1,0,0
+dev,A,P2633,forward,{subject} has {object} as its geography of topic.,1,1,0,0
+dev,A,P2670,forward,{subject} contains parts that are instances of {object}.,1,1,2,1
+dev,A,P2670,forward,{subject} has parts of the class {object}.,1,1,2,1
+dev,A,P2670,forward,{subject} is composed of parts classified as {object}.,1,1,2,0
+dev,A,P27,inverse,{object} is the country of citizenship of {subject}.,0,0,14,10
+dev,A,P27,inverse,{object} is the nationality of {subject}.,0,0,14,12
+dev,A,P27,inverse,{object} recognizes {subject} as its citizen.,0,0,14,0
+dev,A,P276,inverse,{object} is the location of {subject}.,3,1,5,4
+dev,A,P276,inverse,{object} is the place where {subject} is based.,3,0,5,2
+dev,A,P276,inverse,{object} is where {subject} is located.,3,1,5,4
+dev,A,P2789,forward,{subject} attaches to {object}.,1,0,0,0
+dev,A,P2789,forward,{subject} connects with {object}.,1,1,0,0
+dev,A,P2789,forward,{subject} is connected to {object}.,1,1,0,0
+dev,A,P279,forward,{subject} is a subclass of {object}.,0,0,4,0
+dev,A,P279,forward,{subject} is a subset of {object}.,0,0,4,0
+dev,A,P279,inverse,{object} is a superclass of {subject}.,15,0,18,0
+dev,A,P279,inverse,{object} is a superordinate of {subject}.,15,0,18,1
+dev,A,P282,forward,{subject} is written in the {object} script.,2,2,0,0
+dev,A,P282,forward,{subject} uses the {object} writing system.,2,2,0,0
+dev,A,P282,inverse,{object} is the script in which {subject} is written.,1,0,0,0
+dev,A,P282,inverse,{object} is the writing system used by {subject}.,1,1,0,0
+dev,A,P2936,forward,{subject} employs {object} as a working language.,6,1,1,0
+dev,A,P2936,forward,{subject} has {object} as a language used.,6,6,1,1
+dev,A,P2936,forward,{subject} uses {object} as its language.,6,3,1,0
+dev,A,P2936,inverse,{object} is a language used in {subject}.,11,8,2,2
+dev,A,P2936,inverse,{object} is used as a language in {subject}.,11,9,2,2
+dev,A,P2989,forward,{subject} features {object}.,1,1,0,0
+dev,A,P2989,forward,{subject} has {object}.,1,1,0,0
+dev,A,P2989,forward,{subject} uses {object}.,1,0,0,0
+dev,A,P30,forward,{subject} is located on the continent of {object}.,2,1,1,0
+dev,A,P30,forward,{subject} is part of the continent {object}.,2,2,1,0
+dev,A,P30,inverse,{object} is the continent that {subject} is part of.,2,2,0,0
+dev,A,P30,inverse,{object} is the continent where {subject} is located.,2,2,0,0
+dev,A,P3075,inverse,{object} is the established religion of {subject}.,0,0,3,2
+dev,A,P3075,inverse,{object} is the official religion of {subject}.,0,0,3,1
+dev,A,P3075,inverse,{object} serves as the state religion in {subject}.,0,0,3,0
+dev,A,P3095,forward,{subject} is done by {object}.,1,1,0,0
+dev,A,P3095,forward,{subject} is practiced by {object}.,1,1,0,0
+dev,A,P3095,forward,{subject} is the occupation of {object}.,1,1,0,0
+dev,A,P31,forward,{subject} is a {object}.,21,21,6,6
+dev,A,P31,forward,{subject} is an instance of {object}.,21,21,6,6
+dev,A,P31,inverse,{object} is the class of which {subject} is an instance.,5,3,2,0
+dev,A,P35,forward,{subject} has {object} as its head of state.,0,0,4,3
+dev,A,P35,forward,{subject} is headed by {object}.,0,0,4,4
+dev,A,P35,forward,{subject}'s head of state is {object}.,0,0,4,3
+dev,A,P36,forward,{subject} has {object} as its capital.,0,0,2,0
+dev,A,P36,forward,{subject}'s capital is {object}.,0,0,2,0
+dev,A,P36,inverse,{object} is the capital of {subject}.,4,4,0,0
+dev,A,P36,inverse,{object} is the seat of government for {subject}.,4,2,0,0
+dev,A,P36,inverse,{object} serves as the capital of {subject}.,4,4,0,0
+dev,A,P361,forward,{subject} forms part of {object}.,3,3,1,1
+dev,A,P361,forward,{subject} is a component of {object}.,3,3,1,1
+dev,A,P361,forward,{subject} is part of {object}.,3,3,1,1
+dev,A,P361,forward,{subject} was part of {object}.,3,3,1,1
+dev,A,P361,inverse,{object} contains {subject}.,15,15,7,5
+dev,A,P361,inverse,{object} had {subject} as a part.,15,15,7,6
+dev,A,P361,inverse,{object} has {subject} as a part.,15,15,7,7
+dev,A,P361,inverse,{object} includes {subject}.,15,15,7,5
+dev,A,P366,forward,{subject} functions as {object}.,2,1,1,1
+dev,A,P366,forward,{subject} is used as {object}.,2,1,1,1
+dev,A,P366,forward,{subject} serves the purpose of {object}.,2,1,1,1
+dev,A,P366,inverse,{object} is the function of {subject}.,3,3,2,2
+dev,A,P366,inverse,{object} is the use of {subject}.,3,3,2,2
+dev,A,P366,inverse,{object} is what {subject} is used for.,3,3,2,2
+dev,A,P37,forward,{subject} designates {object} as the official language.,0,0,4,0
+dev,A,P37,forward,{subject} has {object} as its official language.,0,0,4,3
+dev,A,P37,forward,{subject} uses {object} as its official language.,0,0,4,2
+dev,A,P37,inverse,{object} is designated as the official language in {subject}.,1,1,9,2
+dev,A,P37,inverse,{object} is the official language of {subject}.,1,1,9,3
+dev,A,P37,inverse,{object} serves as the official language for {subject}.,1,1,9,3
+dev,A,P38,forward,{subject} has {object} as its official currency.,2,2,0,0
+dev,A,P38,forward,{subject} uses {object} as its currency.,2,2,0,0
+dev,A,P3842,inverse,{object} is the present-day administrative territorial entity in which {subject} is situated.,0,0,2,0
+dev,A,P3842,inverse,{object} is the present-day administrative territorial entity that contains {subject}.,0,0,2,0
+dev,A,P3842,inverse,{object} is the present-day administrative territorial entity where {subject} is located.,0,0,2,0
+dev,A,P398,inverse,{object} is a child astronomical body of {subject}.,1,0,0,0
+dev,A,P398,inverse,{object} orbits {subject}.,1,1,0,0
+dev,A,P403,forward,{subject} drains into {object}.,2,2,0,0
+dev,A,P403,forward,{subject} empties into {object}.,2,2,0,0
+dev,A,P403,forward,{subject} flows into {object}.,2,2,0,0
+dev,A,P403,inverse,{object} is the mouth of {subject}.,2,0,0,0
+dev,A,P403,inverse,{object} is where {subject} ends.,2,0,0,0
+dev,A,P403,inverse,{object} receives the outflow of {subject}.,2,1,0,0
+dev,A,P407,inverse,{object} is the language in which {subject} is written.,1,0,1,0
+dev,A,P407,inverse,{object} is the language of the work {subject}.,1,1,1,0
+dev,A,P407,inverse,{object} is the language of {subject}.,1,1,1,1
+dev,A,P421,forward,{subject} is in the {object} time zone.,3,3,0,0
+dev,A,P421,forward,{subject} is located in the {object} time zone.,3,3,0,0
+dev,A,P421,forward,{subject} uses the {object} time zone.,3,3,0,0
+dev,A,P425,inverse,{object} is the field of the occupation {subject}.,2,1,2,2
+dev,A,P425,inverse,{object} is the practice corresponding to the occupation {subject}.,2,2,2,2
+dev,A,P457,forward,{subject} is created under {object}.,1,1,0,0
+dev,A,P457,forward,{subject} is established by {object}.,1,1,0,0
+dev,A,P457,forward,{subject} is founded on {object}.,1,1,0,0
+dev,A,P457,inverse,{object} establishes {subject}.,0,0,1,0
+dev,A,P457,inverse,{object} is the enabling law for {subject}.,0,0,1,0
+dev,A,P457,inverse,{object} is the foundational text of {subject}.,0,0,1,0
+dev,A,P460,forward,{subject} could be the same as {object}.,2,0,1,0
+dev,A,P460,forward,{subject} is considered equivalent to {object}.,2,1,1,1
+dev,A,P461,forward,{subject} contrasts with {object}.,0,0,1,1
+dev,A,P461,forward,{subject} is the inverse of {object}.,0,0,1,0
+dev,A,P461,forward,{subject} is the opposite of {object}.,0,0,1,0
+dev,A,P461,inverse,{object} contrasts with {subject}.,0,0,1,1
+dev,A,P461,inverse,{object} is the inverse of {subject}.,0,0,1,0
+dev,A,P461,inverse,{object} is the opposite of {subject}.,0,0,1,0
+dev,A,P462,forward,{subject} has the color {object}.,1,1,0,0
+dev,A,P462,forward,{subject} is {object}.,1,1,0,0
+dev,A,P463,forward,{subject} belonged to {object}.,8,7,1,1
+dev,A,P463,forward,{subject} belongs to {object}.,8,8,1,1
+dev,A,P463,forward,{subject} is a member of {object}.,8,8,1,1
+dev,A,P463,forward,{subject} was a member of {object}.,8,7,1,1
+dev,A,P463,inverse,{object} has {subject} as a member.,8,8,1,1
+dev,A,P463,inverse,{object} includes {subject} as a member.,8,8,1,1
+dev,A,P47,forward,{subject} borders {object}.,9,8,3,2
+dev,A,P47,forward,{subject} is adjacent to {object}.,9,5,3,3
+dev,A,P47,forward,{subject} shares a border with {object}.,9,9,3,0
+dev,A,P47,inverse,{object} borders {subject}.,8,8,7,3
+dev,A,P47,inverse,{object} is adjacent to {subject}.,8,4,7,3
+dev,A,P47,inverse,{object} shares a border with {subject}.,8,7,7,2
+dev,A,P4913,inverse,{object} has {subject} as a dialect.,0,0,3,1
+dev,A,P4913,inverse,{object} includes {subject} as one of its dialects.,0,0,3,3
+dev,A,P495,forward,{subject} has {object} as its country of origin.,0,0,1,0
+dev,A,P495,forward,{subject} is from {object}.,0,0,1,0
+dev,A,P495,forward,{subject} originates from {object}.,0,0,1,0
+dev,A,P495,inverse,{object} is the country of origin of {subject}.,0,0,3,1
+dev,A,P495,inverse,{object} is where {subject} originates.,0,0,3,1
+dev,A,P517,forward,{subject} experiences {object}.,1,0,0,0
+dev,A,P517,forward,{subject} interacts via {object}.,1,0,0,0
+dev,A,P517,forward,{subject} is subject to {object}.,1,0,0,0
+dev,A,P527,forward,{subject} contains {object}.,10,10,15,12
+dev,A,P527,forward,{subject} has {object} as a part.,10,10,15,13
+dev,A,P527,forward,{subject} is comprised of {object}.,10,6,15,7
+dev,A,P527,inverse,{object} forms part of {subject}.,3,3,0,0
+dev,A,P527,inverse,{object} is a component of {subject}.,3,3,0,0
+dev,A,P527,inverse,{object} is a part of {subject}.,3,3,0,0
+dev,A,P527,inverse,{object} is contained in {subject}.,3,2,0,0
+dev,A,P527,inverse,{object} is part of {subject}.,3,3,0,0
+dev,A,P527,inverse,{object} was part of {subject}.,3,3,0,0
+dev,A,P530,forward,{subject} has diplomatic relations with {object}.,0,0,5,0
+dev,A,P530,forward,{subject} is in diplomatic relation with {object}.,0,0,5,0
+dev,A,P530,forward,{subject} maintains diplomatic relations with {object}.,0,0,5,0
+dev,A,P530,inverse,{object} has diplomatic relations with {subject}.,1,1,10,0
+dev,A,P530,inverse,{object} is in diplomatic relation with {subject}.,1,1,10,0
+dev,A,P530,inverse,{object} maintains diplomatic relations with {subject}.,1,1,10,0
+dev,A,P551,inverse,{object} is the residence of {subject}.,0,0,1,1
+dev,A,P551,inverse,{object} is where {subject} resides.,0,0,1,1
+dev,A,P5642,forward,{subject} has {object} as a risk factor.,1,1,1,1
+dev,A,P5642,forward,{subject} is associated with {object} as a risk factor.,1,1,1,1
+dev,A,P5642,forward,{subject} lists {object} as a risk factor.,1,1,1,1
+dev,A,P5658,forward,{subject} has a railway traffic side of {object}.,0,0,1,0
+dev,A,P5658,forward,{subject} operates with {object} railway traffic.,0,0,1,0
+dev,A,P5869,forward,{subject}'s model item is {object}.,0,0,1,0
+dev,A,P5869,inverse,{object} is a model item for {subject}.,0,0,1,0
+dev,A,P5869,inverse,{object} serves as a model item for {subject}.,0,0,1,0
+dev,A,P6,forward,{subject} has {object} as its head of government.,0,0,4,2
+dev,A,P6,forward,{subject} is governed by {object}.,0,0,4,3
+dev,A,P6,forward,{subject}'s head of government is {object}.,0,0,4,3
+dev,A,P607,inverse,{object} involved {subject}.,1,1,1,1
+dev,A,P607,inverse,{object} was a conflict for {subject}.,1,0,1,1
+dev,A,P607,inverse,{object} was the conflict in which {subject} served.,1,1,1,1
+dev,A,P61,forward,{subject} was developed by {object}.,0,0,1,0
+dev,A,P61,forward,{subject} was discovered by {object}.,0,0,1,1
+dev,A,P61,forward,{subject} was invented by {object}.,0,0,1,0
+dev,A,P6193,inverse,{object} has ratified {subject}.,0,0,1,1
+dev,A,P6193,inverse,{object} is the state that ratified {subject}.,0,0,1,0
+dev,A,P6193,inverse,{object} ratified {subject}.,0,0,1,1
+dev,A,P641,inverse,{object} is a sport associated with {subject}.,1,1,0,0
+dev,A,P641,inverse,{object} is the sport in which {subject} participates.,1,1,0,0
+dev,A,P641,inverse,{object} is the sport played by {subject}.,1,1,0,0
+dev,A,P674,forward,{subject} features {object} as a character.,0,0,1,1
+dev,A,P674,forward,{subject} has {object} as one of its characters.,0,0,1,0
+dev,A,P674,forward,{subject} includes {object} among its characters.,0,0,1,0
+dev,A,P706,forward,{subject} is found on {object}.,1,1,0,0
+dev,A,P706,forward,{subject} is located on {object}.,1,1,0,0
+dev,A,P706,forward,{subject} is situated on {object}.,1,1,0,0
+dev,A,P710,forward,{subject} had {object} as a participant.,0,0,1,1
+dev,A,P710,forward,{subject} has {object} as a participant.,0,0,1,1
+dev,A,P710,forward,{subject} included {object} as a participant.,0,0,1,1
+dev,A,P710,forward,{subject} includes {object} as a participant.,0,0,1,1
+dev,A,P710,inverse,{object} participated in {subject}.,3,3,0,0
+dev,A,P710,inverse,{object} participates in {subject}.,3,3,0,0
+dev,A,P710,inverse,{object} takes part in {subject}.,3,3,0,0
+dev,A,P710,inverse,{object} took part in {subject}.,3,3,0,0
+dev,A,P740,forward,{subject} originates from {object}.,1,1,0,0
+dev,A,P740,forward,{subject} was formed in {object}.,1,1,0,0
+dev,A,P740,forward,{subject}'s location of formation is {object}.,1,1,0,0
+dev,A,P78,forward,{subject} has the top-level Internet domain {object}.,2,0,0,0
+dev,A,P78,forward,{subject} is assigned the top-level Internet domain {object}.,2,0,0,0
+dev,A,P78,forward,{subject} uses {object} as its top-level Internet domain.,2,0,0,0
+dev,A,P780,forward,{subject} has {object} as a symptom.,3,3,0,0
+dev,A,P780,forward,{subject} is characterized by {object}.,3,3,0,0
+dev,A,P780,forward,{subject} presents with {object}.,3,3,0,0
+dev,A,P7959,forward,{subject} is located in the historic county of {object}.,1,0,0,0
+dev,A,P828,forward,{subject} is caused by {object}.,2,2,1,0
+dev,A,P828,forward,{subject} is due to {object}.,2,2,1,1
+dev,A,P828,forward,{subject} results from {object}.,2,2,1,1
+dev,A,P85,forward,{subject} has {object} as its anthem.,1,1,0,0
+dev,A,P85,forward,{subject} uses {object} as its national anthem.,1,1,0,0
+dev,A,P85,forward,{subject}'s official anthem is {object}.,1,1,0,0
+dev,A,P92,forward,{subject} has {object} as its main regulatory text.,0,0,1,0
+dev,A,P92,forward,{subject} is governed by {object}.,0,0,1,1
+dev,A,P92,forward,{subject} is regulated by {object}.,0,0,1,0
+dev,A,P921,inverse,{object} is the main subject of {subject}.,1,0,1,0
+dev,A,P921,inverse,{object} is the topic of {subject}.,1,1,1,1
+dev,A,P921,inverse,{object} is what {subject} is about.,1,1,1,0
+dev,A,P9241,forward,{subject} has {object} as its demographics of topic.,1,1,1,1
+dev,A,P9241,forward,{subject} is associated with {object} as its demographics of topic.,1,1,1,1
+dev,A,P9700,inverse,{object} flows into {subject}.,1,1,0,0
+dev,A,P9700,inverse,{object} has {subject} as its delta.,1,1,0,0
+dev,A,P9700,inverse,{object} is the river that {subject} is the delta of.,1,0,0,0
+dev,A,P974,forward,{subject}'s tributary is {object}.,1,1,0,0
+dev,B,P1001,inverse,{object} is the jurisdiction of {subject}.,13,12,3,2
+dev,B,P1001,inverse,{object} is the jurisdiction to which {subject} belongs or applies.,13,11,3,2
+dev,B,P1001,inverse,{object} was the jurisdiction of {subject}.,13,13,3,1
+dev,B,P101,inverse,{object} is the area of specialization for {subject}.,1,0,0,0
+dev,B,P101,inverse,{object} is the discipline in which {subject} works.,1,0,0,0
+dev,B,P101,inverse,{object} is the field of work of {subject}.,1,1,0,0
+dev,B,P101,inverse,{object} was the field of work of {subject}.,1,1,0,0
+dev,B,P1018,forward,{subject} has {object} as its language regulatory body.,1,0,0,0
+dev,B,P1018,forward,{subject} is regulated by {object}.,1,0,0,0
+dev,B,P103,inverse,{object} is the first language spoken by {subject}.,0,0,1,0
+dev,B,P103,inverse,{object} is the mother tongue of {subject}.,0,0,1,0
+dev,B,P103,inverse,{object} is the native language of {subject}.,0,0,1,1
+dev,B,P103,inverse,{object} was the native language of {subject}.,0,0,1,0
+dev,B,P1049,inverse,{object} regards {subject} as a deity.,1,0,0,0
+dev,B,P1049,inverse,{object} worshipped {subject}.,1,1,0,0
+dev,B,P1049,inverse,{object} worships {subject}.,1,1,0,0
+dev,B,P105,forward,{subject} has the taxon rank of {object}.,2,2,0,0
+dev,B,P105,forward,{subject} is a {object}.,2,2,0,0
+dev,B,P105,forward,{subject} is ranked as a {object} in taxonomy.,2,2,0,0
+dev,B,P105,forward,{subject}'s taxon rank is {object}.,2,2,0,0
+dev,B,P1056,inverse,{object} is a product of {subject}.,0,0,1,1
+dev,B,P1056,inverse,{object} is a product or material produced by {subject}.,0,0,1,1
+dev,B,P1056,inverse,{object} is produced by {subject}.,0,0,1,1
+dev,B,P111,inverse,{object} is measured in {subject}.,1,1,0,0
+dev,B,P111,inverse,{object} is the physical quantity measured by {subject}.,1,1,0,0
+dev,B,P112,forward,{subject} was established by {object}.,0,0,1,0
+dev,B,P112,forward,{subject} was founded by {object}.,0,0,1,0
+dev,B,P112,forward,{subject} was started by {object}.,0,0,1,0
+dev,B,P112,inverse,{object} established {subject}.,1,0,0,0
+dev,B,P112,inverse,{object} founded {subject}.,1,0,0,0
+dev,B,P112,inverse,{object} started {subject}.,1,0,0,0
+dev,B,P121,forward,{subject} controls the {object}.,0,0,1,0
+dev,B,P121,forward,{subject} operates the {object}.,0,0,1,0
+dev,B,P121,forward,{subject} uses the {object} in its fleet.,0,0,1,0
+dev,B,P122,forward,{subject} has a basic form of government of {object}.,3,3,0,0
+dev,B,P122,forward,{subject} is a {object}.,3,3,0,0
+dev,B,P122,forward,{subject} is governed by a {object}.,3,3,0,0
+dev,B,P122,forward,{subject} was a {object}.,3,3,0,0
+dev,B,P1269,forward,{subject} is a facet of {object}.,2,1,1,0
+dev,B,P1269,forward,{subject} is a subtopic of {object}.,2,0,1,0
+dev,B,P1269,forward,{subject} is an aspect of {object}.,2,1,1,0
+dev,B,P1269,inverse,{object} has {subject} as a facet.,2,2,0,0
+dev,B,P1269,inverse,{object} includes {subject} as an aspect.,2,2,0,0
+dev,B,P1269,inverse,{object} is a broader topic of {subject}.,2,0,0,0
+dev,B,P127,inverse,{object} holds the ownership of {subject}.,0,0,1,1
+dev,B,P127,inverse,{object} is the owner of {subject}.,0,0,1,0
+dev,B,P127,inverse,{object} owned {subject}.,0,0,1,0
+dev,B,P127,inverse,{object} owns {subject}.,0,0,1,0
+dev,B,P127,inverse,{object} was the owner of {subject}.,0,0,1,0
+dev,B,P131,forward,{subject} falls within the administrative boundaries of {object}.,1,1,0,0
+dev,B,P131,forward,{subject} is located in the administrative territorial entity {object}.,1,1,0,0
+dev,B,P131,inverse,{object} is an administrative entity containing {subject}.,7,5,3,0
+dev,B,P131,inverse,{object} is an administrative territory in which {subject} is located.,7,3,3,0
+dev,B,P131,inverse,{object} is the administrative region that contains {subject}.,7,1,3,0
+dev,B,P131,inverse,{object} is the administrative territory in which {subject} is situated.,7,1,3,0
+dev,B,P1313,forward,{subject} has {object} as its office held by head of government.,0,0,3,2
+dev,B,P1313,forward,{subject}'s head of government held the office of {object}.,0,0,3,2
+dev,B,P1313,forward,{subject}'s head of government holds the office of {object}.,0,0,3,2
+dev,B,P1336,forward,{subject} is claimed by {object}.,0,0,1,0
+dev,B,P1336,forward,{subject} is territory claimed by {object}.,0,0,1,0
+dev,B,P1336,forward,{subject} is under the territorial claim of {object}.,0,0,1,0
+dev,B,P1336,forward,{subject} was claimed by {object}.,0,0,1,0
+dev,B,P1344,forward,{subject} competes in {object}.,1,0,1,1
+dev,B,P1344,forward,{subject} is a participant in {object}.,1,0,1,1
+dev,B,P1344,forward,{subject} participated in {object}.,1,0,1,1
+dev,B,P1344,forward,{subject} takes part in {object}.,1,0,1,1
+dev,B,P1344,forward,{subject} took part in {object}.,1,0,1,1
+dev,B,P1365,forward,{subject} is the successor to {object}.,2,0,3,1
+dev,B,P1365,forward,{subject} replaced {object}.,2,0,3,1
+dev,B,P1365,forward,{subject} replaces {object}.,2,0,3,1
+dev,B,P1366,forward,{subject} is replaced by {object}.,0,0,1,0
+dev,B,P1366,forward,{subject} is succeeded by {object}.,0,0,1,0
+dev,B,P1366,forward,{subject} is superseded by {object}.,0,0,1,0
+dev,B,P1366,forward,{subject} was replaced by {object}.,0,0,1,0
+dev,B,P1366,forward,{subject} was succeeded by {object}.,0,0,1,0
+dev,B,P1366,forward,{subject} was superseded by {object}.,0,0,1,0
+dev,B,P1366,inverse,{object} replaced {subject}.,1,0,1,0
+dev,B,P1366,inverse,{object} replaces {subject}.,1,1,1,0
+dev,B,P1366,inverse,{object} succeeded {subject}.,1,0,1,0
+dev,B,P1366,inverse,{object} succeeds {subject}.,1,0,1,0
+dev,B,P1366,inverse,{object} supersedes {subject}.,1,0,1,0
+dev,B,P1376,forward,{subject} is the capital of {object}.,3,2,3,0
+dev,B,P1376,forward,{subject} serves as the administrative seat of {object}.,3,0,3,0
+dev,B,P1376,forward,{subject} was the capital of {object}.,3,3,3,0
+dev,B,P1376,inverse,{object} had {subject} as its capital.,4,3,1,1
+dev,B,P1376,inverse,{object} has {subject} as its capital or seat of government.,4,3,1,1
+dev,B,P1376,inverse,{object} has {subject} as its capital.,4,3,1,1
+dev,B,P138,forward,{subject} is named after {object}.,0,0,2,1
+dev,B,P138,forward,{subject} is named in honor of {object}.,0,0,2,0
+dev,B,P138,forward,{subject} takes its name from {object}.,0,0,2,0
+dev,B,P138,forward,{subject} was named after {object}.,0,0,2,0
+dev,B,P138,inverse,{object} inspired the name of {subject}.,0,0,4,0
+dev,B,P138,inverse,{object} is the namesake of {subject}.,0,0,4,1
+dev,B,P140,forward,{subject} adheres to the worldview of {object}.,2,0,0,0
+dev,B,P140,forward,{subject} follows the religion of {object}.,2,1,0,0
+dev,B,P140,forward,{subject} is a member of the {object} faith.,2,1,0,0
+dev,B,P140,forward,{subject} is associated with the religion or worldview {object}.,2,2,0,0
+dev,B,P140,forward,{subject}'s religion or worldview is {object}.,2,1,0,0
+dev,B,P140,forward,{subject}'s religion or worldview was {object}.,2,1,0,0
+dev,B,P140,inverse,{object} is the religion of {subject}.,1,1,1,0
+dev,B,P140,inverse,{object} is the religion or worldview associated with {subject}.,1,1,1,0
+dev,B,P140,inverse,{object} is the religion to which {subject} belongs.,1,1,1,0
+dev,B,P140,inverse,{object} was the religion of {subject}.,1,1,1,0
+dev,B,P1412,inverse,{object} is a language used by {subject}.,0,0,1,0
+dev,B,P1412,inverse,{object} is spoken by {subject}.,0,0,1,0
+dev,B,P1412,inverse,{object} was a language used by {subject}.,0,0,1,0
+dev,B,P1412,inverse,{object} was spoken by {subject}.,0,0,1,0
+dev,B,P144,forward,{subject} is based on {object}.,1,1,0,0
+dev,B,P144,forward,{subject} is derived from {object}.,1,1,0,0
+dev,B,P144,inverse,{object} is the basis for {subject}.,0,0,1,1
+dev,B,P144,inverse,{object} is what {subject} is based on.,0,0,1,1
+dev,B,P1444,inverse,{object} is the destination point of {subject}.,1,0,0,0
+dev,B,P1444,inverse,{object} serves as the destination for {subject}.,1,0,0,0
+dev,B,P1444,inverse,{object} was the destination of {subject}.,1,1,0,0
+dev,B,P150,forward,{subject} contains the administrative territorial entity {object}.,3,3,2,2
+dev,B,P150,forward,{subject} had {object} as an administrative division.,3,0,2,0
+dev,B,P150,forward,{subject} has {object} as an administrative division.,3,0,2,0
+dev,B,P150,inverse,{object} is an administrative division of {subject}.,0,0,1,0
+dev,B,P150,inverse,{object} is an administrative subdivision of {subject}.,0,0,1,0
+dev,B,P150,inverse,{object} is contained in {subject}.,0,0,1,1
+dev,B,P150,inverse,{object} is part of {subject}.,0,0,1,1
+dev,B,P1535,forward,{subject} is made use of by {object}.,1,1,0,0
+dev,B,P1535,forward,{subject} is used by {object}.,1,1,0,0
+dev,B,P1535,forward,{subject} is utilized by {object}.,1,1,0,0
+dev,B,P1542,forward,{subject} caused {object}.,0,0,2,2
+dev,B,P1542,forward,{subject} causes {object}.,0,0,2,2
+dev,B,P1542,forward,{subject} has the effect of {object}.,0,0,2,2
+dev,B,P1542,forward,{subject} results in {object}.,0,0,2,2
+dev,B,P1542,inverse,{object} is a result of {subject}.,0,0,1,1
+dev,B,P1542,inverse,{object} is an effect of {subject}.,0,0,1,1
+dev,B,P1542,inverse,{object} is caused by {subject}.,0,0,1,1
+dev,B,P1542,inverse,{object} was caused by {subject}.,0,0,1,0
+dev,B,P155,inverse,{object} is followed by {subject}.,3,3,0,0
+dev,B,P155,inverse,{object} is the predecessor of {subject}.,3,3,0,0
+dev,B,P155,inverse,{object} preceded {subject}.,3,3,0,0
+dev,B,P155,inverse,{object} precedes {subject}.,3,3,0,0
+dev,B,P1552,forward,{subject} has the quality of {object}.,2,2,1,1
+dev,B,P1552,forward,{subject} is characterized by {object}.,2,1,1,0
+dev,B,P1552,forward,{subject} possesses the attribute {object}.,2,2,1,1
+dev,B,P156,forward,{subject} comes before {object}.,1,1,2,1
+dev,B,P156,forward,{subject} is followed by {object}.,1,0,2,1
+dev,B,P156,forward,{subject} is succeeded by {object}.,1,0,2,1
+dev,B,P156,forward,{subject} was followed by {object}.,1,0,2,2
+dev,B,P156,inverse,{object} comes after {subject}.,1,0,1,0
+dev,B,P156,inverse,{object} followed {subject}.,1,1,1,0
+dev,B,P156,inverse,{object} follows {subject}.,1,1,1,0
+dev,B,P156,inverse,{object} is the successor of {subject}.,1,0,1,0
+dev,B,P1589,forward,{subject} has {object} as its lowest point.,0,0,1,0
+dev,B,P1589,forward,{subject}'s lowest point is {object}.,0,0,1,0
+dev,B,P1589,inverse,{object} is the lowest point in {subject}.,0,0,2,0
+dev,B,P1589,inverse,{object} is the lowest point of {subject}.,0,0,2,0
+dev,B,P159,inverse,{object} is the headquarters location of {subject}.,1,1,3,2
+dev,B,P159,inverse,{object} is where {subject} is headquartered.,1,1,3,2
+dev,B,P159,inverse,{object} serves as the headquarters for {subject}.,1,1,3,2
+dev,B,P159,inverse,{object} was the headquarters location of {subject}.,1,1,3,2
+dev,B,P1605,forward,{subject} has {object} as its natural reservoir.,0,0,1,0
+dev,B,P1605,forward,{subject} is endemic in {object}.,0,0,1,0
+dev,B,P1622,forward,{subject} drives on the {object}.,3,3,0,0
+dev,B,P1622,forward,{subject} has a {object} driving side.,3,3,0,0
+dev,B,P17,forward,{subject} is in the country of {object}.,9,6,4,0
+dev,B,P17,forward,{subject} is located in {object}.,9,6,4,0
+dev,B,P17,forward,{subject}'s country is {object}.,9,5,4,0
+dev,B,P17,inverse,{object} is the country of {subject}.,44,30,25,17
+dev,B,P17,inverse,{object} is the country to which {subject} belongs.,44,30,25,15
+dev,B,P17,inverse,{object} was the country of {subject}.,44,30,25,16
+dev,B,P171,inverse,{object} contains the taxon {subject}.,0,0,1,1
+dev,B,P171,inverse,{object} is the higher taxon for {subject}.,0,0,1,0
+dev,B,P171,inverse,{object} is the parent taxon of {subject}.,0,0,1,0
+dev,B,P172,forward,{subject} belongs to the {object} ethnic group.,0,0,1,0
+dev,B,P172,forward,{subject} identifies as {object}.,0,0,1,1
+dev,B,P172,forward,{subject} is of {object} ethnicity.,0,0,1,0
+dev,B,P172,forward,{subject}'s ethnic group is {object}.,0,0,1,0
+dev,B,P186,inverse,{object} is a material that makes up {subject}.,2,2,0,0
+dev,B,P186,inverse,{object} is a material that {subject} is made from.,2,2,0,0
+dev,B,P186,inverse,{object} is what {subject} is made of.,2,2,0,0
+dev,B,P1889,forward,{subject} is different from {object}.,1,0,10,1
+dev,B,P1889,forward,{subject} is not the same as {object}.,1,0,10,0
+dev,B,P1889,inverse,{object} is different from {subject}.,2,1,10,2
+dev,B,P1889,inverse,{object} is not the same as {subject}.,2,1,10,0
+dev,B,P1891,inverse,{object} is a signatory of {subject}.,0,0,1,0
+dev,B,P1891,inverse,{object} is listed as a signatory for {subject}.,0,0,1,0
+dev,B,P1891,inverse,{object} signed {subject}.,0,0,1,0
+dev,B,P1906,forward,{subject}'s head of state held the office of {object}.,0,0,2,2
+dev,B,P1906,forward,{subject}'s head of state holds the office of {object}.,0,0,2,2
+dev,B,P1906,forward,{subject}'s office held by head of state is {object}.,0,0,2,2
+dev,B,P1924,inverse,{object} is a disease that {subject} is a vaccine for.,1,1,0,0
+dev,B,P1924,inverse,{object} is a target disease of {subject}.,1,1,0,0
+dev,B,P1924,inverse,{object} is what {subject} protects against.,1,1,0,0
+dev,B,P194,forward,{subject} had {object} as its legislative body.,1,1,0,0
+dev,B,P194,forward,{subject} has {object} as its legislative body.,1,1,0,0
+dev,B,P194,forward,{subject}'s legislature is {object}.,1,1,0,0
+dev,B,P201,forward,{subject} drains into {object}.,1,1,0,0
+dev,B,P201,forward,{subject} flows out into {object}.,1,1,0,0
+dev,B,P201,forward,{subject} has {object} as its lake outflow.,1,1,0,0
+dev,B,P205,forward,"{subject} flows through, drains, lies in or borders {object}.",1,1,1,1
+dev,B,P205,forward,{subject} has {object} as a basin country.,1,0,1,0
+dev,B,P205,forward,{subject}'s drainage basin includes part of {object}.,1,1,1,1
+dev,B,P205,inverse,{object} borders {subject} or contains part of its drainage basin.,1,0,1,0
+dev,B,P205,inverse,"{object} borders, contains or is crossed by {subject}.",1,1,1,1
+dev,B,P205,inverse,{object} is a basin country of {subject}.,1,0,1,0
+dev,B,P206,forward,{subject} is located in or next to {object}.,4,4,0,0
+dev,B,P206,forward,{subject} is situated in or on {object}.,4,4,0,0
+dev,B,P206,forward,"{subject} lies in, on or beside {object}.",4,3,0,0
+dev,B,P206,inverse,{object} is a body of water in or next to which {subject} is located.,3,2,3,3
+dev,B,P206,inverse,{object} is a body of water located next to {subject}.,3,0,3,2
+dev,B,P206,inverse,{object} is a body of water on which {subject} is located.,3,2,3,3
+dev,B,P210,forward,{subject} had {object} as its party chief representative.,0,0,1,0
+dev,B,P210,forward,{subject} has {object} as its party chief representative.,0,0,1,0
+dev,B,P210,forward,{subject}'s party chief is {object}.,0,0,1,0
+dev,B,P210,forward,{subject}'s party chief was {object}.,0,0,1,0
+dev,B,P2184,forward,{subject} has {object} as its history of topic.,1,0,0,0
+dev,B,P2184,forward,{subject}'s history is the topic of {object}.,1,0,0,0
+dev,B,P2238,forward,{subject} has {object} as an official emblem.,0,0,1,0
+dev,B,P2238,forward,{subject} has {object} as an official symbol.,0,0,1,0
+dev,B,P2283,inverse,{object} is made use of by {subject}.,1,1,0,0
+dev,B,P2283,inverse,{object} is used by {subject}.,1,1,0,0
+dev,B,P2341,forward,{subject} is indigenous to {object}.,0,0,2,0
+dev,B,P2341,forward,{subject} is native to {object}.,0,0,2,0
+dev,B,P2341,inverse,{object} is a place where {subject} is indigenous.,0,0,4,1
+dev,B,P2341,inverse,{object} is a place where {subject} is native.,0,0,4,3
+dev,B,P2348,inverse,"{object} is the period in which {subject} lived, existed or occurred.",1,1,0,0
+dev,B,P2348,inverse,{object} is the period to which {subject} belongs.,1,1,0,0
+dev,B,P2348,inverse,{object} is the time period of {subject}.,1,1,0,0
+dev,B,P2578,forward,{subject} is a field that studies {object}.,1,1,1,1
+dev,B,P2578,forward,{subject} is the study of {object}.,1,1,1,1
+dev,B,P2578,forward,{subject} studies {object}.,1,1,1,1
+dev,B,P2579,inverse,{object} is a field that researches {subject}.,6,6,0,0
+dev,B,P2579,inverse,{object} is a field that studies {subject}.,6,6,0,0
+dev,B,P2579,inverse,{object} studies {subject}.,6,5,0,0
+dev,B,P2633,forward,{subject} has {object} as its geography of topic.,1,1,0,0
+dev,B,P2633,forward,{subject}'s geography is the topic of {object}.,1,1,0,0
+dev,B,P2670,forward,{subject} contains parts that are instances of {object}.,1,1,2,1
+dev,B,P2670,forward,{subject} has parts of the class {object}.,1,1,2,1
+dev,B,P2670,forward,{subject} has {object} among its parts.,1,1,2,1
+dev,B,P27,inverse,{object} is the country of citizenship of {subject}.,0,0,14,10
+dev,B,P27,inverse,{object} is the nationality of {subject}.,0,0,14,12
+dev,B,P27,inverse,{object} recognizes {subject} as its citizen.,0,0,14,0
+dev,B,P27,inverse,{object} was the country of citizenship of {subject}.,0,0,14,7
+dev,B,P276,inverse,{object} is the location of {subject}.,3,1,5,4
+dev,B,P276,inverse,{object} is where {subject} is located.,3,1,5,4
+dev,B,P276,inverse,{object} was the location of {subject}.,3,1,5,4
+dev,B,P2789,forward,{subject} attaches to {object}.,1,0,0,0
+dev,B,P2789,forward,{subject} connects with {object}.,1,1,0,0
+dev,B,P2789,forward,{subject} is connected to {object}.,1,1,0,0
+dev,B,P279,forward,{subject} is a subclass of {object}.,0,0,4,0
+dev,B,P279,forward,{subject} is a subset of {object}.,0,0,4,0
+dev,B,P279,inverse,{object} includes {subject} as a type.,15,15,18,18
+dev,B,P279,inverse,{object} is a broader class that includes {subject}.,15,10,18,9
+dev,B,P279,inverse,{object} is a superclass of {subject}.,15,0,18,0
+dev,B,P282,forward,{subject} is written in the {object} script.,2,2,0,0
+dev,B,P282,forward,{subject} uses the {object} writing system.,2,2,0,0
+dev,B,P282,forward,{subject} was written in the {object} script.,2,2,0,0
+dev,B,P282,inverse,{object} is a script in which {subject} is written.,1,1,0,0
+dev,B,P282,inverse,{object} is a writing system used by {subject}.,1,1,0,0
+dev,B,P282,inverse,{object} was a writing system used by {subject}.,1,1,0,0
+dev,B,P2936,forward,{subject} has {object} as a language used.,6,6,1,1
+dev,B,P2936,forward,{subject} used {object} as a language.,6,5,1,1
+dev,B,P2936,forward,{subject} uses {object} as a language.,6,5,1,0
+dev,B,P2936,inverse,{object} is a language used in {subject}.,11,8,2,2
+dev,B,P2936,inverse,{object} is used as a language in {subject}.,11,9,2,2
+dev,B,P2936,inverse,{object} was a language used in {subject}.,11,8,2,2
+dev,B,P2989,forward,{subject} features {object}.,1,1,0,0
+dev,B,P2989,forward,{subject} has {object}.,1,1,0,0
+dev,B,P2989,forward,{subject} uses {object}.,1,0,0,0
+dev,B,P30,forward,{subject} is located on the continent of {object}.,2,1,1,0
+dev,B,P30,forward,{subject} is part of the continent {object}.,2,2,1,0
+dev,B,P30,forward,{subject} was located on the continent of {object}.,2,2,1,0
+dev,B,P30,inverse,{object} is a continent that {subject} is part of.,2,2,0,0
+dev,B,P30,inverse,{object} is a continent where {subject} is located.,2,2,0,0
+dev,B,P30,inverse,{object} is a continent where {subject} was located.,2,2,0,0
+dev,B,P3075,inverse,{object} is the established religion of {subject}.,0,0,3,2
+dev,B,P3075,inverse,{object} is the official religion of {subject}.,0,0,3,1
+dev,B,P3075,inverse,{object} serves as the state religion in {subject}.,0,0,3,0
+dev,B,P3075,inverse,{object} was the official religion of {subject}.,0,0,3,1
+dev,B,P3095,forward,{subject} is practiced by {object}.,1,1,0,0
+dev,B,P3095,forward,{subject} is studied or practiced by {object}.,1,1,0,0
+dev,B,P3095,forward,{subject} is the field or profession of {object}.,1,1,0,0
+dev,B,P31,forward,{subject} is a {object}.,21,21,6,6
+dev,B,P31,forward,{subject} is an instance of {object}.,21,21,6,6
+dev,B,P31,inverse,{object} includes {subject} as an example.,5,5,2,2
+dev,B,P31,inverse,{object} is the class of which {subject} is an instance.,5,3,2,0
+dev,B,P35,forward,{subject} had {object} as its head of state.,0,0,4,3
+dev,B,P35,forward,{subject} has {object} as its head of state.,0,0,4,3
+dev,B,P35,forward,{subject}'s head of state is {object}.,0,0,4,3
+dev,B,P35,forward,{subject}'s head of state was {object}.,0,0,4,3
+dev,B,P36,forward,{subject} had {object} as its capital.,0,0,2,0
+dev,B,P36,forward,{subject} has {object} as its capital.,0,0,2,0
+dev,B,P36,forward,{subject}'s capital is {object}.,0,0,2,0
+dev,B,P36,inverse,{object} is the capital of {subject}.,4,4,0,0
+dev,B,P36,inverse,{object} is the seat of government for {subject}.,4,2,0,0
+dev,B,P36,inverse,{object} serves as the capital of {subject}.,4,4,0,0
+dev,B,P36,inverse,{object} was the capital of {subject}.,4,4,0,0
+dev,B,P361,forward,{subject} forms part of {object}.,3,3,1,1
+dev,B,P361,forward,{subject} is a component of {object}.,3,3,1,1
+dev,B,P361,forward,{subject} is part of {object}.,3,3,1,1
+dev,B,P361,forward,{subject} was part of {object}.,3,3,1,1
+dev,B,P361,inverse,{object} contains {subject}.,15,15,7,5
+dev,B,P361,inverse,{object} had {subject} as a part.,15,15,7,6
+dev,B,P361,inverse,{object} has {subject} as a part.,15,15,7,7
+dev,B,P361,inverse,{object} includes {subject}.,15,15,7,5
+dev,B,P366,forward,{subject} has {object} as a use.,2,2,1,1
+dev,B,P366,forward,{subject} is used for {object}.,2,1,1,1
+dev,B,P366,forward,{subject} was used for {object}.,2,1,1,1
+dev,B,P366,inverse,{object} is a use of {subject}.,3,3,2,2
+dev,B,P366,inverse,{object} is what {subject} is used for.,3,3,2,2
+dev,B,P366,inverse,{object} is what {subject} was used for.,3,3,2,2
+dev,B,P37,forward,{subject} had {object} as an official language.,0,0,4,3
+dev,B,P37,forward,{subject} has {object} as an official language.,0,0,4,3
+dev,B,P37,forward,{subject} recognizes {object} as an official language.,0,0,4,1
+dev,B,P37,inverse,{object} has official status as a language in {subject}.,1,1,9,3
+dev,B,P37,inverse,{object} is an official language of {subject}.,1,1,9,3
+dev,B,P37,inverse,{object} was an official language of {subject}.,1,1,9,3
+dev,B,P38,forward,{subject} has {object} as its currency.,2,2,0,0
+dev,B,P38,forward,{subject} used {object} as its currency.,2,2,0,0
+dev,B,P38,forward,{subject} uses {object} as its currency.,2,2,0,0
+dev,B,P3842,inverse,{object} is a present-day administrative territorial entity where {subject} was located.,0,0,2,0
+dev,B,P3842,inverse,{object} is a present-day country or region where {subject} was located.,0,0,2,2
+dev,B,P398,inverse,{object} is a child astronomical body of {subject}.,1,0,0,0
+dev,B,P398,inverse,{object} orbits {subject}.,1,1,0,0
+dev,B,P403,forward,{subject} drains into {object}.,2,2,0,0
+dev,B,P403,forward,{subject} empties into {object}.,2,2,0,0
+dev,B,P403,forward,{subject} flows into {object}.,2,2,0,0
+dev,B,P403,inverse,{object} is the body of water that {subject} flows into.,2,0,0,0
+dev,B,P403,inverse,{object} is where {subject} ends.,2,0,0,0
+dev,B,P403,inverse,{object} receives the outflow of {subject}.,2,1,0,0
+dev,B,P407,inverse,{object} is the language of {subject}.,1,1,1,1
+dev,B,P407,inverse,{object} is the language that {subject} belongs to.,1,1,1,0
+dev,B,P421,forward,{subject} is in the {object} time zone.,3,3,0,0
+dev,B,P421,forward,{subject} is located in the {object} time zone.,3,3,0,0
+dev,B,P421,forward,{subject} uses the {object} time zone.,3,3,0,0
+dev,B,P425,inverse,{object} is the field of the occupation {subject}.,2,1,2,2
+dev,B,P425,inverse,{object} is the practice corresponding to the occupation {subject}.,2,2,2,2
+dev,B,P457,forward,{subject}'s foundational text is {object}.,1,1,0,0
+dev,B,P457,forward,{subject}'s founding document or central scripture is {object}.,1,0,0,0
+dev,B,P457,inverse,{object} is the foundational text of {subject}.,0,0,1,0
+dev,B,P457,inverse,{object} is the founding document or central scripture of {subject}.,0,0,1,0
+dev,B,P460,forward,{subject} could be the same as {object}.,2,0,1,0
+dev,B,P460,forward,{subject} is considered equivalent to {object}.,2,1,1,1
+dev,B,P460,forward,{subject} is said to be the same as {object}.,2,1,1,0
+dev,B,P461,forward,{subject} is the opposite of {object}.,0,0,1,0
+dev,B,P461,inverse,{object} is the opposite of {subject}.,0,0,1,0
+dev,B,P462,forward,{subject} has the color {object}.,1,1,0,0
+dev,B,P462,forward,{subject} is {object}.,1,1,0,0
+dev,B,P463,forward,{subject} belonged to {object}.,8,7,1,1
+dev,B,P463,forward,{subject} belongs to {object}.,8,8,1,1
+dev,B,P463,forward,{subject} is a member of {object}.,8,8,1,1
+dev,B,P463,forward,{subject} was a member of {object}.,8,7,1,1
+dev,B,P463,inverse,{object} had {subject} as a member.,8,8,1,1
+dev,B,P463,inverse,{object} has {subject} as a member.,8,8,1,1
+dev,B,P463,inverse,{object} includes {subject} as a member.,8,8,1,1
+dev,B,P47,forward,{subject} borders {object}.,9,8,3,2
+dev,B,P47,forward,{subject} shared a border with {object}.,9,7,3,0
+dev,B,P47,forward,{subject} shares a border with {object}.,9,9,3,0
+dev,B,P47,inverse,{object} borders {subject}.,8,8,7,3
+dev,B,P47,inverse,{object} shared a border with {subject}.,8,5,7,1
+dev,B,P47,inverse,{object} shares a border with {subject}.,8,7,7,2
+dev,B,P4913,inverse,{object} has {subject} as a dialect.,0,0,3,1
+dev,B,P4913,inverse,{object} includes {subject} as one of its dialects.,0,0,3,3
+dev,B,P495,forward,{subject} has {object} as its country of origin.,0,0,1,0
+dev,B,P495,forward,{subject} is from {object}.,0,0,1,0
+dev,B,P495,forward,{subject} originates from {object}.,0,0,1,0
+dev,B,P495,inverse,{object} is the country of origin of {subject}.,0,0,3,1
+dev,B,P495,inverse,{object} is where {subject} originated.,0,0,3,1
+dev,B,P495,inverse,{object} is where {subject} originates.,0,0,3,1
+dev,B,P517,forward,{subject} experiences {object}.,1,0,0,0
+dev,B,P517,forward,{subject} interacts via {object}.,1,0,0,0
+dev,B,P517,forward,{subject} is subject to {object}.,1,0,0,0
+dev,B,P527,forward,{subject} contains {object}.,10,10,15,12
+dev,B,P527,forward,{subject} had {object} as a part.,10,10,15,15
+dev,B,P527,forward,{subject} has {object} as a part.,10,10,15,13
+dev,B,P527,forward,{subject} includes {object}.,10,10,15,13
+dev,B,P527,inverse,{object} forms part of {subject}.,3,3,0,0
+dev,B,P527,inverse,{object} is a component of {subject}.,3,3,0,0
+dev,B,P527,inverse,{object} is a part of {subject}.,3,3,0,0
+dev,B,P527,inverse,{object} is contained in {subject}.,3,2,0,0
+dev,B,P527,inverse,{object} is part of {subject}.,3,3,0,0
+dev,B,P527,inverse,{object} was part of {subject}.,3,3,0,0
+dev,B,P530,forward,{subject} had diplomatic relations with {object}.,0,0,5,0
+dev,B,P530,forward,{subject} has diplomatic relations with {object}.,0,0,5,0
+dev,B,P530,forward,{subject} is in diplomatic relation with {object}.,0,0,5,0
+dev,B,P530,forward,{subject} maintains diplomatic relations with {object}.,0,0,5,0
+dev,B,P530,inverse,{object} had diplomatic relations with {subject}.,1,1,10,0
+dev,B,P530,inverse,{object} has diplomatic relations with {subject}.,1,1,10,0
+dev,B,P530,inverse,{object} is in diplomatic relation with {subject}.,1,1,10,0
+dev,B,P530,inverse,{object} maintains diplomatic relations with {subject}.,1,1,10,0
+dev,B,P551,inverse,{object} is the residence of {subject}.,0,0,1,1
+dev,B,P551,inverse,{object} is where {subject} lived.,0,0,1,1
+dev,B,P551,inverse,{object} is where {subject} resides.,0,0,1,1
+dev,B,P5642,forward,{subject} has the risk factor {object}.,1,1,1,1
+dev,B,P5642,forward,{subject} has {object} as a risk factor.,1,1,1,1
+dev,B,P5658,forward,{subject} has a railway traffic side of {object}.,0,0,1,0
+dev,B,P5658,forward,{subject} operates with {object} railway traffic.,0,0,1,0
+dev,B,P5869,forward,{subject} has {object} as a model item.,0,0,1,0
+dev,B,P5869,forward,{subject}'s model item is {object}.,0,0,1,0
+dev,B,P5869,inverse,{object} is a model item for {subject}.,0,0,1,0
+dev,B,P5869,inverse,{object} serves as a model item for {subject}.,0,0,1,0
+dev,B,P6,forward,{subject} had {object} as its head of government.,0,0,4,2
+dev,B,P6,forward,{subject} has {object} as its head of government.,0,0,4,2
+dev,B,P6,forward,{subject}'s head of government is {object}.,0,0,4,3
+dev,B,P6,forward,{subject}'s head of government was {object}.,0,0,4,3
+dev,B,P607,inverse,{object} involved {subject}.,1,1,1,1
+dev,B,P607,inverse,{object} was a conflict in which {subject} took part.,1,1,1,1
+dev,B,P61,forward,{subject} was discovered or invented by {object}.,0,0,1,0
+dev,B,P61,forward,"{subject} was discovered, invented or developed by {object}.",0,0,1,0
+dev,B,P6193,inverse,{object} has ratified {subject}.,0,0,1,1
+dev,B,P6193,inverse,{object} is the state that ratified {subject}.,0,0,1,0
+dev,B,P6193,inverse,{object} ratified {subject}.,0,0,1,1
+dev,B,P641,inverse,{object} is a sport associated with {subject}.,1,1,0,0
+dev,B,P641,inverse,{object} is the sport of {subject}.,1,1,0,0
+dev,B,P641,inverse,{object} was a sport associated with {subject}.,1,1,0,0
+dev,B,P674,forward,{subject} features {object} as a character.,0,0,1,1
+dev,B,P674,forward,{subject} has {object} as one of its characters.,0,0,1,0
+dev,B,P674,forward,{subject} includes {object} among its characters.,0,0,1,0
+dev,B,P706,forward,{subject} is located in or on {object}.,1,1,0,0
+dev,B,P706,forward,{subject} is situated in or on {object}.,1,1,0,0
+dev,B,P706,forward,{subject} lies in or on {object}.,1,1,0,0
+dev,B,P710,forward,{subject} had {object} as a participant.,0,0,1,1
+dev,B,P710,forward,{subject} has {object} as a participant.,0,0,1,1
+dev,B,P710,forward,{subject} included {object} as a participant.,0,0,1,1
+dev,B,P710,forward,{subject} includes {object} as a participant.,0,0,1,1
+dev,B,P710,inverse,{object} participated in {subject}.,3,3,0,0
+dev,B,P710,inverse,{object} participates in {subject}.,3,3,0,0
+dev,B,P710,inverse,{object} takes part in {subject}.,3,3,0,0
+dev,B,P710,inverse,{object} took part in {subject}.,3,3,0,0
+dev,B,P740,forward,{subject} originates from {object}.,1,1,0,0
+dev,B,P740,forward,{subject} was formed in {object}.,1,1,0,0
+dev,B,P740,forward,{subject}'s location of formation is {object}.,1,1,0,0
+dev,B,P78,forward,{subject} has the top-level Internet domain {object}.,2,0,0,0
+dev,B,P78,forward,{subject} is assigned the top-level Internet domain {object}.,2,0,0,0
+dev,B,P78,forward,{subject} uses {object} as its top-level Internet domain.,2,0,0,0
+dev,B,P780,forward,{subject} can have {object} as a symptom or sign.,3,3,0,0
+dev,B,P780,forward,{subject} has {object} as a symptom.,3,3,0,0
+dev,B,P780,forward,{subject} presents with {object}.,3,3,0,0
+dev,B,P7959,forward,{subject} is located in the historic county of {object}.,1,0,0,0
+dev,B,P828,forward,{subject} is caused by {object}.,2,2,1,0
+dev,B,P828,forward,{subject} is due to {object}.,2,2,1,1
+dev,B,P828,forward,{subject} results from {object}.,2,2,1,1
+dev,B,P828,forward,{subject} was caused by {object}.,2,2,1,1
+dev,B,P85,forward,{subject} had {object} as its anthem.,1,1,0,0
+dev,B,P85,forward,{subject} has {object} as its anthem.,1,1,0,0
+dev,B,P85,forward,{subject} uses {object} as its national anthem.,1,1,0,0
+dev,B,P85,forward,{subject}'s official anthem is {object}.,1,1,0,0
+dev,B,P92,forward,{subject} had {object} as its main regulatory text.,0,0,1,0
+dev,B,P92,forward,{subject} has {object} as its main regulatory text.,0,0,1,0
+dev,B,P92,forward,{subject} is governed by {object}.,0,0,1,1
+dev,B,P92,forward,{subject} is regulated by {object}.,0,0,1,0
+dev,B,P921,inverse,{object} is the main subject of {subject}.,1,0,1,0
+dev,B,P921,inverse,{object} is the topic of {subject}.,1,1,1,1
+dev,B,P921,inverse,{object} is what {subject} is about.,1,1,1,0
+dev,B,P9241,forward,{subject} has {object} as its demographics of topic.,1,1,1,1
+dev,B,P9241,forward,{subject}'s demographics are the topic of {object}.,1,1,1,1
+dev,B,P9700,inverse,{object} flows into {subject}.,1,1,0,0
+dev,B,P9700,inverse,{object} has {subject} as its delta.,1,1,0,0
+dev,B,P9700,inverse,{object} is the river that {subject} is the delta of.,1,0,0,0
+dev,B,P974,forward,{subject} has {object} as a tributary.,1,1,0,0
+dev,B,P974,forward,{subject} receives the water of {object}.,1,0,0,0
+dev,B,P974,forward,{subject}'s tributaries include {object}.,1,1,0,0
+dev,C,P1001,inverse,{object} is the jurisdiction of {subject}.,13,3,3,0
+dev,C,P1001,inverse,{object} is the jurisdiction to which {subject} belongs or applies.,13,2,3,0
+dev,C,P101,inverse,{object} is the area of specialization for {subject}.,1,0,0,0
+dev,C,P101,inverse,{object} is the discipline in which {subject} works.,1,1,0,0
+dev,C,P101,inverse,{object} is the field of work of {subject}.,1,1,0,0
+dev,C,P1018,forward,{subject} has {object} as its language regulatory body.,1,0,0,0
+dev,C,P1018,forward,{subject} is regulated by {object}.,1,0,0,0
+dev,C,P103,inverse,{object} is the first language spoken by {subject}.,0,0,1,0
+dev,C,P103,inverse,{object} is the mother tongue of {subject}.,0,0,1,0
+dev,C,P103,inverse,{object} is the native language of {subject}.,0,0,1,0
+dev,C,P1049,inverse,{object} regards {subject} as a deity.,1,0,0,0
+dev,C,P1049,inverse,{object} worships {subject}.,1,1,0,0
+dev,C,P105,forward,{subject} has the taxon rank of {object}.,2,2,0,0
+dev,C,P105,forward,{subject} is a {object}.,2,1,0,0
+dev,C,P105,forward,{subject} is ranked as a {object} in taxonomy.,2,2,0,0
+dev,C,P105,forward,{subject}'s taxon rank is {object}.,2,2,0,0
+dev,C,P1056,inverse,{object} is a product of {subject}.,0,0,1,0
+dev,C,P1056,inverse,{object} is a product or material produced by {subject}.,0,0,1,1
+dev,C,P1056,inverse,{object} is produced by {subject}.,0,0,1,1
+dev,C,P111,inverse,{object} is measured in {subject}.,1,1,0,0
+dev,C,P111,inverse,{object} is the physical quantity measured by {subject}.,1,0,0,0
+dev,C,P112,forward,{subject} was established by {object}.,0,0,1,0
+dev,C,P112,forward,{subject} was founded by {object}.,0,0,1,0
+dev,C,P112,forward,{subject} was started by {object}.,0,0,1,0
+dev,C,P112,inverse,{object} established {subject}.,1,0,0,0
+dev,C,P112,inverse,{object} founded {subject}.,1,1,0,0
+dev,C,P112,inverse,{object} started {subject}.,1,0,0,0
+dev,C,P121,forward,{subject} controls the {object}.,0,0,1,0
+dev,C,P121,forward,{subject} operates the {object}.,0,0,1,0
+dev,C,P121,forward,{subject} uses the {object} in its fleet.,0,0,1,0
+dev,C,P122,forward,{subject} has a basic form of government of {object}.,3,0,0,0
+dev,C,P122,forward,{subject} is a {object}.,3,2,0,0
+dev,C,P122,forward,{subject} is governed by a {object}.,3,1,0,0
+dev,C,P1269,forward,{subject} is a facet of {object}.,2,1,1,0
+dev,C,P1269,forward,{subject} is a subtopic of {object}.,2,1,1,0
+dev,C,P1269,forward,{subject} is an aspect of {object}.,2,1,1,0
+dev,C,P1269,inverse,{object} has {subject} as a facet.,2,1,0,0
+dev,C,P1269,inverse,{object} includes {subject} as an aspect.,2,1,0,0
+dev,C,P1269,inverse,{object} is a broader topic of {subject}.,2,0,0,0
+dev,C,P127,inverse,{object} holds the ownership of {subject}.,0,0,1,0
+dev,C,P127,inverse,{object} is the owner of {subject}.,0,0,1,0
+dev,C,P127,inverse,{object} owns {subject}.,0,0,1,0
+dev,C,P131,forward,{subject} falls within the administrative boundaries of {object}.,1,1,0,0
+dev,C,P131,forward,{subject} is located in the administrative territorial entity {object}.,1,1,0,0
+dev,C,P131,inverse,{object} is an administrative entity containing {subject}.,7,5,3,1
+dev,C,P131,inverse,{object} is an administrative territory in which {subject} is located.,7,4,3,1
+dev,C,P131,inverse,{object} is the administrative region that contains {subject}.,7,3,3,1
+dev,C,P131,inverse,{object} is the administrative territory in which {subject} is situated.,7,6,3,1
+dev,C,P1313,forward,{subject} has {object} as its office held by head of government.,0,0,3,0
+dev,C,P1313,forward,{subject}'s head of government held the office of {object}.,0,0,3,0
+dev,C,P1313,forward,{subject}'s head of government holds the office of {object}.,0,0,3,0
+dev,C,P1336,forward,{subject} is claimed by {object}.,0,0,1,0
+dev,C,P1336,forward,{subject} is territory claimed by {object}.,0,0,1,0
+dev,C,P1336,forward,{subject} is under the territorial claim of {object}.,0,0,1,0
+dev,C,P1344,forward,{subject} competes in {object}.,1,0,1,0
+dev,C,P1344,forward,{subject} is a participant in {object}.,1,0,1,0
+dev,C,P1344,forward,{subject} takes part in {object}.,1,0,1,1
+dev,C,P1344,forward,{subject} took part in {object}.,1,0,1,1
+dev,C,P1365,forward,{subject} is the successor to {object}.,2,1,3,0
+dev,C,P1365,forward,{subject} replaces {object}.,2,0,3,0
+dev,C,P1366,forward,{subject} is replaced by {object}.,0,0,1,0
+dev,C,P1366,forward,{subject} is succeeded by {object}.,0,0,1,0
+dev,C,P1366,forward,{subject} is superseded by {object}.,0,0,1,0
+dev,C,P1366,inverse,{object} replaces {subject}.,1,0,1,0
+dev,C,P1366,inverse,{object} succeeds {subject}.,1,0,1,0
+dev,C,P1366,inverse,{object} supersedes {subject}.,1,0,1,0
+dev,C,P1376,forward,{subject} is the capital of {object}.,3,2,3,0
+dev,C,P1376,forward,{subject} serves as the administrative seat of {object}.,3,0,3,0
+dev,C,P1376,inverse,{object} has {subject} as its capital or seat of government.,4,2,1,0
+dev,C,P1376,inverse,{object} has {subject} as its capital.,4,3,1,0
+dev,C,P138,forward,{subject} is named after {object}.,0,0,2,0
+dev,C,P138,forward,{subject} is named in honor of {object}.,0,0,2,0
+dev,C,P138,forward,{subject} takes its name from {object}.,0,0,2,0
+dev,C,P138,inverse,{object} is the namesake of {subject}.,0,0,4,0
+dev,C,P140,forward,{subject} adheres to the worldview of {object}.,2,0,0,0
+dev,C,P140,forward,{subject} follows the religion of {object}.,2,0,0,0
+dev,C,P140,forward,{subject} is a member of the {object} faith.,2,0,0,0
+dev,C,P140,forward,{subject} is associated with the religion or worldview {object}.,2,1,0,0
+dev,C,P140,forward,{subject}'s religion or worldview is {object}.,2,0,0,0
+dev,C,P140,inverse,{object} is the religion of {subject}.,1,0,1,0
+dev,C,P140,inverse,{object} is the religion or worldview associated with {subject}.,1,1,1,0
+dev,C,P140,inverse,{object} is the religion to which {subject} belongs.,1,1,1,0
+dev,C,P1412,inverse,{object} is a language used by {subject}.,0,0,1,0
+dev,C,P1412,inverse,{object} is spoken by {subject}.,0,0,1,0
+dev,C,P144,forward,{subject} is based on {object}.,1,0,0,0
+dev,C,P144,forward,{subject} is derived from {object}.,1,0,0,0
+dev,C,P144,inverse,{object} is the basis for {subject}.,0,0,1,0
+dev,C,P144,inverse,{object} is what {subject} is based on.,0,0,1,0
+dev,C,P1444,inverse,{object} is the destination point of {subject}.,1,0,0,0
+dev,C,P1444,inverse,{object} serves as the destination for {subject}.,1,0,0,0
+dev,C,P150,forward,{subject} contains the administrative territorial entity {object}.,3,1,2,0
+dev,C,P150,forward,{subject} has {object} as an administrative division.,3,1,2,0
+dev,C,P150,inverse,{object} is an administrative division of {subject}.,0,0,1,1
+dev,C,P150,inverse,{object} is an administrative subdivision of {subject}.,0,0,1,0
+dev,C,P150,inverse,{object} is contained in {subject}.,0,0,1,1
+dev,C,P150,inverse,{object} is part of {subject}.,0,0,1,1
+dev,C,P1535,forward,{subject} is made use of by {object}.,1,1,0,0
+dev,C,P1535,forward,{subject} is used by {object}.,1,1,0,0
+dev,C,P1535,forward,{subject} is utilized by {object}.,1,1,0,0
+dev,C,P1542,forward,{subject} causes {object}.,0,0,2,1
+dev,C,P1542,forward,{subject} has the effect of {object}.,0,0,2,0
+dev,C,P1542,forward,{subject} results in {object}.,0,0,2,1
+dev,C,P1542,inverse,{object} is a result of {subject}.,0,0,1,0
+dev,C,P1542,inverse,{object} is an effect of {subject}.,0,0,1,0
+dev,C,P1542,inverse,{object} is caused by {subject}.,0,0,1,1
+dev,C,P155,inverse,{object} is followed by {subject}.,3,3,0,0
+dev,C,P155,inverse,{object} is the predecessor of {subject}.,3,2,0,0
+dev,C,P155,inverse,{object} precedes {subject}.,3,3,0,0
+dev,C,P1552,forward,{subject} has the quality of {object}.,2,2,1,0
+dev,C,P1552,forward,{subject} is characterized by {object}.,2,0,1,0
+dev,C,P1552,forward,{subject} possesses the attribute {object}.,2,2,1,1
+dev,C,P156,forward,{subject} comes before {object}.,1,0,2,1
+dev,C,P156,forward,{subject} is followed by {object}.,1,0,2,1
+dev,C,P156,forward,{subject} is succeeded by {object}.,1,0,2,0
+dev,C,P156,inverse,{object} comes after {subject}.,1,1,1,1
+dev,C,P156,inverse,{object} follows {subject}.,1,1,1,1
+dev,C,P156,inverse,{object} is the successor of {subject}.,1,1,1,1
+dev,C,P1589,forward,{subject} has {object} as its lowest point.,0,0,1,0
+dev,C,P1589,forward,{subject}'s lowest point is {object}.,0,0,1,0
+dev,C,P1589,inverse,{object} is the lowest point in {subject}.,0,0,2,0
+dev,C,P1589,inverse,{object} is the lowest point of {subject}.,0,0,2,0
+dev,C,P159,inverse,{object} is the headquarters location of {subject}.,1,1,3,0
+dev,C,P159,inverse,{object} is where {subject} is headquartered.,1,1,3,0
+dev,C,P159,inverse,{object} serves as the headquarters for {subject}.,1,1,3,0
+dev,C,P1605,forward,{subject} has {object} as its natural reservoir.,0,0,1,0
+dev,C,P1605,forward,{subject} is endemic in {object}.,0,0,1,0
+dev,C,P1622,forward,{subject} drives on the {object}.,3,3,0,0
+dev,C,P1622,forward,{subject} has a {object} driving side.,3,3,0,0
+dev,C,P17,forward,{subject} is in the country of {object}.,9,4,4,0
+dev,C,P17,forward,{subject} is located in {object}.,9,2,4,0
+dev,C,P17,forward,{subject}'s country is {object}.,9,3,4,0
+dev,C,P17,inverse,{object} is the country of {subject}.,44,3,25,1
+dev,C,P17,inverse,{object} is the country to which {subject} belongs.,44,14,25,7
+dev,C,P171,inverse,{object} contains the taxon {subject}.,0,0,1,1
+dev,C,P171,inverse,{object} is the higher taxon for {subject}.,0,0,1,0
+dev,C,P171,inverse,{object} is the parent taxon of {subject}.,0,0,1,0
+dev,C,P172,forward,{subject} belongs to the {object} ethnic group.,0,0,1,0
+dev,C,P172,forward,{subject} identifies as {object}.,0,0,1,0
+dev,C,P172,forward,{subject} is of {object} ethnicity.,0,0,1,0
+dev,C,P172,forward,{subject}'s ethnic group is {object}.,0,0,1,0
+dev,C,P186,inverse,{object} is a material that makes up {subject}.,2,2,0,0
+dev,C,P186,inverse,{object} is a material that {subject} is made from.,2,2,0,0
+dev,C,P186,inverse,{object} is what {subject} is made of.,2,2,0,0
+dev,C,P1889,forward,{subject} is different from {object}.,1,0,10,0
+dev,C,P1889,forward,{subject} is not the same as {object}.,1,1,10,1
+dev,C,P1889,inverse,{object} is different from {subject}.,2,0,10,1
+dev,C,P1889,inverse,{object} is not the same as {subject}.,2,1,10,2
+dev,C,P1891,inverse,{object} is a signatory of {subject}.,0,0,1,0
+dev,C,P1891,inverse,{object} is listed as a signatory for {subject}.,0,0,1,0
+dev,C,P1891,inverse,{object} signed {subject}.,0,0,1,0
+dev,C,P1906,forward,{subject}'s head of state held the office of {object}.,0,0,2,1
+dev,C,P1906,forward,{subject}'s head of state holds the office of {object}.,0,0,2,0
+dev,C,P1906,forward,{subject}'s office held by head of state is {object}.,0,0,2,0
+dev,C,P1924,inverse,{object} is a disease that {subject} is a vaccine for.,1,1,0,0
+dev,C,P1924,inverse,{object} is a target disease of {subject}.,1,1,0,0
+dev,C,P1924,inverse,{object} is what {subject} protects against.,1,1,0,0
+dev,C,P194,forward,{subject} has {object} as its legislative body.,1,1,0,0
+dev,C,P194,forward,{subject}'s legislature is {object}.,1,0,0,0
+dev,C,P201,forward,{subject} drains into {object}.,1,0,0,0
+dev,C,P201,forward,{subject} flows out into {object}.,1,0,0,0
+dev,C,P201,forward,{subject} has {object} as its lake outflow.,1,1,0,0
+dev,C,P205,forward,"{subject} flows through, drains, lies in or borders {object}.",1,1,1,0
+dev,C,P205,forward,{subject} has {object} as a basin country.,1,1,1,0
+dev,C,P205,forward,{subject}'s drainage basin includes part of {object}.,1,1,1,0
+dev,C,P205,inverse,{object} borders {subject} or contains part of its drainage basin.,1,0,1,0
+dev,C,P205,inverse,"{object} borders, contains or is crossed by {subject}.",1,1,1,1
+dev,C,P205,inverse,{object} is a basin country of {subject}.,1,0,1,0
+dev,C,P206,forward,{subject} is located in or next to {object}.,4,3,0,0
+dev,C,P206,forward,{subject} is situated in or on {object}.,4,3,0,0
+dev,C,P206,forward,"{subject} lies in, on or beside {object}.",4,3,0,0
+dev,C,P206,inverse,{object} is a body of water in or next to which {subject} is located.,3,1,3,2
+dev,C,P206,inverse,{object} is a body of water located next to {subject}.,3,0,3,0
+dev,C,P206,inverse,{object} is a body of water on which {subject} is located.,3,1,3,2
+dev,C,P210,forward,{subject} has {object} as its party chief representative.,0,0,1,0
+dev,C,P210,forward,{subject}'s party chief is {object}.,0,0,1,0
+dev,C,P2184,forward,{subject} has {object} as its history of topic.,1,0,0,0
+dev,C,P2184,forward,{subject}'s history is the topic of {object}.,1,0,0,0
+dev,C,P2238,forward,{subject} has {object} as an official emblem.,0,0,1,0
+dev,C,P2238,forward,{subject} has {object} as an official symbol.,0,0,1,0
+dev,C,P2283,inverse,{object} is made use of by {subject}.,1,1,0,0
+dev,C,P2283,inverse,{object} is used by {subject}.,1,1,0,0
+dev,C,P2341,forward,{subject} is indigenous to {object}.,0,0,2,0
+dev,C,P2341,forward,{subject} is native to {object}.,0,0,2,0
+dev,C,P2341,inverse,{object} is a place where {subject} is indigenous.,0,0,4,0
+dev,C,P2341,inverse,{object} is a place where {subject} is native.,0,0,4,0
+dev,C,P2348,inverse,"{object} is the period in which {subject} lived, existed or occurred.",1,0,0,0
+dev,C,P2348,inverse,{object} is the period to which {subject} belongs.,1,1,0,0
+dev,C,P2348,inverse,{object} is the time period of {subject}.,1,0,0,0
+dev,C,P2578,forward,{subject} is a field that studies {object}.,1,1,1,1
+dev,C,P2578,forward,{subject} is the study of {object}.,1,0,1,1
+dev,C,P2578,forward,{subject} studies {object}.,1,1,1,1
+dev,C,P2579,inverse,{object} is a field that researches {subject}.,6,5,0,0
+dev,C,P2579,inverse,{object} is a field that studies {subject}.,6,6,0,0
+dev,C,P2579,inverse,{object} studies {subject}.,6,4,0,0
+dev,C,P2633,forward,{subject} has {object} as its geography of topic.,1,0,0,0
+dev,C,P2633,forward,{subject}'s geography is the topic of {object}.,1,0,0,0
+dev,C,P2670,forward,{subject} contains parts that are instances of {object}.,1,1,2,1
+dev,C,P2670,forward,{subject} has parts of the class {object}.,1,1,2,0
+dev,C,P2670,forward,{subject} has {object} among its parts.,1,1,2,2
+dev,C,P27,inverse,{object} is the country of citizenship of {subject}.,0,0,14,1
+dev,C,P27,inverse,{object} is the nationality of {subject}.,0,0,14,0
+dev,C,P27,inverse,{object} recognizes {subject} as its citizen.,0,0,14,0
+dev,C,P276,inverse,{object} is the location of {subject}.,3,1,5,3
+dev,C,P276,inverse,{object} is where {subject} is located.,3,1,5,1
+dev,C,P2789,forward,{subject} attaches to {object}.,1,0,0,0
+dev,C,P2789,forward,{subject} connects with {object}.,1,0,0,0
+dev,C,P2789,forward,{subject} is connected to {object}.,1,0,0,0
+dev,C,P279,forward,{subject} is a subclass of {object}.,0,0,4,0
+dev,C,P279,forward,{subject} is a subset of {object}.,0,0,4,0
+dev,C,P279,inverse,{object} includes {subject} as a type.,15,15,18,17
+dev,C,P279,inverse,{object} is a broader class that includes {subject}.,15,9,18,9
+dev,C,P279,inverse,{object} is a superclass of {subject}.,15,0,18,0
+dev,C,P282,forward,{subject} is written in the {object} script.,2,1,0,0
+dev,C,P282,forward,{subject} uses the {object} writing system.,2,1,0,0
+dev,C,P282,inverse,{object} is a script in which {subject} is written.,1,0,0,0
+dev,C,P282,inverse,{object} is a writing system used by {subject}.,1,1,0,0
+dev,C,P2936,forward,{subject} has {object} as a language used.,6,6,1,0
+dev,C,P2936,forward,{subject} uses {object} as a language.,6,4,1,0
+dev,C,P2936,inverse,{object} is a language used in {subject}.,11,10,2,1
+dev,C,P2936,inverse,{object} is used as a language in {subject}.,11,10,2,1
+dev,C,P2989,forward,{subject} features {object}.,1,1,0,0
+dev,C,P2989,forward,{subject} has {object}.,1,1,0,0
+dev,C,P2989,forward,{subject} uses {object}.,1,1,0,0
+dev,C,P30,forward,{subject} is located on the continent of {object}.,2,1,1,0
+dev,C,P30,forward,{subject} is part of the continent {object}.,2,1,1,0
+dev,C,P30,inverse,{object} is a continent that {subject} is part of.,2,2,0,0
+dev,C,P30,inverse,{object} is a continent where {subject} is located.,2,2,0,0
+dev,C,P30,inverse,{object} is a continent where {subject} was located.,2,2,0,0
+dev,C,P3075,inverse,{object} is the established religion of {subject}.,0,0,3,0
+dev,C,P3075,inverse,{object} is the official religion of {subject}.,0,0,3,0
+dev,C,P3075,inverse,{object} serves as the state religion in {subject}.,0,0,3,0
+dev,C,P3095,forward,{subject} is practiced by {object}.,1,0,0,0
+dev,C,P3095,forward,{subject} is studied or practiced by {object}.,1,0,0,0
+dev,C,P3095,forward,{subject} is the field or profession of {object}.,1,0,0,0
+dev,C,P31,forward,{subject} is a {object}.,21,18,6,5
+dev,C,P31,forward,{subject} is an instance of {object}.,21,17,6,3
+dev,C,P31,inverse,{object} includes {subject} as an example.,5,5,2,2
+dev,C,P31,inverse,{object} is the class of which {subject} is an instance.,5,4,2,2
+dev,C,P35,forward,{subject} has {object} as its head of state.,0,0,4,1
+dev,C,P35,forward,{subject}'s head of state is {object}.,0,0,4,0
+dev,C,P36,forward,{subject} has {object} as its capital.,0,0,2,0
+dev,C,P36,forward,{subject}'s capital is {object}.,0,0,2,0
+dev,C,P36,inverse,{object} is the capital of {subject}.,4,4,0,0
+dev,C,P36,inverse,{object} is the seat of government for {subject}.,4,1,0,0
+dev,C,P36,inverse,{object} serves as the capital of {subject}.,4,4,0,0
+dev,C,P361,forward,{subject} forms part of {object}.,3,2,1,1
+dev,C,P361,forward,{subject} is a component of {object}.,3,2,1,1
+dev,C,P361,forward,{subject} is part of {object}.,3,2,1,1
+dev,C,P361,inverse,{object} contains {subject}.,15,15,7,4
+dev,C,P361,inverse,{object} has {subject} as a part.,15,15,7,3
+dev,C,P361,inverse,{object} includes {subject}.,15,15,7,4
+dev,C,P366,forward,{subject} has {object} as a use.,2,2,1,1
+dev,C,P366,forward,{subject} is used for {object}.,2,2,1,1
+dev,C,P366,inverse,{object} is a use of {subject}.,3,1,2,1
+dev,C,P366,inverse,{object} is what {subject} is used for.,3,0,2,1
+dev,C,P366,inverse,{object} is what {subject} was used for.,3,0,2,0
+dev,C,P37,forward,{subject} has {object} as an official language.,0,0,4,0
+dev,C,P37,forward,{subject} recognizes {object} as an official language.,0,0,4,0
+dev,C,P37,inverse,{object} has official status as a language in {subject}.,1,1,9,0
+dev,C,P37,inverse,{object} is an official language of {subject}.,1,1,9,0
+dev,C,P38,forward,{subject} has {object} as its currency.,2,2,0,0
+dev,C,P38,forward,{subject} uses {object} as its currency.,2,2,0,0
+dev,C,P3842,inverse,{object} is a present-day administrative territorial entity where {subject} was located.,0,0,2,1
+dev,C,P3842,inverse,{object} is a present-day country or region where {subject} was located.,0,0,2,1
+dev,C,P398,inverse,{object} is a child astronomical body of {subject}.,1,0,0,0
+dev,C,P398,inverse,{object} orbits {subject}.,1,1,0,0
+dev,C,P403,forward,{subject} drains into {object}.,2,2,0,0
+dev,C,P403,forward,{subject} empties into {object}.,2,2,0,0
+dev,C,P403,forward,{subject} flows into {object}.,2,2,0,0
+dev,C,P403,inverse,{object} is the body of water that {subject} flows into.,2,0,0,0
+dev,C,P403,inverse,{object} is where {subject} ends.,2,0,0,0
+dev,C,P403,inverse,{object} receives the outflow of {subject}.,2,0,0,0
+dev,C,P407,inverse,{object} is the language of {subject}.,1,0,1,0
+dev,C,P407,inverse,{object} is the language that {subject} belongs to.,1,1,1,0
+dev,C,P421,forward,{subject} is in the {object} time zone.,3,0,0,0
+dev,C,P421,forward,{subject} is located in the {object} time zone.,3,0,0,0
+dev,C,P421,forward,{subject} uses the {object} time zone.,3,0,0,0
+dev,C,P425,inverse,{object} is the field of the occupation {subject}.,2,2,2,1
+dev,C,P425,inverse,{object} is the practice corresponding to the occupation {subject}.,2,2,2,1
+dev,C,P457,forward,{subject}'s foundational text is {object}.,1,1,0,0
+dev,C,P457,forward,{subject}'s founding document or central scripture is {object}.,1,0,0,0
+dev,C,P457,inverse,{object} is the foundational text of {subject}.,0,0,1,0
+dev,C,P457,inverse,{object} is the founding document or central scripture of {subject}.,0,0,1,0
+dev,C,P460,forward,{subject} could be the same as {object}.,2,0,1,0
+dev,C,P460,forward,{subject} is considered equivalent to {object}.,2,0,1,0
+dev,C,P460,forward,{subject} is said to be the same as {object}.,2,0,1,0
+dev,C,P461,forward,{subject} is the opposite of {object}.,0,0,1,0
+dev,C,P461,inverse,{object} is the opposite of {subject}.,0,0,1,0
+dev,C,P462,forward,{subject} has the color {object}.,1,1,0,0
+dev,C,P462,forward,{subject} is {object}.,1,1,0,0
+dev,C,P463,forward,{subject} belongs to {object}.,8,7,1,0
+dev,C,P463,forward,{subject} is a member of {object}.,8,7,1,0
+dev,C,P463,inverse,{object} has {subject} as a member.,8,8,1,1
+dev,C,P463,inverse,{object} includes {subject} as a member.,8,8,1,1
+dev,C,P47,forward,{subject} borders {object}.,9,9,3,0
+dev,C,P47,forward,{subject} shares a border with {object}.,9,9,3,0
+dev,C,P47,inverse,{object} borders {subject}.,8,8,7,3
+dev,C,P47,inverse,{object} shares a border with {subject}.,8,7,7,1
+dev,C,P4913,inverse,{object} has {subject} as a dialect.,0,0,3,0
+dev,C,P4913,inverse,{object} includes {subject} as one of its dialects.,0,0,3,0
+dev,C,P495,forward,{subject} has {object} as its country of origin.,0,0,1,0
+dev,C,P495,forward,{subject} is from {object}.,0,0,1,0
+dev,C,P495,forward,{subject} originates from {object}.,0,0,1,0
+dev,C,P495,inverse,{object} is the country of origin of {subject}.,0,0,3,0
+dev,C,P495,inverse,{object} is where {subject} originated.,0,0,3,0
+dev,C,P495,inverse,{object} is where {subject} originates.,0,0,3,0
+dev,C,P517,forward,{subject} experiences {object}.,1,0,0,0
+dev,C,P517,forward,{subject} interacts via {object}.,1,0,0,0
+dev,C,P517,forward,{subject} is subject to {object}.,1,0,0,0
+dev,C,P527,forward,{subject} contains {object}.,10,10,15,9
+dev,C,P527,forward,{subject} has {object} as a part.,10,10,15,12
+dev,C,P527,forward,{subject} includes {object}.,10,9,15,12
+dev,C,P527,inverse,{object} forms part of {subject}.,3,1,0,0
+dev,C,P527,inverse,{object} is a component of {subject}.,3,1,0,0
+dev,C,P527,inverse,{object} is a part of {subject}.,3,1,0,0
+dev,C,P527,inverse,{object} is contained in {subject}.,3,0,0,0
+dev,C,P527,inverse,{object} is part of {subject}.,3,1,0,0
+dev,C,P530,forward,{subject} has diplomatic relations with {object}.,0,0,5,0
+dev,C,P530,forward,{subject} is in diplomatic relation with {object}.,0,0,5,0
+dev,C,P530,forward,{subject} maintains diplomatic relations with {object}.,0,0,5,0
+dev,C,P530,inverse,{object} has diplomatic relations with {subject}.,1,1,10,1
+dev,C,P530,inverse,{object} is in diplomatic relation with {subject}.,1,1,10,0
+dev,C,P530,inverse,{object} maintains diplomatic relations with {subject}.,1,1,10,0
+dev,C,P551,inverse,{object} is the residence of {subject}.,0,0,1,0
+dev,C,P551,inverse,{object} is where {subject} lived.,0,0,1,0
+dev,C,P551,inverse,{object} is where {subject} resides.,0,0,1,0
+dev,C,P5642,forward,{subject} has the risk factor {object}.,1,1,1,0
+dev,C,P5642,forward,{subject} has {object} as a risk factor.,1,1,1,0
+dev,C,P5658,forward,{subject} has a railway traffic side of {object}.,0,0,1,0
+dev,C,P5658,forward,{subject} operates with {object} railway traffic.,0,0,1,0
+dev,C,P5869,forward,{subject} has {object} as a model item.,0,0,1,0
+dev,C,P5869,forward,{subject}'s model item is {object}.,0,0,1,0
+dev,C,P5869,inverse,{object} is a model item for {subject}.,0,0,1,0
+dev,C,P5869,inverse,{object} serves as a model item for {subject}.,0,0,1,0
+dev,C,P6,forward,{subject} has {object} as its head of government.,0,0,4,0
+dev,C,P6,forward,{subject}'s head of government is {object}.,0,0,4,0
+dev,C,P607,inverse,{object} involved {subject}.,1,1,1,1
+dev,C,P61,forward,{subject}'s discoverer or inventor is {object}.,0,0,1,0
+dev,C,P6193,inverse,{object} has ratified {subject}.,0,0,1,0
+dev,C,P6193,inverse,{object} is the state that ratified {subject}.,0,0,1,0
+dev,C,P6193,inverse,{object} ratified {subject}.,0,0,1,0
+dev,C,P641,inverse,{object} is a sport associated with {subject}.,1,1,0,0
+dev,C,P641,inverse,{object} is the sport of {subject}.,1,0,0,0
+dev,C,P674,forward,{subject} features {object} as a character.,0,0,1,0
+dev,C,P674,forward,{subject} has {object} as one of its characters.,0,0,1,0
+dev,C,P674,forward,{subject} includes {object} among its characters.,0,0,1,0
+dev,C,P706,forward,{subject} is located in or on {object}.,1,0,0,0
+dev,C,P706,forward,{subject} is situated in or on {object}.,1,0,0,0
+dev,C,P706,forward,{subject} lies in or on {object}.,1,0,0,0
+dev,C,P710,forward,{subject} has {object} as a participant.,0,0,1,1
+dev,C,P710,forward,{subject} includes {object} as a participant.,0,0,1,1
+dev,C,P710,inverse,{object} participates in {subject}.,3,3,0,0
+dev,C,P710,inverse,{object} takes part in {subject}.,3,3,0,0
+dev,C,P710,inverse,{object} took part in {subject}.,3,3,0,0
+dev,C,P740,forward,{subject} originates from {object}.,1,0,0,0
+dev,C,P740,forward,{subject}'s location of formation is {object}.,1,1,0,0
+dev,C,P78,forward,{subject} has the top-level Internet domain {object}.,2,0,0,0
+dev,C,P78,forward,{subject} is assigned the top-level Internet domain {object}.,2,1,0,0
+dev,C,P78,forward,{subject} uses {object} as its top-level Internet domain.,2,1,0,0
+dev,C,P780,forward,{subject} can have {object} as a symptom or sign.,3,3,0,0
+dev,C,P780,forward,{subject} has {object} as a symptom.,3,3,0,0
+dev,C,P780,forward,{subject} presents with {object}.,3,3,0,0
+dev,C,P7959,forward,{subject} is located in the historic county of {object}.,1,0,0,0
+dev,C,P828,forward,{subject} is caused by {object}.,2,2,1,0
+dev,C,P828,forward,{subject} is due to {object}.,2,2,1,0
+dev,C,P828,forward,{subject} results from {object}.,2,2,1,0
+dev,C,P85,forward,{subject} has {object} as its anthem.,1,1,0,0
+dev,C,P85,forward,{subject} uses {object} as its national anthem.,1,0,0,0
+dev,C,P85,forward,{subject}'s official anthem is {object}.,1,0,0,0
+dev,C,P92,forward,{subject} has {object} as its main regulatory text.,0,0,1,0
+dev,C,P92,forward,{subject} is governed by {object}.,0,0,1,0
+dev,C,P92,forward,{subject} is regulated by {object}.,0,0,1,0
+dev,C,P921,inverse,{object} is the main subject of {subject}.,1,0,1,0
+dev,C,P921,inverse,{object} is the topic of {subject}.,1,1,1,0
+dev,C,P921,inverse,{object} is what {subject} is about.,1,1,1,0
+dev,C,P9241,forward,{subject} has {object} as its demographics of topic.,1,0,1,0
+dev,C,P9241,forward,{subject}'s demographics are the topic of {object}.,1,0,1,0
+dev,C,P9700,inverse,{object} flows into {subject}.,1,0,0,0
+dev,C,P9700,inverse,{object} has {subject} as its delta.,1,0,0,0
+dev,C,P9700,inverse,{object} is the river that {subject} is the delta of.,1,0,0,0
+dev,C,P974,forward,{subject} has {object} as a tributary.,1,1,0,0
+dev,C,P974,forward,{subject} receives the water of {object}.,1,1,0,0
+dev,C,P974,forward,{subject}'s tributaries include {object}.,1,1,0,0

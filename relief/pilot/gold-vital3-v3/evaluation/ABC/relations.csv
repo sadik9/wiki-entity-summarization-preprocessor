@@ -1,0 +1,1129 @@
+part,system,property_id,direction,wording,instances,run_accepted,templates,true_items,true_accepted,wrong_items,wrong_accepted,wrong_instances,missed_instances
+dev,A,P17,inverse,{subject}'s country is {object}.,2292,1873,changed in the review,44,37,25,21,662,240
+dev,A,P279,inverse,{subject} is subclass of {object}.,1246,0,changed in the review,15,0,18,0,0,503
+dev,A,P361,inverse,{subject} is part of {object}.,795,770,reviewed before,15,15,7,5,164,0
+dev,A,P31,forward,{subject} is instance of {object}.,765,747,reviewed before,21,21,6,6,142,0
+dev,A,P17,forward,{subject}'s country is {object}.,686,201,reviewed before,9,6,4,0,0,88
+dev,A,P527,forward,{subject}'s has part(s) is {object}.,680,595,changed in the review,10,10,15,12,413,0
+dev,A,P1001,inverse,{subject}'s applies to jurisdiction is {object}.,440,391,changed in the review,13,13,3,2,38,0
+dev,A,P131,inverse,{subject}'s located in the administrative territorial entity is {object}.,399,80,reviewed before,7,1,3,0,0,222
+dev,A,P527,inverse,{subject}'s has part(s) is {object}.,385,349,reviewed before,3,3,0,0,0,0
+dev,A,P37,inverse,{subject}'s official language is {object}.,346,63,changed in the review,1,1,9,2,72,0
+dev,A,P27,inverse,{subject}'s country of citizenship is {object}.,338,136,changed in the review,0,0,14,4,130,0
+dev,A,P279,forward,{subject} is subclass of {object}.,334,136,reviewed before,0,0,4,0,0,0
+dev,A,P530,inverse,{subject}'s diplomatic relation is {object}.,326,10,changed in the review,1,1,10,0,0,0
+dev,A,P530,forward,{subject}'s diplomatic relation is {object}.,323,10,changed in the review,0,0,5,0,0,0
+dev,A,P47,inverse,{subject} is shares border with {object}.,315,194,changed in the review,8,7,7,3,113,35
+dev,A,P47,forward,{subject} is shares border with {object}.,313,196,changed in the review,9,8,3,1,35,38
+dev,A,P1889,inverse,{subject} is different from {object}.,274,24,reviewed before,2,1,10,1,36,35
+dev,A,P2936,inverse,{subject}'s language used is {object}.,271,184,changed in the review,11,8,2,2,58,109
+dev,A,P1889,forward,{subject} is different from {object}.,248,20,reviewed before,1,0,10,0,0,38
+dev,A,P361,forward,{subject} is part of {object}.,248,228,reviewed before,3,3,1,1,35,0
+dev,A,P2936,forward,{subject}'s language used is {object}.,240,111,changed in the review,6,2,1,0,0,144
+dev,A,P276,inverse,{subject}'s location is {object}.,234,167,changed in the review,3,1,5,4,142,74
+dev,A,P150,forward,{subject}'s contains the administrative territorial entity is {object}.,223,55,changed in the review,3,1,2,0,0,73
+dev,A,P463,forward,{subject} is member of {object}.,207,197,reviewed before,8,7,1,1,35,36
+dev,A,P37,forward,{subject}'s official language is {object}.,166,59,changed in the review,0,0,4,1,36,0
+dev,A,P36,forward,{subject}'s capital is {object}.,165,124,changed in the review,0,0,2,0,0,0
+dev,A,P1376,inverse,{subject} is capital of {object}.,165,87,changed in the review,4,3,1,0,0,36
+dev,A,P1269,inverse,{subject} is facet of {object}.,164,163,changed in the review,2,2,0,0,0,0
+dev,A,P206,inverse,{subject}'s located in or next to body of water is {object}.,161,39,changed in the review,3,0,3,2,71,85
+dev,A,P31,inverse,{subject} is instance of {object}.,158,98,changed in the review,5,3,2,0,0,67
+dev,A,P140,inverse,{subject}'s religion or worldview is {object}.,151,92,changed in the review,1,1,1,0,0,0
+dev,A,P131,forward,{subject}'s located in the administrative territorial entity is {object}.,150,77,reviewed before,1,1,0,0,0,0
+dev,A,P30,inverse,{subject}'s continent is {object}.,138,116,changed in the review,2,2,0,0,0,0
+dev,A,P138,inverse,{subject} is named after {object}.,137,30,reviewed before,0,0,4,0,0,0
+dev,A,P30,forward,{subject}'s continent is {object}.,130,97,changed in the review,2,1,1,0,0,35
+dev,A,P2579,inverse,{subject} is studied by {object}.,126,83,changed in the review,6,5,0,0,0,38
+dev,A,P36,inverse,{subject}'s capital is {object}.,118,47,changed in the review,4,4,0,0,0,0
+dev,A,P122,forward,{subject}'s basic form of government is {object}.,114,95,changed in the review,3,3,0,0,0,0
+dev,A,P1376,forward,{subject} is capital of {object}.,112,27,changed in the review,3,1,3,0,0,69
+dev,A,P205,forward,{subject}'s basin country is {object}.,107,29,changed in the review,1,1,1,1,36,0
+dev,A,P1365,forward,{subject}'s replaces is {object}.,106,15,changed in the review,2,0,3,1,38,49
+dev,A,P172,forward,{subject}'s ethnic group is {object}.,104,43,reviewed before,0,0,1,0,0,0
+dev,A,P1552,forward,{subject}'s has quality is {object}.,101,91,"reviewed now, kept",2,2,1,1,35,0
+dev,A,P38,forward,{subject}'s currency is {object}.,99,93,changed in the review,2,2,0,0,0,0
+dev,A,P403,inverse,{subject}'s mouth of the watercourse is {object}.,93,1,changed in the review,2,0,0,0,0,73
+dev,A,P1366,inverse,{subject} is replaced by {object}.,92,14,changed in the review,1,0,1,0,0,35
+dev,A,P366,inverse,{subject}'s has use is {object}.,91,68,changed in the review,3,3,2,2,68,0
+dev,A,P495,inverse,{subject}'s country of origin is {object}.,91,33,changed in the review,0,0,3,1,28,0
+dev,A,P35,forward,{subject}'s head of state is {object}.,87,79,changed in the review,0,0,4,3,109,0
+dev,A,P2341,inverse,{subject} is indigenous to {object}.,86,14,changed in the review,0,0,4,1,23,0
+dev,A,P463,inverse,{subject} is member of {object}.,85,79,changed in the review,8,8,1,1,38,0
+dev,A,P138,forward,{subject} is named after {object}.,84,31,reviewed before,0,0,2,0,0,0
+dev,A,P2578,forward,{subject} is is the study of {object}.,81,54,changed in the review,1,1,1,1,35,0
+dev,A,P155,forward,{subject}'s follows is {object}.,79,19,reviewed before,0,0,0,0,0,0
+dev,A,P6,forward,{subject}'s head of government is {object}.,78,73,changed in the review,0,0,4,3,111,0
+dev,A,P828,forward,{subject}'s has cause is {object}.,77,59,changed in the review,2,2,1,1,35,0
+dev,A,P206,forward,{subject}'s located in or next to body of water is {object}.,77,51,changed in the review,4,2,0,0,0,72
+dev,A,P710,inverse,{subject}'s participant is {object}.,75,56,reviewed before,3,3,0,0,0,0
+dev,A,P2341,forward,{subject} is indigenous to {object}.,75,10,changed in the review,0,0,2,0,0,0
+dev,A,P205,inverse,{subject}'s basin country is {object}.,74,15,changed in the review,1,0,1,0,0,38
+dev,A,P1542,inverse,{subject}'s has effect is {object}.,73,63,changed in the review,0,0,1,1,35,0
+dev,A,P974,forward,{subject}'s tributary is {object}.,73,67,changed in the review,1,1,0,0,0,0
+dev,A,P366,forward,{subject}'s has use is {object}.,72,59,changed in the review,2,1,1,1,32,35
+dev,A,P194,forward,{subject}'s legislative body is {object}.,71,58,changed in the review,1,1,0,0,0,0
+dev,A,P3095,forward,{subject} is practiced by {object}.,70,59,changed in the review,1,1,0,0,0,0
+dev,A,P793,forward,{subject}'s significant event is {object}.,70,67,reviewed before,0,0,0,0,0,0
+dev,A,P156,inverse,{subject} is followed by {object}.,69,13,reviewed before,1,0,1,0,0,38
+dev,A,P150,inverse,{subject}'s contains the administrative territorial entity is {object}.,68,25,reviewed before,0,0,1,0,0,0
+dev,A,P407,inverse,{subject}'s language of work or name is {object}.,66,29,changed in the review,1,1,1,0,0,0
+dev,A,P641,inverse,{subject}'s sport is {object}.,63,54,changed in the review,1,1,0,0,0,0
+dev,A,P607,inverse,{subject}'s conflict is {object}.,62,59,changed in the review,1,1,1,1,32,0
+dev,A,P159,inverse,{subject}'s headquarters location is {object}.,62,42,changed in the review,1,1,3,2,70,0
+dev,A,P1269,forward,{subject} is facet of {object}.,57,41,"reviewed now, kept",2,1,1,0,0,32
+dev,A,P706,forward,{subject}'s located in/on physical feature is {object}.,56,39,changed in the review,1,1,0,0,0,0
+dev,A,P276,forward,{subject}'s location is {object}.,56,40,reviewed before,0,0,0,0,0,0
+dev,A,P1313,forward,{subject}'s office held by head of government is {object}.,55,52,changed in the review,0,0,3,2,73,0
+dev,A,P780,forward,{subject}'s symptoms and signs is {object}.,55,54,changed in the review,3,3,0,0,0,0
+dev,A,P1906,forward,{subject}'s office held by head of state is {object}.,54,52,changed in the review,0,0,2,2,73,0
+dev,A,P112,forward,{subject} is founded by {object}.,54,19,"reviewed now, kept",0,0,1,0,0,0
+dev,A,P78,forward,{subject}'s top-level Internet domain is {object}.,53,6,"reviewed now, kept",2,0,0,0,0,73
+dev,A,P421,forward,{subject}'s located in time zone is {object}.,53,51,"reviewed now, kept",3,3,0,0,0,0
+dev,A,P3842,inverse,{subject}'s located in the present-day administrative territorial entity is {object}.,51,8,changed in the review,0,0,2,0,0,0
+dev,A,P156,forward,{subject} is followed by {object}.,50,30,reviewed before,1,0,2,1,38,32
+dev,A,P5869,inverse,{subject}'s model item is {object}.,49,1,reviewed before,0,0,1,0,0,0
+dev,A,P2579,forward,{subject} is studied by {object}.,48,45,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P85,forward,{subject}'s anthem is {object}.,48,48,changed in the review,1,1,0,0,0,0
+dev,A,P457,forward,{subject}'s foundational text is {object}.,48,19,changed in the review,1,1,0,0,0,0
+dev,A,P136,inverse,{subject}'s genre is {object}.,47,28,changed in the review,0,0,0,0,0,0
+dev,A,P397,forward,{subject}'s parent astronomical body is {object}.,46,22,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P2670,forward,{subject}'s has part(s) of the class is {object}.,45,34,changed in the review,1,1,2,1,32,0
+dev,A,P398,inverse,{subject}'s child astronomical body is {object}.,45,11,"reviewed now, kept",1,0,0,0,0,23
+dev,A,P1365,inverse,{subject}'s replaces is {object}.,43,15,changed in the review,0,0,0,0,0,0
+dev,A,P1344,inverse,{subject} is participant in {object}.,43,43,changed in the review,0,0,0,0,0,0
+dev,A,P1542,forward,{subject}'s has effect is {object}.,41,37,changed in the review,0,0,2,2,69,0
+dev,A,P1622,forward,{subject}'s driving side is {object}.,41,41,"reviewed now, kept",3,3,0,0,0,0
+dev,A,P407,forward,{subject}'s language of work or name is {object}.,40,12,reviewed before,0,0,0,0,0,0
+dev,A,P282,forward,{subject}'s writing system is {object}.,39,25,changed in the review,2,2,0,0,0,0
+dev,A,P2578,inverse,{subject} is is the study of {object}.,38,33,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P186,inverse,{subject}'s made from material is {object}.,38,19,changed in the review,2,2,0,0,0,0
+dev,A,P425,inverse,{subject}'s field of this occupation is {object}.,37,17,"reviewed now, kept",2,1,2,2,75,35
+dev,A,P140,forward,{subject}'s religion or worldview is {object}.,36,27,reviewed before,2,1,0,0,0,36
+dev,A,P710,forward,{subject}'s participant is {object}.,36,36,reviewed before,0,0,1,1,35,0
+dev,A,P460,inverse,{subject} is said to be the same as {object}.,36,4,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P397,inverse,{subject}'s parent astronomical body is {object}.,36,2,changed in the review,0,0,0,0,0,0
+dev,A,P61,forward,{subject}'s discoverer or inventor is {object}.,35,23,changed in the review,0,0,1,0,0,0
+dev,A,P101,inverse,{subject}'s field of work is {object}.,35,28,changed in the review,1,1,0,0,0,0
+dev,A,P112,inverse,{subject} is founded by {object}.,33,17,reviewed before,1,0,0,0,0,38
+dev,A,P171,inverse,{subject}'s parent taxon is {object}.,33,0,changed in the review,0,0,1,0,0,0
+dev,A,P3075,forward,{subject}'s official religion is {object}.,32,8,changed in the review,0,0,0,0,0,0
+dev,A,P828,inverse,{subject}'s has cause is {object}.,32,16,changed in the review,0,0,0,0,0,0
+dev,A,P186,forward,{subject}'s made from material is {object}.,32,25,changed in the review,0,0,0,0,0,0
+dev,A,P460,forward,{subject} is said to be the same as {object}.,32,1,changed in the review,2,0,1,0,0,66
+dev,A,P4913,inverse,{subject} is dialect of {object}.,32,17,"reviewed now, kept",0,0,3,2,29,0
+dev,A,P706,inverse,{subject}'s located in/on physical feature is {object}.,31,15,changed in the review,0,0,0,0,0,0
+dev,A,P1366,forward,{subject} is replaced by {object}.,31,18,reviewed before,0,0,1,0,0,0
+dev,A,P1049,inverse,{subject} is worshipped by {object}.,30,20,changed in the review,1,1,0,0,0,0
+dev,A,P398,forward,{subject}'s child astronomical body is {object}.,30,4,changed in the review,0,0,0,0,0,0
+dev,A,P155,inverse,{subject}'s follows is {object}.,29,13,reviewed before,3,3,0,0,0,0
+dev,A,P282,inverse,{subject}'s writing system is {object}.,29,20,changed in the review,1,1,0,0,0,0
+dev,A,P2348,inverse,{subject}'s time period is {object}.,28,24,changed in the review,1,1,0,0,0,0
+dev,A,P461,inverse,{subject} is opposite of {object}.,27,4,changed in the review,0,0,1,0,0,0
+dev,A,P19,inverse,{subject}'s place of birth is {object}.,27,2,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P793,inverse,{subject}'s significant event is {object}.,27,0,changed in the review,0,0,0,0,0,0
+dev,A,P144,inverse,{subject} is based on {object}.,27,13,changed in the review,0,0,1,1,35,0
+dev,A,P2184,forward,{subject}'s history of topic is {object}.,26,9,changed in the review,1,0,0,0,0,38
+dev,A,P921,inverse,{subject}'s main subject is {object}.,26,10,reviewed before,1,1,1,0,0,0
+dev,A,P2283,inverse,{subject}'s uses is {object}.,26,25,changed in the review,1,1,0,0,0,0
+dev,A,P461,forward,{subject} is opposite of {object}.,24,2,changed in the review,0,0,1,0,0,0
+dev,A,P9241,forward,{subject}'s demographics of topic is {object}.,24,18,changed in the review,1,1,1,1,36,0
+dev,A,P1552,inverse,{subject}'s has quality is {object}.,24,20,changed in the review,0,0,0,0,0,0
+dev,A,P1018,forward,{subject}'s language regulatory body is {object}.,24,1,"reviewed now, kept",1,0,0,0,0,36
+dev,A,P1589,inverse,{subject}'s lowest point is {object}.,23,0,"reviewed now, kept",0,0,2,0,0,0
+dev,A,P1589,forward,{subject}'s lowest point is {object}.,23,1,"reviewed now, kept",0,0,1,0,0,0
+dev,A,P376,inverse,{subject}'s located on astronomical body is {object}.,23,16,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P1535,inverse,{subject} is used by {object}.,22,18,changed in the review,0,0,0,0,0,0
+dev,A,P2283,forward,{subject}'s uses is {object}.,22,21,changed in the review,0,0,0,0,0,0
+dev,A,P749,inverse,{subject}'s parent organization is {object}.,22,0,changed in the review,0,0,0,0,0,0
+dev,A,P3842,forward,{subject}'s located in the present-day administrative territorial entity is {object}.,21,0,changed in the review,0,0,0,0,0,0
+dev,A,P8744,forward,{subject}'s economy of topic is {object}.,21,3,changed in the review,0,0,0,0,0,0
+dev,A,P1056,inverse,{subject}'s product or material produced is {object}.,21,15,changed in the review,0,0,1,1,35,0
+dev,A,P208,forward,{subject}'s executive body is {object}.,21,8,changed in the review,0,0,0,0,0,0
+dev,A,P2650,inverse,{subject} is interested in {object}.,21,12,changed in the review,0,0,0,0,0,0
+dev,A,P103,inverse,{subject}'s native language is {object}.,21,3,changed in the review,0,0,1,0,0,0
+dev,A,P1412,inverse,"{subject}'s languages spoken, written or signed is {object}.",21,14,changed in the review,0,0,1,0,0,0
+dev,A,P2596,inverse,{subject}'s culture is {object}.,20,10,changed in the review,0,0,0,0,0,0
+dev,A,P92,forward,{subject}'s main regulatory text is {object}.,20,8,changed in the review,0,0,1,0,0,0
+dev,A,P5658,forward,{subject}'s railway traffic side is {object}.,20,0,"reviewed now, kept",0,0,1,0,0,0
+dev,A,P1336,inverse,{subject} is territory claimed by {object}.,20,4,changed in the review,0,0,0,0,0,0
+dev,A,P5869,forward,{subject}'s model item is {object}.,20,1,changed in the review,0,0,1,0,0,0
+dev,A,P1557,inverse,{subject} is manifestation of {object}.,20,20,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P937,inverse,{subject}'s work location is {object}.,19,3,changed in the review,0,0,0,0,0,0
+dev,A,P2670,inverse,{subject}'s has part(s) of the class is {object}.,19,3,changed in the review,0,0,0,0,0,0
+dev,A,P1546,forward,{subject}'s motto is {object}.,18,18,changed in the review,0,0,0,0,0,0
+dev,A,P5642,forward,{subject}'s risk factor is {object}.,18,17,changed in the review,1,1,1,1,28,0
+dev,A,P945,inverse,{subject}'s allegiance is {object}.,17,12,changed in the review,0,0,0,0,0,0
+dev,A,P885,forward,{subject}'s origin of the watercourse is {object}.,17,9,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P931,inverse,{subject}'s place served by transport hub is {object}.,16,12,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P144,forward,{subject} is based on {object}.,16,14,"reviewed now, kept",1,1,0,0,0,0
+dev,A,P2176,forward,{subject}'s drug or therapy used for treatment is {object}.,16,13,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P2389,inverse,{subject}'s organization directed by the office or position is {object}.,15,13,changed in the review,0,0,0,0,0,0
+dev,A,P2388,forward,{subject}'s office held by head of the organization is {object}.,15,13,changed in the review,0,0,0,0,0,0
+dev,A,P210,forward,{subject}'s party chief representative is {object}.,15,1,changed in the review,0,0,1,0,0,0
+dev,A,P740,inverse,{subject}'s location of formation is {object}.,15,3,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P7937,inverse,{subject}'s form of creative work is {object}.,15,10,changed in the review,0,0,0,0,0,0
+dev,A,P674,forward,{subject}'s characters is {object}.,15,13,"reviewed now, kept",0,0,1,1,35,0
+dev,A,P355,forward,{subject}'s has subsidiary is {object}.,15,0,changed in the review,0,0,0,0,0,0
+dev,A,P1995,forward,{subject}'s health specialty is {object}.,15,12,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P111,inverse,{subject}'s measured physical quantity is {object}.,15,7,changed in the review,1,1,0,0,0,0
+dev,A,P495,forward,{subject}'s country of origin is {object}.,14,8,reviewed before,0,0,1,0,0,0
+dev,A,P1344,forward,{subject} is participant in {object}.,14,13,reviewed before,1,0,1,1,32,35
+dev,A,P200,forward,{subject}'s inflows is {object}.,14,14,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P4552,inverse,{subject}'s mountain range is {object}.,13,10,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P610,forward,{subject}'s highest point is {object}.,13,9,changed in the review,0,0,0,0,0,0
+dev,A,P737,forward,{subject} is influenced by {object}.,13,6,reviewed before,0,0,0,0,0,0
+dev,A,P1672,forward,{subject} is this taxon is source of {object}.,13,12,changed in the review,0,0,0,0,0,0
+dev,A,P105,forward,{subject}'s taxon rank is {object}.,13,12,reviewed before,2,2,0,0,0,0
+dev,A,P740,forward,{subject}'s location of formation is {object}.,12,9,reviewed before,1,1,0,0,0,0
+dev,A,P20,inverse,{subject}'s place of death is {object}.,12,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P403,forward,{subject}'s mouth of the watercourse is {object}.,12,12,reviewed before,2,2,0,0,0,0
+dev,A,P800,inverse,{subject}'s notable work is {object}.,12,2,reviewed before,0,0,0,0,0,0
+dev,A,P1605,forward,{subject}'s has natural reservoir is {object}.,12,0,"reviewed now, kept",0,0,1,0,0,0
+dev,A,P171,forward,{subject}'s parent taxon is {object}.,12,11,reviewed before,0,0,0,0,0,0
+dev,A,P2633,forward,{subject}'s geography of topic is {object}.,11,6,changed in the review,1,1,0,0,0,0
+dev,A,P797,forward,{subject}'s authority is {object}.,11,11,changed in the review,0,0,0,0,0,0
+dev,A,P1582,inverse,{subject}'s natural product of taxon is {object}.,11,5,changed in the review,0,0,0,0,0,0
+dev,A,P9700,inverse,{subject} is delta of {object}.,10,7,"reviewed now, kept",1,0,0,0,0,28
+dev,A,P3075,inverse,{subject}'s official religion is {object}.,10,2,changed in the review,0,0,3,1,28,0
+dev,A,P2989,forward,{subject}'s has grammatical case is {object}.,10,6,"reviewed now, kept",1,1,0,0,0,0
+dev,A,P2175,inverse,{subject}'s medical condition treated is {object}.,10,8,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P200,inverse,{subject}'s inflows is {object}.,9,8,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P119,inverse,{subject}'s place of burial is {object}.,9,2,changed in the review,0,0,0,0,0,0
+dev,A,P664,forward,{subject}'s organizer is {object}.,9,9,changed in the review,0,0,0,0,0,0
+dev,A,P2925,inverse,{subject}'s domain of saint or deity is {object}.,9,4,changed in the review,0,0,0,0,0,0
+dev,A,P840,inverse,{subject}'s narrative location is {object}.,8,6,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P1336,forward,{subject} is territory claimed by {object}.,8,3,changed in the review,0,0,1,0,0,0
+dev,A,P1444,inverse,{subject}'s destination point is {object}.,8,0,changed in the review,1,0,0,0,0,35
+dev,A,P291,inverse,{subject}'s place of publication is {object}.,8,1,changed in the review,0,0,0,0,0,0
+dev,A,P190,inverse,{subject}'s twinned administrative body is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,A,P190,forward,{subject}'s twinned administrative body is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,A,P924,forward,{subject}'s possible treatment is {object}.,8,7,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P923,forward,{subject}'s medical examination is {object}.,8,7,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P8111,forward,{subject}'s recommended unit of measurement is {object}.,8,7,changed in the review,0,0,0,0,0,0
+dev,A,P1891,inverse,{subject}'s signatory is {object}.,7,4,reviewed before,0,0,1,0,0,0
+dev,A,P2408,inverse,{subject}'s set in period is {object}.,7,4,changed in the review,0,0,0,0,0,0
+dev,A,P551,inverse,{subject}'s residence is {object}.,7,3,changed in the review,0,0,1,1,35,0
+dev,A,P457,inverse,{subject}'s foundational text is {object}.,7,0,changed in the review,0,0,1,0,0,0
+dev,A,P3095,inverse,{subject} is practiced by {object}.,7,6,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P8225,inverse,{subject} is is metaclass for {object}.,7,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P618,inverse,{subject}'s source of energy is {object}.,7,4,changed in the review,0,0,0,0,0,0
+dev,A,P1478,forward,{subject}'s has immediate cause is {object}.,6,3,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P209,forward,{subject}'s highest judicial authority is {object}.,6,1,changed in the review,0,0,0,0,0,0
+dev,A,P807,forward,{subject} is separated from {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P500,inverse,{subject} is exclave of {object}.,6,3,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P2238,forward,{subject}'s official symbol is {object}.,6,2,changed in the review,0,0,1,0,0,0
+dev,A,P737,inverse,{subject} is influenced by {object}.,6,0,reviewed before,0,0,0,0,0,0
+dev,A,P1343,forward,{subject}'s described by source is {object}.,6,5,changed in the review,0,0,0,0,0,0
+dev,A,P5109,forward,{subject}'s has grammatical gender is {object}.,6,0,changed in the review,0,0,0,0,0,0
+dev,A,P3103,forward,{subject}'s has tense is {object}.,6,3,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P1060,inverse,{subject}'s disease transmission process is {object}.,6,4,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P180,inverse,{subject}'s depicts is {object}.,6,5,reviewed before,0,0,0,0,0,0
+dev,A,P129,inverse,{subject} is physically interacts with {object}.,6,2,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P517,forward,{subject}'s interaction is {object}.,6,3,"reviewed now, kept",1,0,0,0,0,28
+dev,A,P170,forward,{subject}'s creator is {object}.,6,5,reviewed before,0,0,0,0,0,0
+dev,A,P927,inverse,{subject}'s anatomical location is {object}.,6,4,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P1534,inverse,{subject}'s end cause is {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P618,forward,{subject}'s source of energy is {object}.,6,5,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P3712,forward,{subject}'s objective of project or action is {object}.,6,5,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P127,inverse,{subject} is owned by {object}.,5,1,reviewed before,0,0,1,0,0,0
+dev,A,P807,inverse,{subject} is separated from {object}.,5,1,changed in the review,0,0,0,0,0,0
+dev,A,P832,forward,{subject}'s public holiday is {object}.,5,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P108,inverse,{subject}'s employer is {object}.,5,1,changed in the review,0,0,0,0,0,0
+dev,A,P1532,inverse,{subject}'s country for sport is {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,A,P3461,inverse,{subject} is designated as terrorist by {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,A,P1382,inverse,{subject} is partially coincident with {object}.,5,2,changed in the review,0,0,0,0,0,0
+dev,A,P1056,forward,{subject}'s product or material produced is {object}.,5,5,changed in the review,0,0,0,0,0,0
+dev,A,P88,forward,{subject} is commissioned by {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,A,P136,forward,{subject}'s genre is {object}.,5,2,reviewed before,0,0,0,0,0,0
+dev,A,P159,forward,{subject}'s headquarters location is {object}.,5,4,reviewed before,0,0,0,0,0,0
+dev,A,P1672,inverse,{subject} is this taxon is source of {object}.,5,4,changed in the review,0,0,0,0,0,0
+dev,A,P1582,forward,{subject}'s natural product of taxon is {object}.,5,2,changed in the review,0,0,0,0,0,0
+dev,A,P4132,forward,{subject}'s linguistic typology is {object}.,5,5,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P1924,inverse,{subject} is vaccine for {object}.,5,5,changed in the review,1,1,0,0,0,0
+dev,A,P2348,forward,{subject}'s time period is {object}.,4,4,reviewed before,0,0,0,0,0,0
+dev,A,P170,inverse,{subject}'s creator is {object}.,4,4,reviewed before,0,0,0,0,0,0
+dev,A,P770,inverse,{subject}'s cause of destruction is {object}.,4,0,changed in the review,0,0,0,0,0,0
+dev,A,P3179,inverse,{subject}'s territory overlaps is {object}.,4,3,changed in the review,0,0,0,0,0,0
+dev,A,P2789,inverse,{subject} is connects with {object}.,4,4,changed in the review,0,0,0,0,0,0
+dev,A,P501,inverse,{subject}'s enclave within is {object}.,4,3,changed in the review,0,0,0,0,0,0
+dev,A,P1071,inverse,{subject}'s location of creation is {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P6885,forward,{subject}'s historical region is {object}.,4,3,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P1830,forward,{subject} is owner of {object}.,4,0,reviewed before,0,0,0,0,0,0
+dev,A,P8225,forward,{subject} is is metaclass for {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P452,inverse,{subject}'s industry is {object}.,4,3,changed in the review,0,0,0,0,0,0
+dev,A,P3719,forward,{subject} is regulated by {object}.,4,4,changed in the review,0,0,0,0,0,0
+dev,A,P5004,inverse,{subject} is in opposition to {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,A,P6886,inverse,{subject}'s writing language is {object}.,4,3,changed in the review,0,0,0,0,0,0
+dev,A,P1535,forward,{subject} is used by {object}.,4,4,changed in the review,1,1,0,0,0,0
+dev,A,P1478,inverse,{subject}'s has immediate cause is {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,A,P4733,forward,{subject}'s produced sound is {object}.,4,4,not reviewed,0,0,0,0,0,0
+dev,A,P135,inverse,{subject}'s movement is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,A,P1536,inverse,{subject} is immediate cause of {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P137,inverse,{subject}'s operator is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P469,inverse,{subject}'s lake on watercourse is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,A,P201,forward,{subject}'s lake outflow is {object}.,3,3,not reviewed,1,1,0,0,0,0
+dev,A,P4614,forward,{subject}'s drainage basin is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P910,inverse,{subject}'s topic's main category is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P103,forward,{subject}'s native language is {object}.,3,0,reviewed before,0,0,0,0,0,0
+dev,A,P9714,inverse,{subject}'s taxon range is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,A,P5389,inverse,{subject} is permanent resident of {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,A,P7153,inverse,{subject}'s significant place is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P8138,forward,{subject}'s located in the statistical territorial entity is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P3113,forward,{subject}'s does not have part is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,A,P2541,forward,{subject}'s operating area is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P703,inverse,{subject}'s found in taxon is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P2079,forward,{subject}'s fabrication method is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P462,forward,{subject}'s color is {object}.,3,3,not reviewed,1,1,0,0,0,0
+dev,A,P1479,inverse,{subject}'s has contributing factor is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,A,P3975,forward,{subject}'s secretary general is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P2360,forward,{subject}'s intended public is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P121,forward,{subject}'s item operated is {object}.,3,0,not reviewed,0,0,1,0,0,0
+dev,A,P364,inverse,{subject}'s original language of film or TV show is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,A,P780,inverse,{subject}'s symptoms and signs is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P5132,inverse,{subject} is suggests the existence of {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P11738,forward,"{subject} is handled, mitigated, or managed by {object}.",3,3,not reviewed,0,0,0,0,0,0
+dev,A,P5642,inverse,{subject}'s risk factor is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P4777,forward,{subject}'s has boundary is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P1557,forward,{subject} is manifestation of {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P2849,inverse,{subject} is produced by {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,A,P2286,forward,{subject}'s arterial supply is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,A,P2289,forward,{subject}'s venous drainage is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,A,P3094,forward,{subject} is develops from {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,A,P53,inverse,{subject}'s family is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P8324,inverse,{subject}'s funder is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P66,inverse,{subject}'s ancestral home is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P2541,inverse,{subject}'s operating area is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P201,inverse,{subject}'s lake outflow is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,A,P469,forward,{subject}'s lake on watercourse is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,A,P6193,inverse,{subject} is ratified by {object}.,2,1,not reviewed,0,0,1,1,14,0
+dev,A,P237,forward,{subject}'s coat of arms is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P417,forward,{subject}'s patron saint is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P1382,forward,{subject} is partially coincident with {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,A,P1049,forward,{subject} is worshipped by {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P629,inverse,{subject} is edition or translation of {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P747,forward,{subject}'s has edition or translation is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P1343,inverse,{subject}'s described by source is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P50,forward,{subject}'s author is {object}.,2,1,reviewed before,0,0,0,0,0,0
+dev,A,P1346,inverse,{subject}'s winner is {object}.,2,2,reviewed before,0,0,0,0,0,0
+dev,A,P166,forward,{subject}'s award received is {object}.,2,2,reviewed before,0,0,0,0,0,0
+dev,A,P1416,inverse,{subject}'s affiliation is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P488,forward,{subject}'s chairperson is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P1406,forward,{subject}'s script directionality is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P4969,inverse,{subject}'s derivative work is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P927,forward,{subject}'s anatomical location is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,A,P189,forward,{subject}'s location of discovery is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P9059,forward,{subject}'s subdivision of this unit is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P2152,inverse,{subject}'s antiparticle is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P2152,forward,{subject}'s antiparticle is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,A,P11279,inverse,{subject} is is a number of {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P2789,forward,{subject} is connects with {object}.,2,2,not reviewed,1,1,0,0,0,0
+dev,A,P3190,inverse,{subject}'s innervates is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P3189,forward,{subject} is innervated by {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P3190,forward,{subject}'s innervates is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P180,forward,{subject}'s depicts is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P129,forward,{subject} is physically interacts with {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,A,P3349,forward,{subject}'s designed to carry is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,A,P1142,forward,{subject}'s political ideology is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,A,P4552,forward,{subject}'s mountain range is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P4777,inverse,{subject}'s has boundary is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P885,inverse,{subject}'s origin of the watercourse is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P177,inverse,{subject}'s crosses is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P1268,inverse,{subject}'s represents is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P8047,inverse,{subject}'s country of registry is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P3461,forward,{subject} is designated as terrorist by {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P3403,inverse,{subject} is coextensive with {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P163,forward,{subject}'s flag is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P501,forward,{subject}'s enclave within is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P126,inverse,{subject} is maintained by {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P859,inverse,{subject}'s sponsor is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P7959,forward,{subject}'s historic county is {object}.,1,0,reviewed before,1,0,0,0,0,35
+dev,A,P1454,forward,{subject}'s legal form is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P2596,forward,{subject}'s culture is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P915,inverse,{subject}'s filming location is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P1419,forward,{subject}'s shape is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P84,forward,{subject}'s architect is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P7937,forward,{subject}'s form of creative work is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,A,P1441,inverse,{subject}'s present in work is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P5136,inverse,{subject}'s less than is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P2849,forward,{subject} is produced by {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P4622,forward,{subject}'s trophy awarded is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P641,forward,{subject}'s sport is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,A,P122,inverse,{subject}'s basic form of government is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P466,inverse,{subject}'s occupant is {object}.,1,0,reviewed before,0,0,0,0,0,0
+dev,A,P547,inverse,{subject}'s commemorates is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P1537,inverse,{subject} is contributing factor of {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P1995,inverse,{subject}'s health specialty is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P199,inverse,{subject}'s business division is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P6106,forward,{subject} is uses capitalization for {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P3969,forward,{subject}'s signed form is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P1479,forward,{subject}'s has contributing factor is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P636,inverse,{subject}'s route of administration is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P1299,forward,{subject} is depicted by {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P59,forward,{subject}'s constellation is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P8111,inverse,{subject}'s recommended unit of measurement is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P9059,inverse,{subject}'s subdivision of this unit is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P111,forward,{subject}'s measured physical quantity is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P4934,inverse,{subject} is calculated from {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P5135,inverse,{subject}'s greater than is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P523,forward,{subject}'s temporal range start is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P2839,forward,{subject}'s gait is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P4330,inverse,{subject}'s contains is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P689,inverse,{subject}'s afflicts is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P703,forward,{subject}'s found in taxon is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P121,inverse,{subject}'s item operated is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,A,P873,forward,{subject}'s phase point is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P1880,forward,{subject}'s measurement scale is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,A,P1537,forward,{subject} is contributing factor of {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P17,inverse,{subject}'s country is {object}.,2292,1401,changed in the review,44,28,25,15,465,554
+dev,B,P279,inverse,{subject} is subclass of {object}.,1246,228,changed in the review,15,3,18,5,158,405
+dev,B,P361,inverse,{subject} is part of {object}.,795,770,reviewed before,15,15,7,5,164,0
+dev,B,P31,forward,{subject} is instance of {object}.,765,747,reviewed before,21,21,6,6,142,0
+dev,B,P17,forward,{subject}'s country is {object}.,686,201,reviewed before,9,6,4,0,0,88
+dev,B,P527,forward,{subject}'s has part(s) is {object}.,680,648,changed in the review,10,10,15,13,448,0
+dev,B,P1001,inverse,{subject}'s applies to jurisdiction is {object}.,440,396,changed in the review,13,12,3,2,38,35
+dev,B,P131,inverse,{subject}'s located in the administrative territorial entity is {object}.,399,80,reviewed before,7,1,3,0,0,222
+dev,B,P527,inverse,{subject}'s has part(s) is {object}.,385,349,reviewed before,3,3,0,0,0,0
+dev,B,P37,inverse,{subject}'s official language is {object}.,346,91,changed in the review,1,1,9,3,109,0
+dev,B,P27,inverse,{subject}'s country of citizenship is {object}.,338,143,changed in the review,0,0,14,4,130,0
+dev,B,P279,forward,{subject} is subclass of {object}.,334,136,reviewed before,0,0,4,0,0,0
+dev,B,P530,inverse,{subject}'s diplomatic relation is {object}.,326,9,changed in the review,1,1,10,0,0,0
+dev,B,P530,forward,{subject}'s diplomatic relation is {object}.,323,9,changed in the review,0,0,5,0,0,0
+dev,B,P47,inverse,{subject} is shares border with {object}.,315,184,changed in the review,8,7,7,2,75,35
+dev,B,P47,forward,{subject} is shares border with {object}.,313,185,changed in the review,9,9,3,0,0,0
+dev,B,P1889,inverse,{subject} is different from {object}.,274,24,reviewed before,2,1,10,1,36,35
+dev,B,P2936,inverse,{subject}'s language used is {object}.,271,189,changed in the review,11,8,2,2,58,109
+dev,B,P1889,forward,{subject} is different from {object}.,248,20,reviewed before,1,0,10,0,0,38
+dev,B,P361,forward,{subject} is part of {object}.,248,228,reviewed before,3,3,1,1,35,0
+dev,B,P2936,forward,{subject}'s language used is {object}.,240,212,changed in the review,6,5,1,1,14,35
+dev,B,P276,inverse,{subject}'s location is {object}.,234,179,changed in the review,3,1,5,4,142,74
+dev,B,P150,forward,{subject}'s contains the administrative territorial entity is {object}.,223,16,changed in the review,3,0,2,0,0,111
+dev,B,P463,forward,{subject} is member of {object}.,207,197,reviewed before,8,7,1,1,35,36
+dev,B,P37,forward,{subject}'s official language is {object}.,166,80,changed in the review,0,0,4,3,93,0
+dev,B,P36,forward,{subject}'s capital is {object}.,165,124,changed in the review,0,0,2,0,0,0
+dev,B,P1376,inverse,{subject} is capital of {object}.,165,125,changed in the review,4,3,1,1,23,36
+dev,B,P1269,inverse,{subject} is facet of {object}.,164,149,changed in the review,2,2,0,0,0,0
+dev,B,P206,inverse,{subject}'s located in or next to body of water is {object}.,161,68,changed in the review,3,1,3,3,109,57
+dev,B,P31,inverse,{subject} is instance of {object}.,158,146,changed in the review,5,4,2,1,35,32
+dev,B,P140,inverse,{subject}'s religion or worldview is {object}.,151,105,changed in the review,1,1,1,0,0,0
+dev,B,P131,forward,{subject}'s located in the administrative territorial entity is {object}.,150,77,reviewed before,1,1,0,0,0,0
+dev,B,P30,inverse,{subject}'s continent is {object}.,138,122,changed in the review,2,2,0,0,0,0
+dev,B,P138,inverse,{subject} is named after {object}.,137,30,reviewed before,0,0,4,0,0,0
+dev,B,P30,forward,{subject}'s continent is {object}.,130,96,changed in the review,2,1,1,0,0,35
+dev,B,P2579,inverse,{subject} is studied by {object}.,126,112,changed in the review,6,6,0,0,0,0
+dev,B,P36,inverse,{subject}'s capital is {object}.,118,47,changed in the review,4,4,0,0,0,0
+dev,B,P122,forward,{subject}'s basic form of government is {object}.,114,97,changed in the review,3,3,0,0,0,0
+dev,B,P1376,forward,{subject} is capital of {object}.,112,43,changed in the review,3,2,3,0,0,35
+dev,B,P205,forward,{subject}'s basin country is {object}.,107,59,changed in the review,1,1,1,1,36,0
+dev,B,P1365,forward,{subject}'s replaces is {object}.,106,16,changed in the review,2,0,3,1,38,49
+dev,B,P172,forward,{subject}'s ethnic group is {object}.,104,43,reviewed before,0,0,1,0,0,0
+dev,B,P1552,forward,{subject}'s has quality is {object}.,101,91,"reviewed now, kept",2,2,1,1,35,0
+dev,B,P38,forward,{subject}'s currency is {object}.,99,98,changed in the review,2,2,0,0,0,0
+dev,B,P403,inverse,{subject}'s mouth of the watercourse is {object}.,93,1,changed in the review,2,0,0,0,0,73
+dev,B,P1366,inverse,{subject} is replaced by {object}.,92,14,changed in the review,1,0,1,0,0,35
+dev,B,P366,inverse,{subject}'s has use is {object}.,91,73,changed in the review,3,3,2,2,68,0
+dev,B,P495,inverse,{subject}'s country of origin is {object}.,91,31,changed in the review,0,0,3,1,28,0
+dev,B,P35,forward,{subject}'s head of state is {object}.,87,80,changed in the review,0,0,4,3,109,0
+dev,B,P2341,inverse,{subject} is indigenous to {object}.,86,45,changed in the review,0,0,4,1,23,0
+dev,B,P463,inverse,{subject} is member of {object}.,85,79,changed in the review,8,8,1,1,38,0
+dev,B,P138,forward,{subject} is named after {object}.,84,31,reviewed before,0,0,2,0,0,0
+dev,B,P2578,forward,{subject} is is the study of {object}.,81,75,changed in the review,1,1,1,1,35,0
+dev,B,P155,forward,{subject}'s follows is {object}.,79,19,reviewed before,0,0,0,0,0,0
+dev,B,P6,forward,{subject}'s head of government is {object}.,78,73,changed in the review,0,0,4,3,111,0
+dev,B,P828,forward,{subject}'s has cause is {object}.,77,57,changed in the review,2,2,1,1,35,0
+dev,B,P206,forward,{subject}'s located in or next to body of water is {object}.,77,67,changed in the review,4,4,0,0,0,0
+dev,B,P710,inverse,{subject}'s participant is {object}.,75,56,reviewed before,3,3,0,0,0,0
+dev,B,P2341,forward,{subject} is indigenous to {object}.,75,11,changed in the review,0,0,2,0,0,0
+dev,B,P205,inverse,{subject}'s basin country is {object}.,74,28,changed in the review,1,0,1,1,35,38
+dev,B,P1542,inverse,{subject}'s has effect is {object}.,73,59,changed in the review,0,0,1,0,0,0
+dev,B,P974,forward,{subject}'s tributary is {object}.,73,70,changed in the review,1,1,0,0,0,0
+dev,B,P366,forward,{subject}'s has use is {object}.,72,65,changed in the review,2,1,1,1,32,35
+dev,B,P194,forward,{subject}'s legislative body is {object}.,71,61,changed in the review,1,1,0,0,0,0
+dev,B,P3095,forward,{subject} is practiced by {object}.,70,63,changed in the review,1,1,0,0,0,0
+dev,B,P793,forward,{subject}'s significant event is {object}.,70,67,reviewed before,0,0,0,0,0,0
+dev,B,P156,inverse,{subject} is followed by {object}.,69,13,reviewed before,1,0,1,0,0,38
+dev,B,P150,inverse,{subject}'s contains the administrative territorial entity is {object}.,68,25,reviewed before,0,0,1,0,0,0
+dev,B,P407,inverse,{subject}'s language of work or name is {object}.,66,35,changed in the review,1,1,1,0,0,0
+dev,B,P641,inverse,{subject}'s sport is {object}.,63,55,changed in the review,1,1,0,0,0,0
+dev,B,P607,inverse,{subject}'s conflict is {object}.,62,61,changed in the review,1,1,1,1,32,0
+dev,B,P159,inverse,{subject}'s headquarters location is {object}.,62,41,changed in the review,1,1,3,2,70,0
+dev,B,P1269,forward,{subject} is facet of {object}.,57,41,"reviewed now, kept",2,1,1,0,0,32
+dev,B,P706,forward,{subject}'s located in/on physical feature is {object}.,56,49,changed in the review,1,1,0,0,0,0
+dev,B,P276,forward,{subject}'s location is {object}.,56,40,reviewed before,0,0,0,0,0,0
+dev,B,P1313,forward,{subject}'s office held by head of government is {object}.,55,53,changed in the review,0,0,3,2,73,0
+dev,B,P780,forward,{subject}'s symptoms and signs is {object}.,55,54,changed in the review,3,3,0,0,0,0
+dev,B,P1906,forward,{subject}'s office held by head of state is {object}.,54,52,changed in the review,0,0,2,2,73,0
+dev,B,P112,forward,{subject} is founded by {object}.,54,19,"reviewed now, kept",0,0,1,0,0,0
+dev,B,P78,forward,{subject}'s top-level Internet domain is {object}.,53,6,"reviewed now, kept",2,0,0,0,0,73
+dev,B,P421,forward,{subject}'s located in time zone is {object}.,53,51,"reviewed now, kept",3,3,0,0,0,0
+dev,B,P3842,inverse,{subject}'s located in the present-day administrative territorial entity is {object}.,51,9,changed in the review,0,0,2,0,0,0
+dev,B,P156,forward,{subject} is followed by {object}.,50,30,reviewed before,1,0,2,1,38,32
+dev,B,P5869,inverse,{subject}'s model item is {object}.,49,1,reviewed before,0,0,1,0,0,0
+dev,B,P2579,forward,{subject} is studied by {object}.,48,45,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P85,forward,{subject}'s anthem is {object}.,48,48,changed in the review,1,1,0,0,0,0
+dev,B,P457,forward,{subject}'s foundational text is {object}.,48,29,changed in the review,1,1,0,0,0,0
+dev,B,P136,inverse,{subject}'s genre is {object}.,47,34,changed in the review,0,0,0,0,0,0
+dev,B,P397,forward,{subject}'s parent astronomical body is {object}.,46,22,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P2670,forward,{subject}'s has part(s) of the class is {object}.,45,36,changed in the review,1,1,2,1,32,0
+dev,B,P398,inverse,{subject}'s child astronomical body is {object}.,45,11,"reviewed now, kept",1,0,0,0,0,23
+dev,B,P1365,inverse,{subject}'s replaces is {object}.,43,15,changed in the review,0,0,0,0,0,0
+dev,B,P1344,inverse,{subject} is participant in {object}.,43,43,changed in the review,0,0,0,0,0,0
+dev,B,P1542,forward,{subject}'s has effect is {object}.,41,33,changed in the review,0,0,2,2,69,0
+dev,B,P1622,forward,{subject}'s driving side is {object}.,41,41,"reviewed now, kept",3,3,0,0,0,0
+dev,B,P407,forward,{subject}'s language of work or name is {object}.,40,12,reviewed before,0,0,0,0,0,0
+dev,B,P282,forward,{subject}'s writing system is {object}.,39,24,changed in the review,2,2,0,0,0,0
+dev,B,P2578,inverse,{subject} is is the study of {object}.,38,33,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P186,inverse,{subject}'s made from material is {object}.,38,26,changed in the review,2,2,0,0,0,0
+dev,B,P425,inverse,{subject}'s field of this occupation is {object}.,37,17,"reviewed now, kept",2,1,2,2,75,35
+dev,B,P140,forward,{subject}'s religion or worldview is {object}.,36,27,reviewed before,2,1,0,0,0,36
+dev,B,P710,forward,{subject}'s participant is {object}.,36,36,reviewed before,0,0,1,1,35,0
+dev,B,P460,inverse,{subject} is said to be the same as {object}.,36,4,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P397,inverse,{subject}'s parent astronomical body is {object}.,36,8,changed in the review,0,0,0,0,0,0
+dev,B,P61,forward,{subject}'s discoverer or inventor is {object}.,35,24,changed in the review,0,0,1,0,0,0
+dev,B,P101,inverse,{subject}'s field of work is {object}.,35,23,changed in the review,1,0,0,0,0,35
+dev,B,P112,inverse,{subject} is founded by {object}.,33,17,reviewed before,1,0,0,0,0,38
+dev,B,P171,inverse,{subject}'s parent taxon is {object}.,33,1,changed in the review,0,0,1,0,0,0
+dev,B,P3075,forward,{subject}'s official religion is {object}.,32,9,changed in the review,0,0,0,0,0,0
+dev,B,P828,inverse,{subject}'s has cause is {object}.,32,25,changed in the review,0,0,0,0,0,0
+dev,B,P186,forward,{subject}'s made from material is {object}.,32,25,changed in the review,0,0,0,0,0,0
+dev,B,P460,forward,{subject} is said to be the same as {object}.,32,2,changed in the review,2,0,1,0,0,66
+dev,B,P4913,inverse,{subject} is dialect of {object}.,32,17,"reviewed now, kept",0,0,3,2,29,0
+dev,B,P706,inverse,{subject}'s located in/on physical feature is {object}.,31,25,changed in the review,0,0,0,0,0,0
+dev,B,P1366,forward,{subject} is replaced by {object}.,31,18,reviewed before,0,0,1,0,0,0
+dev,B,P1049,inverse,{subject} is worshipped by {object}.,30,14,changed in the review,1,1,0,0,0,0
+dev,B,P398,forward,{subject}'s child astronomical body is {object}.,30,0,changed in the review,0,0,0,0,0,0
+dev,B,P155,inverse,{subject}'s follows is {object}.,29,13,reviewed before,3,3,0,0,0,0
+dev,B,P282,inverse,{subject}'s writing system is {object}.,29,21,changed in the review,1,1,0,0,0,0
+dev,B,P2348,inverse,{subject}'s time period is {object}.,28,25,changed in the review,1,1,0,0,0,0
+dev,B,P461,inverse,{subject} is opposite of {object}.,27,4,changed in the review,0,0,1,0,0,0
+dev,B,P19,inverse,{subject}'s place of birth is {object}.,27,2,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P793,inverse,{subject}'s significant event is {object}.,27,5,changed in the review,0,0,0,0,0,0
+dev,B,P144,inverse,{subject} is based on {object}.,27,13,changed in the review,0,0,1,1,35,0
+dev,B,P2184,forward,{subject}'s history of topic is {object}.,26,15,changed in the review,1,0,0,0,0,38
+dev,B,P921,inverse,{subject}'s main subject is {object}.,26,10,reviewed before,1,1,1,0,0,0
+dev,B,P2283,inverse,{subject}'s uses is {object}.,26,25,changed in the review,1,1,0,0,0,0
+dev,B,P461,forward,{subject} is opposite of {object}.,24,2,changed in the review,0,0,1,0,0,0
+dev,B,P9241,forward,{subject}'s demographics of topic is {object}.,24,15,changed in the review,1,1,1,1,36,0
+dev,B,P1552,inverse,{subject}'s has quality is {object}.,24,20,changed in the review,0,0,0,0,0,0
+dev,B,P1018,forward,{subject}'s language regulatory body is {object}.,24,1,"reviewed now, kept",1,0,0,0,0,36
+dev,B,P1589,inverse,{subject}'s lowest point is {object}.,23,0,"reviewed now, kept",0,0,2,0,0,0
+dev,B,P1589,forward,{subject}'s lowest point is {object}.,23,1,"reviewed now, kept",0,0,1,0,0,0
+dev,B,P376,inverse,{subject}'s located on astronomical body is {object}.,23,16,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P1535,inverse,{subject} is used by {object}.,22,18,changed in the review,0,0,0,0,0,0
+dev,B,P2283,forward,{subject}'s uses is {object}.,22,21,changed in the review,0,0,0,0,0,0
+dev,B,P749,inverse,{subject}'s parent organization is {object}.,22,1,changed in the review,0,0,0,0,0,0
+dev,B,P3842,forward,{subject}'s located in the present-day administrative territorial entity is {object}.,21,1,changed in the review,0,0,0,0,0,0
+dev,B,P8744,forward,{subject}'s economy of topic is {object}.,21,5,changed in the review,0,0,0,0,0,0
+dev,B,P1056,inverse,{subject}'s product or material produced is {object}.,21,16,changed in the review,0,0,1,1,35,0
+dev,B,P208,forward,{subject}'s executive body is {object}.,21,9,changed in the review,0,0,0,0,0,0
+dev,B,P2650,inverse,{subject} is interested in {object}.,21,11,changed in the review,0,0,0,0,0,0
+dev,B,P103,inverse,{subject}'s native language is {object}.,21,3,changed in the review,0,0,1,0,0,0
+dev,B,P1412,inverse,"{subject}'s languages spoken, written or signed is {object}.",21,17,changed in the review,0,0,1,0,0,0
+dev,B,P2596,inverse,{subject}'s culture is {object}.,20,10,changed in the review,0,0,0,0,0,0
+dev,B,P92,forward,{subject}'s main regulatory text is {object}.,20,6,changed in the review,0,0,1,0,0,0
+dev,B,P5658,forward,{subject}'s railway traffic side is {object}.,20,0,"reviewed now, kept",0,0,1,0,0,0
+dev,B,P1336,inverse,{subject} is territory claimed by {object}.,20,4,changed in the review,0,0,0,0,0,0
+dev,B,P5869,forward,{subject}'s model item is {object}.,20,1,changed in the review,0,0,1,0,0,0
+dev,B,P1557,inverse,{subject} is manifestation of {object}.,20,20,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P937,inverse,{subject}'s work location is {object}.,19,2,changed in the review,0,0,0,0,0,0
+dev,B,P2670,inverse,{subject}'s has part(s) of the class is {object}.,19,10,changed in the review,0,0,0,0,0,0
+dev,B,P1546,forward,{subject}'s motto is {object}.,18,18,changed in the review,0,0,0,0,0,0
+dev,B,P5642,forward,{subject}'s risk factor is {object}.,18,17,changed in the review,1,1,1,1,28,0
+dev,B,P945,inverse,{subject}'s allegiance is {object}.,17,13,changed in the review,0,0,0,0,0,0
+dev,B,P885,forward,{subject}'s origin of the watercourse is {object}.,17,9,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P931,inverse,{subject}'s place served by transport hub is {object}.,16,12,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P144,forward,{subject} is based on {object}.,16,14,"reviewed now, kept",1,1,0,0,0,0
+dev,B,P2176,forward,{subject}'s drug or therapy used for treatment is {object}.,16,13,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P2389,inverse,{subject}'s organization directed by the office or position is {object}.,15,14,changed in the review,0,0,0,0,0,0
+dev,B,P2388,forward,{subject}'s office held by head of the organization is {object}.,15,14,changed in the review,0,0,0,0,0,0
+dev,B,P210,forward,{subject}'s party chief representative is {object}.,15,1,changed in the review,0,0,1,0,0,0
+dev,B,P740,inverse,{subject}'s location of formation is {object}.,15,3,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P7937,inverse,{subject}'s form of creative work is {object}.,15,10,changed in the review,0,0,0,0,0,0
+dev,B,P674,forward,{subject}'s characters is {object}.,15,13,"reviewed now, kept",0,0,1,1,35,0
+dev,B,P355,forward,{subject}'s has subsidiary is {object}.,15,0,changed in the review,0,0,0,0,0,0
+dev,B,P1995,forward,{subject}'s health specialty is {object}.,15,12,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P111,inverse,{subject}'s measured physical quantity is {object}.,15,10,changed in the review,1,1,0,0,0,0
+dev,B,P495,forward,{subject}'s country of origin is {object}.,14,8,reviewed before,0,0,1,0,0,0
+dev,B,P1344,forward,{subject} is participant in {object}.,14,13,reviewed before,1,0,1,1,32,35
+dev,B,P200,forward,{subject}'s inflows is {object}.,14,14,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P4552,inverse,{subject}'s mountain range is {object}.,13,10,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P610,forward,{subject}'s highest point is {object}.,13,9,changed in the review,0,0,0,0,0,0
+dev,B,P737,forward,{subject} is influenced by {object}.,13,6,reviewed before,0,0,0,0,0,0
+dev,B,P1672,forward,{subject} is this taxon is source of {object}.,13,13,changed in the review,0,0,0,0,0,0
+dev,B,P105,forward,{subject}'s taxon rank is {object}.,13,12,reviewed before,2,2,0,0,0,0
+dev,B,P740,forward,{subject}'s location of formation is {object}.,12,9,reviewed before,1,1,0,0,0,0
+dev,B,P20,inverse,{subject}'s place of death is {object}.,12,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P403,forward,{subject}'s mouth of the watercourse is {object}.,12,12,reviewed before,2,2,0,0,0,0
+dev,B,P800,inverse,{subject}'s notable work is {object}.,12,2,reviewed before,0,0,0,0,0,0
+dev,B,P1605,forward,{subject}'s has natural reservoir is {object}.,12,0,"reviewed now, kept",0,0,1,0,0,0
+dev,B,P171,forward,{subject}'s parent taxon is {object}.,12,11,reviewed before,0,0,0,0,0,0
+dev,B,P2633,forward,{subject}'s geography of topic is {object}.,11,5,changed in the review,1,1,0,0,0,0
+dev,B,P797,forward,{subject}'s authority is {object}.,11,11,changed in the review,0,0,0,0,0,0
+dev,B,P1582,inverse,{subject}'s natural product of taxon is {object}.,11,10,changed in the review,0,0,0,0,0,0
+dev,B,P9700,inverse,{subject} is delta of {object}.,10,7,"reviewed now, kept",1,0,0,0,0,28
+dev,B,P3075,inverse,{subject}'s official religion is {object}.,10,2,changed in the review,0,0,3,1,28,0
+dev,B,P2989,forward,{subject}'s has grammatical case is {object}.,10,6,"reviewed now, kept",1,1,0,0,0,0
+dev,B,P2175,inverse,{subject}'s medical condition treated is {object}.,10,8,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P200,inverse,{subject}'s inflows is {object}.,9,8,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P119,inverse,{subject}'s place of burial is {object}.,9,2,changed in the review,0,0,0,0,0,0
+dev,B,P664,forward,{subject}'s organizer is {object}.,9,9,changed in the review,0,0,0,0,0,0
+dev,B,P2925,inverse,{subject}'s domain of saint or deity is {object}.,9,4,changed in the review,0,0,0,0,0,0
+dev,B,P840,inverse,{subject}'s narrative location is {object}.,8,6,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P1336,forward,{subject} is territory claimed by {object}.,8,4,changed in the review,0,0,1,0,0,0
+dev,B,P1444,inverse,{subject}'s destination point is {object}.,8,3,changed in the review,1,0,0,0,0,35
+dev,B,P291,inverse,{subject}'s place of publication is {object}.,8,1,changed in the review,0,0,0,0,0,0
+dev,B,P190,inverse,{subject}'s twinned administrative body is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,B,P190,forward,{subject}'s twinned administrative body is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,B,P924,forward,{subject}'s possible treatment is {object}.,8,7,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P923,forward,{subject}'s medical examination is {object}.,8,7,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P8111,forward,{subject}'s recommended unit of measurement is {object}.,8,1,changed in the review,0,0,0,0,0,0
+dev,B,P1891,inverse,{subject}'s signatory is {object}.,7,4,reviewed before,0,0,1,0,0,0
+dev,B,P2408,inverse,{subject}'s set in period is {object}.,7,6,changed in the review,0,0,0,0,0,0
+dev,B,P551,inverse,{subject}'s residence is {object}.,7,4,changed in the review,0,0,1,1,35,0
+dev,B,P457,inverse,{subject}'s foundational text is {object}.,7,1,changed in the review,0,0,1,0,0,0
+dev,B,P3095,inverse,{subject} is practiced by {object}.,7,6,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P8225,inverse,{subject} is is metaclass for {object}.,7,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P618,inverse,{subject}'s source of energy is {object}.,7,6,changed in the review,0,0,0,0,0,0
+dev,B,P1478,forward,{subject}'s has immediate cause is {object}.,6,3,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P209,forward,{subject}'s highest judicial authority is {object}.,6,1,changed in the review,0,0,0,0,0,0
+dev,B,P807,forward,{subject} is separated from {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P500,inverse,{subject} is exclave of {object}.,6,3,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P2238,forward,{subject}'s official symbol is {object}.,6,2,changed in the review,0,0,1,0,0,0
+dev,B,P737,inverse,{subject} is influenced by {object}.,6,0,reviewed before,0,0,0,0,0,0
+dev,B,P1343,forward,{subject}'s described by source is {object}.,6,5,changed in the review,0,0,0,0,0,0
+dev,B,P5109,forward,{subject}'s has grammatical gender is {object}.,6,3,changed in the review,0,0,0,0,0,0
+dev,B,P3103,forward,{subject}'s has tense is {object}.,6,3,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P1060,inverse,{subject}'s disease transmission process is {object}.,6,4,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P180,inverse,{subject}'s depicts is {object}.,6,5,reviewed before,0,0,0,0,0,0
+dev,B,P129,inverse,{subject} is physically interacts with {object}.,6,2,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P517,forward,{subject}'s interaction is {object}.,6,3,"reviewed now, kept",1,0,0,0,0,28
+dev,B,P170,forward,{subject}'s creator is {object}.,6,5,reviewed before,0,0,0,0,0,0
+dev,B,P927,inverse,{subject}'s anatomical location is {object}.,6,4,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P1534,inverse,{subject}'s end cause is {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P618,forward,{subject}'s source of energy is {object}.,6,5,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P3712,forward,{subject}'s objective of project or action is {object}.,6,5,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P127,inverse,{subject} is owned by {object}.,5,1,reviewed before,0,0,1,0,0,0
+dev,B,P807,inverse,{subject} is separated from {object}.,5,1,changed in the review,0,0,0,0,0,0
+dev,B,P832,forward,{subject}'s public holiday is {object}.,5,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P108,inverse,{subject}'s employer is {object}.,5,5,changed in the review,0,0,0,0,0,0
+dev,B,P1532,inverse,{subject}'s country for sport is {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,B,P3461,inverse,{subject} is designated as terrorist by {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,B,P1382,inverse,{subject} is partially coincident with {object}.,5,1,changed in the review,0,0,0,0,0,0
+dev,B,P1056,forward,{subject}'s product or material produced is {object}.,5,5,changed in the review,0,0,0,0,0,0
+dev,B,P88,forward,{subject} is commissioned by {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,B,P136,forward,{subject}'s genre is {object}.,5,2,reviewed before,0,0,0,0,0,0
+dev,B,P159,forward,{subject}'s headquarters location is {object}.,5,4,reviewed before,0,0,0,0,0,0
+dev,B,P1672,inverse,{subject} is this taxon is source of {object}.,5,4,changed in the review,0,0,0,0,0,0
+dev,B,P1582,forward,{subject}'s natural product of taxon is {object}.,5,4,changed in the review,0,0,0,0,0,0
+dev,B,P4132,forward,{subject}'s linguistic typology is {object}.,5,5,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P1924,inverse,{subject} is vaccine for {object}.,5,5,changed in the review,1,1,0,0,0,0
+dev,B,P2348,forward,{subject}'s time period is {object}.,4,4,reviewed before,0,0,0,0,0,0
+dev,B,P170,inverse,{subject}'s creator is {object}.,4,4,reviewed before,0,0,0,0,0,0
+dev,B,P770,inverse,{subject}'s cause of destruction is {object}.,4,0,changed in the review,0,0,0,0,0,0
+dev,B,P3179,inverse,{subject}'s territory overlaps is {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,B,P2789,inverse,{subject} is connects with {object}.,4,4,changed in the review,0,0,0,0,0,0
+dev,B,P501,inverse,{subject}'s enclave within is {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,B,P1071,inverse,{subject}'s location of creation is {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P6885,forward,{subject}'s historical region is {object}.,4,3,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P1830,forward,{subject} is owner of {object}.,4,0,reviewed before,0,0,0,0,0,0
+dev,B,P8225,forward,{subject} is is metaclass for {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P452,inverse,{subject}'s industry is {object}.,4,3,changed in the review,0,0,0,0,0,0
+dev,B,P3719,forward,{subject} is regulated by {object}.,4,4,changed in the review,0,0,0,0,0,0
+dev,B,P5004,inverse,{subject} is in opposition to {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,B,P6886,inverse,{subject}'s writing language is {object}.,4,3,changed in the review,0,0,0,0,0,0
+dev,B,P1535,forward,{subject} is used by {object}.,4,4,changed in the review,1,1,0,0,0,0
+dev,B,P1478,inverse,{subject}'s has immediate cause is {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,B,P4733,forward,{subject}'s produced sound is {object}.,4,4,not reviewed,0,0,0,0,0,0
+dev,B,P135,inverse,{subject}'s movement is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,B,P1536,inverse,{subject} is immediate cause of {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P137,inverse,{subject}'s operator is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P469,inverse,{subject}'s lake on watercourse is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,B,P201,forward,{subject}'s lake outflow is {object}.,3,3,not reviewed,1,1,0,0,0,0
+dev,B,P4614,forward,{subject}'s drainage basin is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P910,inverse,{subject}'s topic's main category is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P103,forward,{subject}'s native language is {object}.,3,0,reviewed before,0,0,0,0,0,0
+dev,B,P9714,inverse,{subject}'s taxon range is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,B,P5389,inverse,{subject} is permanent resident of {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,B,P7153,inverse,{subject}'s significant place is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P8138,forward,{subject}'s located in the statistical territorial entity is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P3113,forward,{subject}'s does not have part is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,B,P2541,forward,{subject}'s operating area is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P703,inverse,{subject}'s found in taxon is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P2079,forward,{subject}'s fabrication method is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P462,forward,{subject}'s color is {object}.,3,3,not reviewed,1,1,0,0,0,0
+dev,B,P1479,inverse,{subject}'s has contributing factor is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,B,P3975,forward,{subject}'s secretary general is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P2360,forward,{subject}'s intended public is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P121,forward,{subject}'s item operated is {object}.,3,0,not reviewed,0,0,1,0,0,0
+dev,B,P364,inverse,{subject}'s original language of film or TV show is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,B,P780,inverse,{subject}'s symptoms and signs is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P5132,inverse,{subject} is suggests the existence of {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P11738,forward,"{subject} is handled, mitigated, or managed by {object}.",3,3,not reviewed,0,0,0,0,0,0
+dev,B,P5642,inverse,{subject}'s risk factor is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P4777,forward,{subject}'s has boundary is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P1557,forward,{subject} is manifestation of {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P2849,inverse,{subject} is produced by {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,B,P2286,forward,{subject}'s arterial supply is {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,B,P2289,forward,{subject}'s venous drainage is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,B,P3094,forward,{subject} is develops from {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,B,P53,inverse,{subject}'s family is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P8324,inverse,{subject}'s funder is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P66,inverse,{subject}'s ancestral home is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P2541,inverse,{subject}'s operating area is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P201,inverse,{subject}'s lake outflow is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,B,P469,forward,{subject}'s lake on watercourse is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,B,P6193,inverse,{subject} is ratified by {object}.,2,1,not reviewed,0,0,1,1,14,0
+dev,B,P237,forward,{subject}'s coat of arms is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P417,forward,{subject}'s patron saint is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P1382,forward,{subject} is partially coincident with {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,B,P1049,forward,{subject} is worshipped by {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P629,inverse,{subject} is edition or translation of {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P747,forward,{subject}'s has edition or translation is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P1343,inverse,{subject}'s described by source is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P50,forward,{subject}'s author is {object}.,2,1,reviewed before,0,0,0,0,0,0
+dev,B,P1346,inverse,{subject}'s winner is {object}.,2,2,reviewed before,0,0,0,0,0,0
+dev,B,P166,forward,{subject}'s award received is {object}.,2,2,reviewed before,0,0,0,0,0,0
+dev,B,P1416,inverse,{subject}'s affiliation is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P488,forward,{subject}'s chairperson is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P1406,forward,{subject}'s script directionality is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P4969,inverse,{subject}'s derivative work is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P927,forward,{subject}'s anatomical location is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,B,P189,forward,{subject}'s location of discovery is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P9059,forward,{subject}'s subdivision of this unit is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P2152,inverse,{subject}'s antiparticle is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P2152,forward,{subject}'s antiparticle is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,B,P11279,inverse,{subject} is is a number of {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P2789,forward,{subject} is connects with {object}.,2,2,not reviewed,1,1,0,0,0,0
+dev,B,P3190,inverse,{subject}'s innervates is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P3189,forward,{subject} is innervated by {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P3190,forward,{subject}'s innervates is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P180,forward,{subject}'s depicts is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P129,forward,{subject} is physically interacts with {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,B,P3349,forward,{subject}'s designed to carry is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,B,P1142,forward,{subject}'s political ideology is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,B,P4552,forward,{subject}'s mountain range is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P4777,inverse,{subject}'s has boundary is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P885,inverse,{subject}'s origin of the watercourse is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P177,inverse,{subject}'s crosses is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P1268,inverse,{subject}'s represents is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P8047,inverse,{subject}'s country of registry is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P3461,forward,{subject} is designated as terrorist by {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P3403,inverse,{subject} is coextensive with {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P163,forward,{subject}'s flag is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P501,forward,{subject}'s enclave within is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P126,inverse,{subject} is maintained by {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P859,inverse,{subject}'s sponsor is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P7959,forward,{subject}'s historic county is {object}.,1,0,reviewed before,1,0,0,0,0,35
+dev,B,P1454,forward,{subject}'s legal form is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P2596,forward,{subject}'s culture is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P915,inverse,{subject}'s filming location is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P1419,forward,{subject}'s shape is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P84,forward,{subject}'s architect is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P7937,forward,{subject}'s form of creative work is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,B,P1441,inverse,{subject}'s present in work is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P5136,inverse,{subject}'s less than is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P2849,forward,{subject} is produced by {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P4622,forward,{subject}'s trophy awarded is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P641,forward,{subject}'s sport is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,B,P122,inverse,{subject}'s basic form of government is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P466,inverse,{subject}'s occupant is {object}.,1,0,reviewed before,0,0,0,0,0,0
+dev,B,P547,inverse,{subject}'s commemorates is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P1537,inverse,{subject} is contributing factor of {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P1995,inverse,{subject}'s health specialty is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P199,inverse,{subject}'s business division is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P6106,forward,{subject} is uses capitalization for {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P3969,forward,{subject}'s signed form is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P1479,forward,{subject}'s has contributing factor is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P636,inverse,{subject}'s route of administration is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P1299,forward,{subject} is depicted by {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P59,forward,{subject}'s constellation is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P8111,inverse,{subject}'s recommended unit of measurement is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P9059,inverse,{subject}'s subdivision of this unit is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P111,forward,{subject}'s measured physical quantity is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P4934,inverse,{subject} is calculated from {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P5135,inverse,{subject}'s greater than is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P523,forward,{subject}'s temporal range start is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P2839,forward,{subject}'s gait is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P4330,inverse,{subject}'s contains is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P689,inverse,{subject}'s afflicts is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P703,forward,{subject}'s found in taxon is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P121,inverse,{subject}'s item operated is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,B,P873,forward,{subject}'s phase point is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P1880,forward,{subject}'s measurement scale is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,B,P1537,forward,{subject} is contributing factor of {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P17,inverse,{subject}'s country is {object}.,2292,273,changed in the review,44,3,25,1,38,1406
+dev,C,P279,inverse,{subject} is subclass of {object}.,1246,2,changed in the review,15,0,18,0,0,503
+dev,C,P361,inverse,{subject} is part of {object}.,795,677,reviewed before,15,15,7,4,147,0
+dev,C,P31,forward,{subject} is instance of {object}.,765,599,reviewed before,21,17,6,3,78,125
+dev,C,P17,forward,{subject}'s country is {object}.,686,83,reviewed before,9,2,4,0,0,229
+dev,C,P527,forward,{subject}'s has part(s) is {object}.,680,573,changed in the review,10,10,15,11,378,0
+dev,C,P1001,inverse,{subject}'s applies to jurisdiction is {object}.,440,31,changed in the review,13,1,3,0,0,436
+dev,C,P131,inverse,{subject}'s located in the administrative territorial entity is {object}.,399,128,reviewed before,7,3,3,1,35,147
+dev,C,P527,inverse,{subject}'s has part(s) is {object}.,385,210,reviewed before,3,0,0,0,0,112
+dev,C,P37,inverse,{subject}'s official language is {object}.,346,48,changed in the review,1,1,9,0,0,0
+dev,C,P27,inverse,{subject}'s country of citizenship is {object}.,338,2,changed in the review,0,0,14,0,0,0
+dev,C,P279,forward,{subject} is subclass of {object}.,334,15,reviewed before,0,0,4,0,0,0
+dev,C,P530,inverse,{subject}'s diplomatic relation is {object}.,326,8,changed in the review,1,1,10,0,0,0
+dev,C,P530,forward,{subject}'s diplomatic relation is {object}.,323,8,changed in the review,0,0,5,0,0,0
+dev,C,P47,inverse,{subject} is shares border with {object}.,315,186,changed in the review,8,7,7,1,38,35
+dev,C,P47,forward,{subject} is shares border with {object}.,313,188,changed in the review,9,9,3,0,0,0
+dev,C,P1889,inverse,{subject} is different from {object}.,274,36,reviewed before,2,1,10,1,35,35
+dev,C,P2936,inverse,{subject}'s language used is {object}.,271,192,changed in the review,11,10,2,1,35,36
+dev,C,P1889,forward,{subject} is different from {object}.,248,33,reviewed before,1,1,10,0,0,0
+dev,C,P361,forward,{subject} is part of {object}.,248,171,reviewed before,3,2,1,1,35,36
+dev,C,P2936,forward,{subject}'s language used is {object}.,240,121,changed in the review,6,5,1,0,0,35
+dev,C,P276,inverse,{subject}'s location is {object}.,234,109,changed in the review,3,1,5,1,32,74
+dev,C,P150,forward,{subject}'s contains the administrative territorial entity is {object}.,223,51,changed in the review,3,1,2,0,0,73
+dev,C,P463,forward,{subject} is member of {object}.,207,176,reviewed before,8,7,1,0,0,36
+dev,C,P37,forward,{subject}'s official language is {object}.,166,53,changed in the review,0,0,4,0,0,0
+dev,C,P36,forward,{subject}'s capital is {object}.,165,92,changed in the review,0,0,2,0,0,0
+dev,C,P1376,inverse,{subject} is capital of {object}.,165,80,changed in the review,4,3,1,0,0,36
+dev,C,P1269,inverse,{subject} is facet of {object}.,164,27,changed in the review,2,1,0,0,0,36
+dev,C,P206,inverse,{subject}'s located in or next to body of water is {object}.,161,17,changed in the review,3,0,3,0,0,85
+dev,C,P31,inverse,{subject} is instance of {object}.,158,140,changed in the review,5,4,2,2,69,32
+dev,C,P140,inverse,{subject}'s religion or worldview is {object}.,151,35,changed in the review,1,0,1,0,0,35
+dev,C,P131,forward,{subject}'s located in the administrative territorial entity is {object}.,150,47,reviewed before,1,1,0,0,0,0
+dev,C,P30,inverse,{subject}'s continent is {object}.,138,120,changed in the review,2,2,0,0,0,0
+dev,C,P138,inverse,{subject} is named after {object}.,137,5,reviewed before,0,0,4,0,0,0
+dev,C,P30,forward,{subject}'s continent is {object}.,130,99,changed in the review,2,1,1,0,0,35
+dev,C,P2579,inverse,{subject} is studied by {object}.,126,100,changed in the review,6,4,0,0,0,75
+dev,C,P36,inverse,{subject}'s capital is {object}.,118,24,changed in the review,4,3,0,0,0,38
+dev,C,P122,forward,{subject}'s basic form of government is {object}.,114,17,changed in the review,3,1,0,0,0,57
+dev,C,P1376,forward,{subject} is capital of {object}.,112,15,changed in the review,3,0,3,0,0,107
+dev,C,P205,forward,{subject}'s basin country is {object}.,107,28,changed in the review,1,1,1,0,0,0
+dev,C,P1365,forward,{subject}'s replaces is {object}.,106,8,changed in the review,2,0,3,0,0,49
+dev,C,P172,forward,{subject}'s ethnic group is {object}.,104,0,reviewed before,0,0,1,0,0,0
+dev,C,P1552,forward,{subject}'s has quality is {object}.,101,55,"reviewed now, kept",2,2,1,0,0,0
+dev,C,P38,forward,{subject}'s currency is {object}.,99,85,changed in the review,2,2,0,0,0,0
+dev,C,P403,inverse,{subject}'s mouth of the watercourse is {object}.,93,1,changed in the review,2,0,0,0,0,73
+dev,C,P1366,inverse,{subject} is replaced by {object}.,92,6,changed in the review,1,0,1,0,0,35
+dev,C,P366,inverse,{subject}'s has use is {object}.,91,6,changed in the review,3,0,2,0,0,104
+dev,C,P495,inverse,{subject}'s country of origin is {object}.,91,5,changed in the review,0,0,3,0,0,0
+dev,C,P35,forward,{subject}'s head of state is {object}.,87,7,changed in the review,0,0,4,0,0,0
+dev,C,P2341,inverse,{subject} is indigenous to {object}.,86,6,changed in the review,0,0,4,0,0,0
+dev,C,P463,inverse,{subject} is member of {object}.,85,74,changed in the review,8,8,1,1,38,0
+dev,C,P138,forward,{subject} is named after {object}.,84,11,reviewed before,0,0,2,0,0,0
+dev,C,P2578,forward,{subject} is is the study of {object}.,81,54,changed in the review,1,0,1,1,35,35
+dev,C,P155,forward,{subject}'s follows is {object}.,79,24,reviewed before,0,0,0,0,0,0
+dev,C,P6,forward,{subject}'s head of government is {object}.,78,3,changed in the review,0,0,4,0,0,0
+dev,C,P828,forward,{subject}'s has cause is {object}.,77,25,changed in the review,2,2,1,0,0,0
+dev,C,P206,forward,{subject}'s located in or next to body of water is {object}.,77,49,changed in the review,4,3,0,0,0,38
+dev,C,P710,inverse,{subject}'s participant is {object}.,75,33,reviewed before,3,3,0,0,0,0
+dev,C,P2341,forward,{subject} is indigenous to {object}.,75,5,changed in the review,0,0,2,0,0,0
+dev,C,P205,inverse,{subject}'s basin country is {object}.,74,1,changed in the review,1,0,1,0,0,38
+dev,C,P1542,inverse,{subject}'s has effect is {object}.,73,18,changed in the review,0,0,1,0,0,0
+dev,C,P974,forward,{subject}'s tributary is {object}.,73,64,changed in the review,1,1,0,0,0,0
+dev,C,P366,forward,{subject}'s has use is {object}.,72,56,changed in the review,2,2,1,1,32,0
+dev,C,P194,forward,{subject}'s legislative body is {object}.,71,43,changed in the review,1,1,0,0,0,0
+dev,C,P3095,forward,{subject} is practiced by {object}.,70,32,changed in the review,1,0,0,0,0,28
+dev,C,P793,forward,{subject}'s significant event is {object}.,70,1,reviewed before,0,0,0,0,0,0
+dev,C,P156,inverse,{subject} is followed by {object}.,69,13,reviewed before,1,1,1,1,35,0
+dev,C,P150,inverse,{subject}'s contains the administrative territorial entity is {object}.,68,6,reviewed before,0,0,1,0,0,0
+dev,C,P407,inverse,{subject}'s language of work or name is {object}.,66,15,changed in the review,1,0,1,0,0,35
+dev,C,P641,inverse,{subject}'s sport is {object}.,63,19,changed in the review,1,0,0,0,0,32
+dev,C,P607,inverse,{subject}'s conflict is {object}.,62,59,changed in the review,1,1,1,1,32,0
+dev,C,P159,inverse,{subject}'s headquarters location is {object}.,62,32,changed in the review,1,1,3,0,0,0
+dev,C,P1269,forward,{subject} is facet of {object}.,57,6,"reviewed now, kept",2,1,1,0,0,32
+dev,C,P706,forward,{subject}'s located in/on physical feature is {object}.,56,39,changed in the review,1,0,0,0,0,38
+dev,C,P276,forward,{subject}'s location is {object}.,56,19,reviewed before,0,0,0,0,0,0
+dev,C,P1313,forward,{subject}'s office held by head of government is {object}.,55,4,changed in the review,0,0,3,0,0,0
+dev,C,P780,forward,{subject}'s symptoms and signs is {object}.,55,42,changed in the review,3,3,0,0,0,0
+dev,C,P1906,forward,{subject}'s office held by head of state is {object}.,54,6,changed in the review,0,0,2,0,0,0
+dev,C,P112,forward,{subject} is founded by {object}.,54,8,"reviewed now, kept",0,0,1,0,0,0
+dev,C,P78,forward,{subject}'s top-level Internet domain is {object}.,53,33,"reviewed now, kept",2,1,0,0,0,36
+dev,C,P421,forward,{subject}'s located in time zone is {object}.,53,28,"reviewed now, kept",3,0,0,0,0,79
+dev,C,P3842,inverse,{subject}'s located in the present-day administrative territorial entity is {object}.,51,21,changed in the review,0,0,2,1,35,0
+dev,C,P156,forward,{subject} is followed by {object}.,50,11,reviewed before,1,0,2,0,0,32
+dev,C,P5869,inverse,{subject}'s model item is {object}.,49,0,reviewed before,0,0,1,0,0,0
+dev,C,P2579,forward,{subject} is studied by {object}.,48,31,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P85,forward,{subject}'s anthem is {object}.,48,29,changed in the review,1,0,0,0,0,14
+dev,C,P457,forward,{subject}'s foundational text is {object}.,48,7,changed in the review,1,0,0,0,0,35
+dev,C,P136,inverse,{subject}'s genre is {object}.,47,26,changed in the review,0,0,0,0,0,0
+dev,C,P397,forward,{subject}'s parent astronomical body is {object}.,46,7,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P2670,forward,{subject}'s has part(s) of the class is {object}.,45,23,changed in the review,1,1,2,0,0,0
+dev,C,P398,inverse,{subject}'s child astronomical body is {object}.,45,0,"reviewed now, kept",1,0,0,0,0,23
+dev,C,P1365,inverse,{subject}'s replaces is {object}.,43,3,changed in the review,0,0,0,0,0,0
+dev,C,P1344,inverse,{subject} is participant in {object}.,43,41,changed in the review,0,0,0,0,0,0
+dev,C,P1542,forward,{subject}'s has effect is {object}.,41,5,changed in the review,0,0,2,0,0,0
+dev,C,P1622,forward,{subject}'s driving side is {object}.,41,40,"reviewed now, kept",3,3,0,0,0,0
+dev,C,P407,forward,{subject}'s language of work or name is {object}.,40,7,reviewed before,0,0,0,0,0,0
+dev,C,P282,forward,{subject}'s writing system is {object}.,39,14,changed in the review,2,1,0,0,0,28
+dev,C,P2578,inverse,{subject} is is the study of {object}.,38,23,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P186,inverse,{subject}'s made from material is {object}.,38,33,changed in the review,2,2,0,0,0,0
+dev,C,P425,inverse,{subject}'s field of this occupation is {object}.,37,22,"reviewed now, kept",2,2,2,1,38,0
+dev,C,P140,forward,{subject}'s religion or worldview is {object}.,36,0,reviewed before,2,0,0,0,0,68
+dev,C,P710,forward,{subject}'s participant is {object}.,36,36,reviewed before,0,0,1,1,35,0
+dev,C,P460,inverse,{subject} is said to be the same as {object}.,36,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P397,inverse,{subject}'s parent astronomical body is {object}.,36,17,changed in the review,0,0,0,0,0,0
+dev,C,P61,forward,{subject}'s discoverer or inventor is {object}.,35,5,changed in the review,0,0,1,0,0,0
+dev,C,P101,inverse,{subject}'s field of work is {object}.,35,3,changed in the review,1,0,0,0,0,35
+dev,C,P112,inverse,{subject} is founded by {object}.,33,2,reviewed before,1,0,0,0,0,38
+dev,C,P171,inverse,{subject}'s parent taxon is {object}.,33,1,changed in the review,0,0,1,0,0,0
+dev,C,P3075,forward,{subject}'s official religion is {object}.,32,6,changed in the review,0,0,0,0,0,0
+dev,C,P828,inverse,{subject}'s has cause is {object}.,32,7,changed in the review,0,0,0,0,0,0
+dev,C,P186,forward,{subject}'s made from material is {object}.,32,18,changed in the review,0,0,0,0,0,0
+dev,C,P460,forward,{subject} is said to be the same as {object}.,32,0,changed in the review,2,0,1,0,0,66
+dev,C,P4913,inverse,{subject} is dialect of {object}.,32,1,"reviewed now, kept",0,0,3,0,0,0
+dev,C,P706,inverse,{subject}'s located in/on physical feature is {object}.,31,14,changed in the review,0,0,0,0,0,0
+dev,C,P1366,forward,{subject} is replaced by {object}.,31,1,reviewed before,0,0,1,0,0,0
+dev,C,P1049,inverse,{subject} is worshipped by {object}.,30,10,changed in the review,1,0,0,0,0,35
+dev,C,P398,forward,{subject}'s child astronomical body is {object}.,30,0,changed in the review,0,0,0,0,0,0
+dev,C,P155,inverse,{subject}'s follows is {object}.,29,7,reviewed before,3,3,0,0,0,0
+dev,C,P282,inverse,{subject}'s writing system is {object}.,29,22,changed in the review,1,1,0,0,0,0
+dev,C,P2348,inverse,{subject}'s time period is {object}.,28,15,changed in the review,1,1,0,0,0,0
+dev,C,P461,inverse,{subject} is opposite of {object}.,27,2,changed in the review,0,0,1,0,0,0
+dev,C,P19,inverse,{subject}'s place of birth is {object}.,27,2,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P793,inverse,{subject}'s significant event is {object}.,27,7,changed in the review,0,0,0,0,0,0
+dev,C,P144,inverse,{subject} is based on {object}.,27,11,changed in the review,0,0,1,0,0,0
+dev,C,P2184,forward,{subject}'s history of topic is {object}.,26,3,changed in the review,1,0,0,0,0,38
+dev,C,P921,inverse,{subject}'s main subject is {object}.,26,2,reviewed before,1,0,1,0,0,35
+dev,C,P2283,inverse,{subject}'s uses is {object}.,26,18,changed in the review,1,1,0,0,0,0
+dev,C,P461,forward,{subject} is opposite of {object}.,24,1,changed in the review,0,0,1,0,0,0
+dev,C,P9241,forward,{subject}'s demographics of topic is {object}.,24,3,changed in the review,1,0,1,0,0,36
+dev,C,P1552,inverse,{subject}'s has quality is {object}.,24,3,changed in the review,0,0,0,0,0,0
+dev,C,P1018,forward,{subject}'s language regulatory body is {object}.,24,0,"reviewed now, kept",1,0,0,0,0,36
+dev,C,P1589,inverse,{subject}'s lowest point is {object}.,23,0,"reviewed now, kept",0,0,2,0,0,0
+dev,C,P1589,forward,{subject}'s lowest point is {object}.,23,0,"reviewed now, kept",0,0,1,0,0,0
+dev,C,P376,inverse,{subject}'s located on astronomical body is {object}.,23,16,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P1535,inverse,{subject} is used by {object}.,22,16,changed in the review,0,0,0,0,0,0
+dev,C,P2283,forward,{subject}'s uses is {object}.,22,20,changed in the review,0,0,0,0,0,0
+dev,C,P749,inverse,{subject}'s parent organization is {object}.,22,1,changed in the review,0,0,0,0,0,0
+dev,C,P3842,forward,{subject}'s located in the present-day administrative territorial entity is {object}.,21,1,changed in the review,0,0,0,0,0,0
+dev,C,P8744,forward,{subject}'s economy of topic is {object}.,21,2,changed in the review,0,0,0,0,0,0
+dev,C,P1056,inverse,{subject}'s product or material produced is {object}.,21,3,changed in the review,0,0,1,0,0,0
+dev,C,P208,forward,{subject}'s executive body is {object}.,21,0,changed in the review,0,0,0,0,0,0
+dev,C,P2650,inverse,{subject} is interested in {object}.,21,2,changed in the review,0,0,0,0,0,0
+dev,C,P103,inverse,{subject}'s native language is {object}.,21,0,changed in the review,0,0,1,0,0,0
+dev,C,P1412,inverse,"{subject}'s languages spoken, written or signed is {object}.",21,9,changed in the review,0,0,1,0,0,0
+dev,C,P2596,inverse,{subject}'s culture is {object}.,20,8,changed in the review,0,0,0,0,0,0
+dev,C,P92,forward,{subject}'s main regulatory text is {object}.,20,6,changed in the review,0,0,1,0,0,0
+dev,C,P5658,forward,{subject}'s railway traffic side is {object}.,20,0,"reviewed now, kept",0,0,1,0,0,0
+dev,C,P1336,inverse,{subject} is territory claimed by {object}.,20,2,changed in the review,0,0,0,0,0,0
+dev,C,P5869,forward,{subject}'s model item is {object}.,20,0,changed in the review,0,0,1,0,0,0
+dev,C,P1557,inverse,{subject} is manifestation of {object}.,20,8,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P937,inverse,{subject}'s work location is {object}.,19,2,changed in the review,0,0,0,0,0,0
+dev,C,P2670,inverse,{subject}'s has part(s) of the class is {object}.,19,5,changed in the review,0,0,0,0,0,0
+dev,C,P1546,forward,{subject}'s motto is {object}.,18,17,changed in the review,0,0,0,0,0,0
+dev,C,P5642,forward,{subject}'s risk factor is {object}.,18,15,changed in the review,1,1,1,0,0,0
+dev,C,P945,inverse,{subject}'s allegiance is {object}.,17,0,changed in the review,0,0,0,0,0,0
+dev,C,P885,forward,{subject}'s origin of the watercourse is {object}.,17,5,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P931,inverse,{subject}'s place served by transport hub is {object}.,16,9,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P144,forward,{subject} is based on {object}.,16,5,"reviewed now, kept",1,0,0,0,0,28
+dev,C,P2176,forward,{subject}'s drug or therapy used for treatment is {object}.,16,10,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P2389,inverse,{subject}'s organization directed by the office or position is {object}.,15,4,changed in the review,0,0,0,0,0,0
+dev,C,P2388,forward,{subject}'s office held by head of the organization is {object}.,15,12,changed in the review,0,0,0,0,0,0
+dev,C,P210,forward,{subject}'s party chief representative is {object}.,15,0,changed in the review,0,0,1,0,0,0
+dev,C,P740,inverse,{subject}'s location of formation is {object}.,15,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P7937,inverse,{subject}'s form of creative work is {object}.,15,7,changed in the review,0,0,0,0,0,0
+dev,C,P674,forward,{subject}'s characters is {object}.,15,8,"reviewed now, kept",0,0,1,0,0,0
+dev,C,P355,forward,{subject}'s has subsidiary is {object}.,15,0,changed in the review,0,0,0,0,0,0
+dev,C,P1995,forward,{subject}'s health specialty is {object}.,15,4,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P111,inverse,{subject}'s measured physical quantity is {object}.,15,2,changed in the review,1,0,0,0,0,36
+dev,C,P495,forward,{subject}'s country of origin is {object}.,14,2,reviewed before,0,0,1,0,0,0
+dev,C,P1344,forward,{subject} is participant in {object}.,14,0,reviewed before,1,0,1,0,0,35
+dev,C,P200,forward,{subject}'s inflows is {object}.,14,11,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P4552,inverse,{subject}'s mountain range is {object}.,13,6,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P610,forward,{subject}'s highest point is {object}.,13,5,changed in the review,0,0,0,0,0,0
+dev,C,P737,forward,{subject} is influenced by {object}.,13,7,reviewed before,0,0,0,0,0,0
+dev,C,P1672,forward,{subject} is this taxon is source of {object}.,13,12,changed in the review,0,0,0,0,0,0
+dev,C,P105,forward,{subject}'s taxon rank is {object}.,13,12,reviewed before,2,2,0,0,0,0
+dev,C,P740,forward,{subject}'s location of formation is {object}.,12,4,reviewed before,1,0,0,0,0,35
+dev,C,P20,inverse,{subject}'s place of death is {object}.,12,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P403,forward,{subject}'s mouth of the watercourse is {object}.,12,5,reviewed before,2,2,0,0,0,0
+dev,C,P800,inverse,{subject}'s notable work is {object}.,12,0,reviewed before,0,0,0,0,0,0
+dev,C,P1605,forward,{subject}'s has natural reservoir is {object}.,12,0,"reviewed now, kept",0,0,1,0,0,0
+dev,C,P171,forward,{subject}'s parent taxon is {object}.,12,2,reviewed before,0,0,0,0,0,0
+dev,C,P2633,forward,{subject}'s geography of topic is {object}.,11,1,changed in the review,1,0,0,0,0,14
+dev,C,P797,forward,{subject}'s authority is {object}.,11,5,changed in the review,0,0,0,0,0,0
+dev,C,P1582,inverse,{subject}'s natural product of taxon is {object}.,11,5,changed in the review,0,0,0,0,0,0
+dev,C,P9700,inverse,{subject} is delta of {object}.,10,2,"reviewed now, kept",1,0,0,0,0,28
+dev,C,P3075,inverse,{subject}'s official religion is {object}.,10,0,changed in the review,0,0,3,0,0,0
+dev,C,P2989,forward,{subject}'s has grammatical case is {object}.,10,10,"reviewed now, kept",1,1,0,0,0,0
+dev,C,P2175,inverse,{subject}'s medical condition treated is {object}.,10,4,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P200,inverse,{subject}'s inflows is {object}.,9,1,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P119,inverse,{subject}'s place of burial is {object}.,9,2,changed in the review,0,0,0,0,0,0
+dev,C,P664,forward,{subject}'s organizer is {object}.,9,7,changed in the review,0,0,0,0,0,0
+dev,C,P2925,inverse,{subject}'s domain of saint or deity is {object}.,9,0,changed in the review,0,0,0,0,0,0
+dev,C,P840,inverse,{subject}'s narrative location is {object}.,8,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P1336,forward,{subject} is territory claimed by {object}.,8,1,changed in the review,0,0,1,0,0,0
+dev,C,P1444,inverse,{subject}'s destination point is {object}.,8,1,changed in the review,1,0,0,0,0,35
+dev,C,P291,inverse,{subject}'s place of publication is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,C,P190,inverse,{subject}'s twinned administrative body is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,C,P190,forward,{subject}'s twinned administrative body is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,C,P924,forward,{subject}'s possible treatment is {object}.,8,8,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P923,forward,{subject}'s medical examination is {object}.,8,7,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P8111,forward,{subject}'s recommended unit of measurement is {object}.,8,0,changed in the review,0,0,0,0,0,0
+dev,C,P1891,inverse,{subject}'s signatory is {object}.,7,1,reviewed before,0,0,1,0,0,0
+dev,C,P2408,inverse,{subject}'s set in period is {object}.,7,1,changed in the review,0,0,0,0,0,0
+dev,C,P551,inverse,{subject}'s residence is {object}.,7,0,changed in the review,0,0,1,0,0,0
+dev,C,P457,inverse,{subject}'s foundational text is {object}.,7,0,changed in the review,0,0,1,0,0,0
+dev,C,P3095,inverse,{subject} is practiced by {object}.,7,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P8225,inverse,{subject} is is metaclass for {object}.,7,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P618,inverse,{subject}'s source of energy is {object}.,7,1,changed in the review,0,0,0,0,0,0
+dev,C,P1478,forward,{subject}'s has immediate cause is {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P209,forward,{subject}'s highest judicial authority is {object}.,6,0,changed in the review,0,0,0,0,0,0
+dev,C,P807,forward,{subject} is separated from {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P500,inverse,{subject} is exclave of {object}.,6,2,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P2238,forward,{subject}'s official symbol is {object}.,6,0,changed in the review,0,0,1,0,0,0
+dev,C,P737,inverse,{subject} is influenced by {object}.,6,0,reviewed before,0,0,0,0,0,0
+dev,C,P1343,forward,{subject}'s described by source is {object}.,6,0,changed in the review,0,0,0,0,0,0
+dev,C,P5109,forward,{subject}'s has grammatical gender is {object}.,6,4,changed in the review,0,0,0,0,0,0
+dev,C,P3103,forward,{subject}'s has tense is {object}.,6,4,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P1060,inverse,{subject}'s disease transmission process is {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P180,inverse,{subject}'s depicts is {object}.,6,2,reviewed before,0,0,0,0,0,0
+dev,C,P129,inverse,{subject} is physically interacts with {object}.,6,2,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P517,forward,{subject}'s interaction is {object}.,6,0,"reviewed now, kept",1,0,0,0,0,28
+dev,C,P170,forward,{subject}'s creator is {object}.,6,0,reviewed before,0,0,0,0,0,0
+dev,C,P927,inverse,{subject}'s anatomical location is {object}.,6,4,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P1534,inverse,{subject}'s end cause is {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P618,forward,{subject}'s source of energy is {object}.,6,2,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P3712,forward,{subject}'s objective of project or action is {object}.,6,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P127,inverse,{subject} is owned by {object}.,5,1,reviewed before,0,0,1,0,0,0
+dev,C,P807,inverse,{subject} is separated from {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,C,P832,forward,{subject}'s public holiday is {object}.,5,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P108,inverse,{subject}'s employer is {object}.,5,1,changed in the review,0,0,0,0,0,0
+dev,C,P1532,inverse,{subject}'s country for sport is {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,C,P3461,inverse,{subject} is designated as terrorist by {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,C,P1382,inverse,{subject} is partially coincident with {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,C,P1056,forward,{subject}'s product or material produced is {object}.,5,4,changed in the review,0,0,0,0,0,0
+dev,C,P88,forward,{subject} is commissioned by {object}.,5,0,changed in the review,0,0,0,0,0,0
+dev,C,P136,forward,{subject}'s genre is {object}.,5,1,reviewed before,0,0,0,0,0,0
+dev,C,P159,forward,{subject}'s headquarters location is {object}.,5,2,reviewed before,0,0,0,0,0,0
+dev,C,P1672,inverse,{subject} is this taxon is source of {object}.,5,4,changed in the review,0,0,0,0,0,0
+dev,C,P1582,forward,{subject}'s natural product of taxon is {object}.,5,2,changed in the review,0,0,0,0,0,0
+dev,C,P4132,forward,{subject}'s linguistic typology is {object}.,5,4,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P1924,inverse,{subject} is vaccine for {object}.,5,5,changed in the review,1,1,0,0,0,0
+dev,C,P2348,forward,{subject}'s time period is {object}.,4,1,reviewed before,0,0,0,0,0,0
+dev,C,P170,inverse,{subject}'s creator is {object}.,4,2,reviewed before,0,0,0,0,0,0
+dev,C,P770,inverse,{subject}'s cause of destruction is {object}.,4,0,changed in the review,0,0,0,0,0,0
+dev,C,P3179,inverse,{subject}'s territory overlaps is {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,C,P2789,inverse,{subject} is connects with {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,C,P501,inverse,{subject}'s enclave within is {object}.,4,1,changed in the review,0,0,0,0,0,0
+dev,C,P1071,inverse,{subject}'s location of creation is {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P6885,forward,{subject}'s historical region is {object}.,4,1,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P1830,forward,{subject} is owner of {object}.,4,0,reviewed before,0,0,0,0,0,0
+dev,C,P8225,forward,{subject} is is metaclass for {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P452,inverse,{subject}'s industry is {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,C,P3719,forward,{subject} is regulated by {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,C,P5004,inverse,{subject} is in opposition to {object}.,4,2,changed in the review,0,0,0,0,0,0
+dev,C,P6886,inverse,{subject}'s writing language is {object}.,4,3,changed in the review,0,0,0,0,0,0
+dev,C,P1535,forward,{subject} is used by {object}.,4,2,changed in the review,1,1,0,0,0,0
+dev,C,P1478,inverse,{subject}'s has immediate cause is {object}.,4,0,"reviewed now, kept",0,0,0,0,0,0
+dev,C,P4733,forward,{subject}'s produced sound is {object}.,4,4,not reviewed,0,0,0,0,0,0
+dev,C,P135,inverse,{subject}'s movement is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P1536,inverse,{subject} is immediate cause of {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P137,inverse,{subject}'s operator is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P469,inverse,{subject}'s lake on watercourse is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P201,forward,{subject}'s lake outflow is {object}.,3,0,not reviewed,1,0,0,0,0,36
+dev,C,P4614,forward,{subject}'s drainage basin is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,C,P910,inverse,{subject}'s topic's main category is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P103,forward,{subject}'s native language is {object}.,3,0,reviewed before,0,0,0,0,0,0
+dev,C,P9714,inverse,{subject}'s taxon range is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P5389,inverse,{subject} is permanent resident of {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P7153,inverse,{subject}'s significant place is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P8138,forward,{subject}'s located in the statistical territorial entity is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,C,P3113,forward,{subject}'s does not have part is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P2541,forward,{subject}'s operating area is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,C,P703,inverse,{subject}'s found in taxon is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,C,P2079,forward,{subject}'s fabrication method is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,C,P462,forward,{subject}'s color is {object}.,3,3,not reviewed,1,1,0,0,0,0
+dev,C,P1479,inverse,{subject}'s has contributing factor is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P3975,forward,{subject}'s secretary general is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P2360,forward,{subject}'s intended public is {object}.,3,1,not reviewed,0,0,0,0,0,0
+dev,C,P121,forward,{subject}'s item operated is {object}.,3,0,not reviewed,0,0,1,0,0,0
+dev,C,P364,inverse,{subject}'s original language of film or TV show is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P780,inverse,{subject}'s symptoms and signs is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P5132,inverse,{subject} is suggests the existence of {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,C,P11738,forward,"{subject} is handled, mitigated, or managed by {object}.",3,2,not reviewed,0,0,0,0,0,0
+dev,C,P5642,inverse,{subject}'s risk factor is {object}.,3,3,not reviewed,0,0,0,0,0,0
+dev,C,P4777,forward,{subject}'s has boundary is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P1557,forward,{subject} is manifestation of {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P2849,inverse,{subject} is produced by {object}.,3,2,not reviewed,0,0,0,0,0,0
+dev,C,P2286,forward,{subject}'s arterial supply is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P2289,forward,{subject}'s venous drainage is {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P3094,forward,{subject} is develops from {object}.,3,0,not reviewed,0,0,0,0,0,0
+dev,C,P53,inverse,{subject}'s family is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P8324,inverse,{subject}'s funder is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P66,inverse,{subject}'s ancestral home is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P2541,inverse,{subject}'s operating area is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,C,P201,inverse,{subject}'s lake outflow is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P469,forward,{subject}'s lake on watercourse is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P6193,inverse,{subject} is ratified by {object}.,2,0,not reviewed,0,0,1,0,0,0
+dev,C,P237,forward,{subject}'s coat of arms is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P417,forward,{subject}'s patron saint is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P1382,forward,{subject} is partially coincident with {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P1049,forward,{subject} is worshipped by {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P629,inverse,{subject} is edition or translation of {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P747,forward,{subject}'s has edition or translation is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P1343,inverse,{subject}'s described by source is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P50,forward,{subject}'s author is {object}.,2,0,reviewed before,0,0,0,0,0,0
+dev,C,P1346,inverse,{subject}'s winner is {object}.,2,0,reviewed before,0,0,0,0,0,0
+dev,C,P166,forward,{subject}'s award received is {object}.,2,2,reviewed before,0,0,0,0,0,0
+dev,C,P1416,inverse,{subject}'s affiliation is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P488,forward,{subject}'s chairperson is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P1406,forward,{subject}'s script directionality is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P4969,inverse,{subject}'s derivative work is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P927,forward,{subject}'s anatomical location is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P189,forward,{subject}'s location of discovery is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P9059,forward,{subject}'s subdivision of this unit is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P2152,inverse,{subject}'s antiparticle is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P2152,forward,{subject}'s antiparticle is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P11279,inverse,{subject} is is a number of {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P2789,forward,{subject} is connects with {object}.,2,0,not reviewed,1,0,0,0,0,38
+dev,C,P3190,inverse,{subject}'s innervates is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P3189,forward,{subject} is innervated by {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P3190,forward,{subject}'s innervates is {object}.,2,0,not reviewed,0,0,0,0,0,0
+dev,C,P180,forward,{subject}'s depicts is {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,C,P129,forward,{subject} is physically interacts with {object}.,2,2,not reviewed,0,0,0,0,0,0
+dev,C,P3349,forward,{subject}'s designed to carry is {object}.,2,1,not reviewed,0,0,0,0,0,0
+dev,C,P1142,forward,{subject}'s political ideology is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,C,P4552,forward,{subject}'s mountain range is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P4777,inverse,{subject}'s has boundary is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P885,inverse,{subject}'s origin of the watercourse is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P177,inverse,{subject}'s crosses is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P1268,inverse,{subject}'s represents is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P8047,inverse,{subject}'s country of registry is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P3461,forward,{subject} is designated as terrorist by {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P3403,inverse,{subject} is coextensive with {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P163,forward,{subject}'s flag is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P501,forward,{subject}'s enclave within is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P126,inverse,{subject} is maintained by {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P859,inverse,{subject}'s sponsor is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P7959,forward,{subject}'s historic county is {object}.,1,0,reviewed before,1,0,0,0,0,35
+dev,C,P1454,forward,{subject}'s legal form is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P2596,forward,{subject}'s culture is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P915,inverse,{subject}'s filming location is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P1419,forward,{subject}'s shape is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P84,forward,{subject}'s architect is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P7937,forward,{subject}'s form of creative work is {object}.,1,1,reviewed before,0,0,0,0,0,0
+dev,C,P1441,inverse,{subject}'s present in work is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P5136,inverse,{subject}'s less than is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P2849,forward,{subject} is produced by {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P4622,forward,{subject}'s trophy awarded is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P641,forward,{subject}'s sport is {object}.,1,0,reviewed before,0,0,0,0,0,0
+dev,C,P122,inverse,{subject}'s basic form of government is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P466,inverse,{subject}'s occupant is {object}.,1,0,reviewed before,0,0,0,0,0,0
+dev,C,P547,inverse,{subject}'s commemorates is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P1537,inverse,{subject} is contributing factor of {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P1995,inverse,{subject}'s health specialty is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P199,inverse,{subject}'s business division is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P6106,forward,{subject} is uses capitalization for {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P3969,forward,{subject}'s signed form is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P1479,forward,{subject}'s has contributing factor is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P636,inverse,{subject}'s route of administration is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P1299,forward,{subject} is depicted by {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P59,forward,{subject}'s constellation is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P8111,inverse,{subject}'s recommended unit of measurement is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P9059,inverse,{subject}'s subdivision of this unit is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P111,forward,{subject}'s measured physical quantity is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P4934,inverse,{subject} is calculated from {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P5135,inverse,{subject}'s greater than is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P523,forward,{subject}'s temporal range start is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P2839,forward,{subject}'s gait is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P4330,inverse,{subject}'s contains is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P689,inverse,{subject}'s afflicts is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P703,forward,{subject}'s found in taxon is {object}.,1,1,not reviewed,0,0,0,0,0,0
+dev,C,P121,inverse,{subject}'s item operated is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P873,forward,{subject}'s phase point is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P1880,forward,{subject}'s measurement scale is {object}.,1,0,not reviewed,0,0,0,0,0,0
+dev,C,P1537,forward,{subject} is contributing factor of {object}.,1,0,not reviewed,0,0,0,0,0,0
