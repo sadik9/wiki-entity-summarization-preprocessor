@@ -1,0 +1,42 @@
+{
+  "gold_items": 1029,
+  "used": 1029,
+  "unsure_left_out": 0,
+  "not_labelled_yet": 0,
+  "without_instance": [],
+  "dev": 617,
+  "test": 412,
+  "final": false,
+  "precision_target": 0.9,
+  "min_recall": 0.5,
+  "setting": "reviewed/mean/none",
+  "settings": 32,
+  "not_reached": 32,
+  "past_tense_templates": 118,
+  "best_on_dev": {
+    "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "bank": "full-v2",
+    "templates": "reviewed_present",
+    "aggregation": "max",
+    "guard": "none",
+    "tau": 0.99625,
+    "reached": false,
+    "dev_precision": 0.7804,
+    "dev_recall": 0.6421,
+    "dev_f1": 0.7045
+  },
+  "primary": [
+    {
+      "model": "roberta",
+      "bank": "full-v2",
+      "tau": 0.8619,
+      "reached": false
+    },
+    {
+      "model": "deberta",
+      "bank": "full-v2",
+      "tau": 0.992085,
+      "reached": false
+    }
+  ]
+}

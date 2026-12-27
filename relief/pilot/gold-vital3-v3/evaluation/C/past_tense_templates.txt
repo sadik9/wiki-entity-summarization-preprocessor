@@ -1,0 +1,34 @@
+{object} caused the destruction of {subject}.
+{object} created {subject}.
+{object} established {subject}.
+{object} founded {subject}.
+{object} influenced {subject}.
+{object} involved {subject}.
+{object} led to the destruction of {subject}.
+{object} led to the termination of {subject}.
+{object} ratified {subject}.
+{object} served as the filming location for {subject}.
+{object} signed {subject}.
+{object} started {subject}.
+{object} was the cause of the end of {subject}.
+{object} was the entity that {subject} broke away from.
+{object} was the reason {subject} ended.
+{object} was the source from which {subject} separated.
+{subject} branched off from {object}.
+{subject} occurred during the period {object}.
+{subject} received the {object}.
+{subject} was authored by {object}.
+{subject} was awarded the {object}.
+{subject} was commissioned by {object}.
+{subject} was created by {object}.
+{subject} was designed by {object}.
+{subject} was discovered at {object}.
+{subject} was established by {object}.
+{subject} was found in {object}.
+{subject} was founded by separating from {object}.
+{subject} was founded by {object}.
+{subject} was immediately caused by {object}.
+{subject} was influenced by {object}.
+{subject} was made by {object}.
+{subject} was started by {object}.
+{subject} was written by {object}.
