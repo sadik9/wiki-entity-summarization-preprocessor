@@ -1,0 +1,70 @@
+{
+  "command": "evaluate",
+  "gold_items": 1029,
+  "used": 1029,
+  "unsure_left_out": 0,
+  "not_labelled_yet": 0,
+  "without_instance": [],
+  "dev": 617,
+  "test": 412,
+  "final": true,
+  "precision_target": 0.9,
+  "min_recall": 0.5,
+  "setting": "reviewed_present/mean/none",
+  "settings": 32,
+  "not_reached": 32,
+  "past_tense_templates": 118,
+  "best_on_dev": {
+    "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "bank": "full-v2",
+    "templates": "reviewed_present",
+    "aggregation": "mean",
+    "guard": "none",
+    "tau": 0.992155,
+    "reached": false,
+    "name": "deberta/full-v2/reviewed_present/mean/none",
+    "best_precision": 0.8418,
+    "auc": 0.7886,
+    "auc_same_relation": 0.6322,
+    "dev_precision": 0.832,
+    "dev_recall": 0.5244,
+    "dev_f1": 0.6433,
+    "test_precision": 0.8271,
+    "test_recall": 0.4912,
+    "test_f1": 0.6164,
+    "test_precision_ci95": [
+      0.7582,
+      0.8838
+    ],
+    "test_recall_ci95": [
+      0.4292,
+      0.5552
+    ],
+    "test_f1_ci95": [
+      0.5583,
+      0.6728
+    ]
+  },
+  "winner": {
+    "setting": "deberta/full-v2/reviewed_present/mean/none",
+    "tau": 0.992155,
+    "dev_precision": 0.832,
+    "dev_recall": 0.5244,
+    "reached": false
+  },
+  "primary": [
+    {
+      "model": "roberta",
+      "bank": "full-v2",
+      "tau": 0.855166,
+      "reached": false
+    },
+    {
+      "model": "deberta",
+      "bank": "full-v2",
+      "tau": 0.992155,
+      "reached": false
+    }
+  ],
+  "fixed_tau": []
+}

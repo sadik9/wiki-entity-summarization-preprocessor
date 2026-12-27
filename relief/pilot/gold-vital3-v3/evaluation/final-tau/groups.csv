@@ -1,0 +1,837 @@
+model,bank,tau_kind,tau,part,group,value,items,accepted,precision,recall,f1
+roberta,full-v1,fixed,0.63,all,evidence,infobox,380,206,0.6435,0.672,0.6574
+roberta,full-v1,fixed,0.63,all,evidence,prose,649,372,0.7252,0.7393,0.7322
+roberta,full-v1,fixed,0.63,all,mention,link,660,382,0.7379,0.7019,0.7195
+roberta,full-v1,fixed,0.63,all,mention,unlinked,369,196,0.6072,0.7677,0.6781
+roberta,full-v1,fixed,0.63,all,predicates,multi,642,353,0.6791,0.7188,0.6984
+roberta,full-v1,fixed,0.63,all,predicates,single,387,225,0.7358,0.7163,0.726
+roberta,full-v1,fixed,0.63,all,naming,relation,1029,578,0.6989,0.7179,0.7083
+roberta,full-v1,fixed,0.63,all,topic,Arts,25,8,0.7238,0.45,0.555
+roberta,full-v1,fixed,0.63,all,topic,Everyday life,21,10,0.8014,0.7215,0.7594
+roberta,full-v1,fixed,0.63,all,topic,Geography,521,303,0.7274,0.7318,0.7296
+roberta,full-v1,fixed,0.63,all,topic,"Health, medicine and disease",24,16,0.4114,0.8523,0.555
+roberta,full-v1,fixed,0.63,all,topic,History,115,59,0.5505,0.6631,0.6016
+roberta,full-v1,fixed,0.63,all,topic,Mathematics,10,5,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,topic,Philosophy and religion,41,24,0.8127,0.6723,0.7359
+roberta,full-v1,fixed,0.63,all,topic,Science,105,67,0.7163,0.7656,0.7401
+roberta,full-v1,fixed,0.63,all,topic,Society and social sciences,144,70,0.6639,0.6532,0.6585
+roberta,full-v1,fixed,0.63,all,topic,Technology,23,16,0.7043,0.8481,0.7695
+roberta,full-v1,fixed,0.63,all,infobox,no,190,99,0.7581,0.687,0.7208
+roberta,full-v1,fixed,0.63,all,infobox,yes,839,479,0.6862,0.7256,0.7054
+roberta,full-v1,fixed,0.63,all,edges,"1,000-9,999",214,118,0.7065,0.6961,0.7013
+roberta,full-v1,fixed,0.63,all,edges,"10,000-99,999",336,189,0.7468,0.7503,0.7485
+roberta,full-v1,fixed,0.63,all,edges,"< 1,000",238,133,0.6939,0.7438,0.718
+roberta,full-v1,fixed,0.63,all,edges,">= 100,000",241,138,0.633,0.6689,0.6505
+roberta,full-v1,fixed,0.63,all,relation,P1001 inverse: {subject}'s applies to jurisdiction is {object}.,21,20,0.8401,1.0,0.9131
+roberta,full-v1,fixed,0.63,all,relation,P101 inverse: {subject}'s field of work is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1018 forward: {subject}'s language regulatory body is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P103 inverse: {subject}'s native language is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P1049 inverse: {subject} is worshipped by {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P105 forward: {subject}'s taxon rank is {object}.,4,4,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1056 forward: {subject}'s product or material produced is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1056 inverse: {subject}'s product or material produced is {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P111 inverse: {subject}'s measured physical quantity is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P112 forward: {subject} is founded by {object}.,3,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P112 inverse: {subject} is founded by {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P121 forward: {subject}'s item operated is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P122 forward: {subject}'s basic form of government is {object}.,8,5,0.7901,1.0,0.8828
+roberta,full-v1,fixed,0.63,all,relation,P1269 forward: {subject} is facet of {object}.,6,3,1.0,0.6137,0.7606
+roberta,full-v1,fixed,0.63,all,relation,P1269 inverse: {subject} is facet of {object}.,6,6,0.924,1.0,0.9605
+roberta,full-v1,fixed,0.63,all,relation,P127 inverse: {subject} is owned by {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P131 forward: {subject}'s located in the administrative territorial entity is {object}.,3,2,1.0,0.6946,0.8198
+roberta,full-v1,fixed,0.63,all,relation,P131 inverse: {subject}'s located in the administrative territorial entity is {object}.,14,1,1.0,0.1131,0.2032
+roberta,full-v1,fixed,0.63,all,relation,P1313 forward: {subject}'s office held by head of government is {object}.,4,3,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P1336 forward: {subject} is territory claimed by {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P1344 forward: {subject} is participant in {object}.,3,2,0.542,0.5203,0.531
+roberta,full-v1,fixed,0.63,all,relation,P136 inverse: {subject}'s genre is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1365 forward: {subject}'s replaces is {object}.,6,2,0.0,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P1365 inverse: {subject}'s replaces is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1366 forward: {subject} is replaced by {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P1366 inverse: {subject} is replaced by {object}.,3,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P1376 forward: {subject} is capital of {object}.,9,1,1.0,0.3522,0.5209
+roberta,full-v1,fixed,0.63,all,relation,P1376 inverse: {subject} is capital of {object}.,11,7,1.0,0.7814,0.8773
+roberta,full-v1,fixed,0.63,all,relation,P138 forward: {subject} is named after {object}.,3,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P138 inverse: {subject} is named after {object}.,7,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P140 forward: {subject}'s religion or worldview is {object}.,3,2,0.5,0.4671,0.483
+roberta,full-v1,fixed,0.63,all,relation,P140 inverse: {subject}'s religion or worldview is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,"P1412 inverse: {subject}'s languages spoken, written or signed is {object}.",1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P144 forward: {subject} is based on {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P144 inverse: {subject} is based on {object}.,2,1,0.0,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P1444 inverse: {subject}'s destination point is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P150 forward: {subject}'s contains the administrative territorial entity is {object}.,8,1,1.0,0.2029,0.3374
+roberta,full-v1,fixed,0.63,all,relation,P150 inverse: {subject}'s contains the administrative territorial entity is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P1535 forward: {subject} is used by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1536 inverse: {subject} is immediate cause of {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P1542 forward: {subject}'s has effect is {object}.,3,3,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P1542 inverse: {subject}'s has effect is {object}.,5,5,0.2264,1.0,0.3692
+roberta,full-v1,fixed,0.63,all,relation,P1546 forward: {subject}'s motto is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P155 forward: {subject}'s follows is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P155 inverse: {subject}'s follows is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1552 forward: {subject}'s has quality is {object}.,5,5,0.7926,1.0,0.8843
+roberta,full-v1,fixed,0.63,all,relation,P156 forward: {subject} is followed by {object}.,3,1,0.0,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P156 inverse: {subject} is followed by {object}.,5,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P1582 inverse: {subject}'s natural product of taxon is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P1589 forward: {subject}'s lowest point is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P1589 inverse: {subject}'s lowest point is {object}.,3,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P159 inverse: {subject}'s headquarters location is {object}.,4,3,0.3515,1.0,0.5202
+roberta,full-v1,fixed,0.63,all,relation,P1605 forward: {subject}'s has natural reservoir is {object}.,2,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P1622 forward: {subject}'s driving side is {object}.,5,5,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1672 inverse: {subject} is this taxon is source of {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P17 forward: {subject}'s country is {object}.,24,10,0.7884,0.4676,0.587
+roberta,full-v1,fixed,0.63,all,relation,P17 inverse: {subject}'s country is {object}.,117,88,0.6713,0.7902,0.7259
+roberta,full-v1,fixed,0.63,all,relation,P171 forward: {subject}'s parent taxon is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P171 inverse: {subject}'s parent taxon is {object}.,2,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P172 forward: {subject}'s ethnic group is {object}.,4,1,1.0,0.4391,0.6103
+roberta,full-v1,fixed,0.63,all,relation,P180 forward: {subject}'s depicts is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P186 forward: {subject}'s made from material is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P186 inverse: {subject}'s made from material is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P1889 forward: {subject} is different from {object}.,18,1,0.0,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P1889 inverse: {subject} is different from {object}.,14,2,0.4671,0.4782,0.4726
+roberta,full-v1,fixed,0.63,all,relation,P1891 inverse: {subject}'s signatory is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P190 forward: {subject}'s twinned administrative body is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P1906 forward: {subject}'s office held by head of state is {object}.,2,2,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P1924 inverse: {subject} is vaccine for {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P194 forward: {subject}'s legislative body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P200 forward: {subject}'s inflows is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P201 forward: {subject}'s lake outflow is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P205 forward: {subject}'s basin country is {object}.,4,3,0.6618,1.0,0.7965
+roberta,full-v1,fixed,0.63,all,relation,P205 inverse: {subject}'s basin country is {object}.,4,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P206 forward: {subject}'s located in or next to body of water is {object}.,6,4,1.0,0.6518,0.7892
+roberta,full-v1,fixed,0.63,all,relation,P206 inverse: {subject}'s located in or next to body of water is {object}.,10,2,0.0,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P208 forward: {subject}'s executive body is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P210 forward: {subject}'s party chief representative is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P2184 forward: {subject}'s history of topic is {object}.,2,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P2238 forward: {subject}'s official symbol is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P2283 forward: {subject}'s uses is {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P2283 inverse: {subject}'s uses is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P2341 forward: {subject} is indigenous to {object}.,3,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P2341 inverse: {subject} is indigenous to {object}.,7,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P2348 inverse: {subject}'s time period is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P2578 forward: {subject} is is the study of {object}.,3,3,0.6661,1.0,0.7996
+roberta,full-v1,fixed,0.63,all,relation,P2579 forward: {subject} is studied by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P2579 inverse: {subject} is studied by {object}.,9,7,1.0,0.8686,0.9297
+roberta,full-v1,fixed,0.63,all,relation,P2596 inverse: {subject}'s culture is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P2633 forward: {subject}'s geography of topic is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P2670 forward: {subject}'s has part(s) of the class is {object}.,4,2,0.5,1.0,0.6667
+roberta,full-v1,fixed,0.63,all,relation,P27 inverse: {subject}'s country of citizenship is {object}.,22,9,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P276 forward: {subject}'s location is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P276 inverse: {subject}'s location is {object}.,14,9,0.4448,0.4942,0.4682
+roberta,full-v1,fixed,0.63,all,relation,P2789 forward: {subject} is connects with {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P279 forward: {subject} is subclass of {object}.,8,2,0.5218,1.0,0.6858
+roberta,full-v1,fixed,0.63,all,relation,P279 inverse: {subject} is subclass of {object}.,62,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P282 forward: {subject}'s writing system is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P282 inverse: {subject}'s writing system is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P2936 forward: {subject}'s language used is {object}.,13,4,1.0,0.4017,0.5732
+roberta,full-v1,fixed,0.63,all,relation,P2936 inverse: {subject}'s language used is {object}.,17,12,0.8581,0.6599,0.746
+roberta,full-v1,fixed,0.63,all,relation,P2989 forward: {subject}'s has grammatical case is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P30 forward: {subject}'s continent is {object}.,6,3,1.0,0.5899,0.742
+roberta,full-v1,fixed,0.63,all,relation,P30 inverse: {subject}'s continent is {object}.,4,3,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P3075 forward: {subject}'s official religion is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P3075 inverse: {subject}'s official religion is {object}.,3,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P3095 forward: {subject} is practiced by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P31 forward: {subject} is instance of {object}.,41,40,0.8371,1.0,0.9113
+roberta,full-v1,fixed,0.63,all,relation,P31 inverse: {subject} is instance of {object}.,11,6,0.8423,0.6275,0.7192
+roberta,full-v1,fixed,0.63,all,relation,P35 forward: {subject}'s head of state is {object}.,7,6,0.1719,1.0,0.2933
+roberta,full-v1,fixed,0.63,all,relation,P36 forward: {subject}'s capital is {object}.,4,1,1.0,0.5,0.6667
+roberta,full-v1,fixed,0.63,all,relation,P36 inverse: {subject}'s capital is {object}.,5,4,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P361 forward: {subject} is part of {object}.,12,12,0.6722,1.0,0.8039
+roberta,full-v1,fixed,0.63,all,relation,P361 inverse: {subject} is part of {object}.,37,35,0.6957,1.0,0.8205
+roberta,full-v1,fixed,0.63,all,relation,P366 forward: {subject}'s has use is {object}.,6,5,0.6169,0.7552,0.6791
+roberta,full-v1,fixed,0.63,all,relation,P366 inverse: {subject}'s has use is {object}.,6,5,0.6038,1.0,0.753
+roberta,full-v1,fixed,0.63,all,relation,P37 forward: {subject}'s official language is {object}.,6,2,0.5,1.0,0.6667
+roberta,full-v1,fixed,0.63,all,relation,P37 inverse: {subject}'s official language is {object}.,18,6,0.4924,1.0,0.6599
+roberta,full-v1,fixed,0.63,all,relation,P376 inverse: {subject}'s located on astronomical body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P38 forward: {subject}'s currency is {object}.,6,6,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P3842 inverse: {subject}'s located in the present-day administrative territorial entity is {object}.,3,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P397 forward: {subject}'s parent astronomical body is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P398 forward: {subject}'s child astronomical body is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P398 inverse: {subject}'s child astronomical body is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P403 forward: {subject}'s mouth of the watercourse is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P403 inverse: {subject}'s mouth of the watercourse is {object}.,4,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P407 inverse: {subject}'s language of work or name is {object}.,2,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P421 forward: {subject}'s located in time zone is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P425 inverse: {subject}'s field of this occupation is {object}.,4,3,0.3155,0.5,0.3869
+roberta,full-v1,fixed,0.63,all,relation,P457 forward: {subject}'s foundational text is {object}.,4,1,1.0,0.3322,0.4987
+roberta,full-v1,fixed,0.63,all,relation,P457 inverse: {subject}'s foundational text is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P460 forward: {subject} is said to be the same as {object}.,4,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P460 inverse: {subject} is said to be the same as {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P461 forward: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P461 inverse: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P462 forward: {subject}'s color is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P463 forward: {subject} is member of {object}.,13,11,0.9134,0.9094,0.9114
+roberta,full-v1,fixed,0.63,all,relation,P463 inverse: {subject} is member of {object}.,12,12,0.7233,1.0,0.8394
+roberta,full-v1,fixed,0.63,all,relation,P47 forward: {subject} is shares border with {object}.,19,12,0.9227,0.9167,0.9197
+roberta,full-v1,fixed,0.63,all,relation,P47 inverse: {subject} is shares border with {object}.,23,16,0.7537,0.9287,0.8321
+roberta,full-v1,fixed,0.63,all,relation,P4913 inverse: {subject} is dialect of {object}.,4,2,0.0,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P495 forward: {subject}'s country of origin is {object}.,2,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P495 inverse: {subject}'s country of origin is {object}.,5,2,0.0,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P5004 inverse: {subject} is in opposition to {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P517 forward: {subject}'s interaction is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P527 forward: {subject}'s has part(s) is {object}.,37,33,0.4927,1.0,0.6601
+roberta,full-v1,fixed,0.63,all,relation,P527 inverse: {subject}'s has part(s) is {object}.,7,7,0.729,1.0,0.8433
+roberta,full-v1,fixed,0.63,all,relation,P530 forward: {subject}'s diplomatic relation is {object}.,9,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P530 inverse: {subject}'s diplomatic relation is {object}.,20,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P551 inverse: {subject}'s residence is {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P5642 forward: {subject}'s risk factor is {object}.,2,2,0.4527,1.0,0.6233
+roberta,full-v1,fixed,0.63,all,relation,P5658 forward: {subject}'s railway traffic side is {object}.,2,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P5869 forward: {subject}'s model item is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P5869 inverse: {subject}'s model item is {object}.,3,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P6 forward: {subject}'s head of government is {object}.,6,5,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P607 inverse: {subject}'s conflict is {object}.,3,3,0.6649,1.0,0.7987
+roberta,full-v1,fixed,0.63,all,relation,P61 forward: {subject}'s discoverer or inventor is {object}.,3,2,0.5,1.0,0.6667
+roberta,full-v1,fixed,0.63,all,relation,P618 inverse: {subject}'s source of energy is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P6193 inverse: {subject} is ratified by {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P641 inverse: {subject}'s sport is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P674 forward: {subject}'s characters is {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P706 forward: {subject}'s located in/on physical feature is {object}.,4,3,0.703,1.0,0.8256
+roberta,full-v1,fixed,0.63,all,relation,P710 forward: {subject}'s participant is {object}.,2,2,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P710 inverse: {subject}'s participant is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P740 forward: {subject}'s location of formation is {object}.,3,2,1.0,0.6661,0.7996
+roberta,full-v1,fixed,0.63,all,relation,P749 inverse: {subject}'s parent organization is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P78 forward: {subject}'s top-level Internet domain is {object}.,3,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P780 forward: {subject}'s symptoms and signs is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P793 forward: {subject}'s significant event is {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P793 inverse: {subject}'s significant event is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P7959 forward: {subject}'s historic county is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P800 inverse: {subject}'s notable work is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P807 forward: {subject} is separated from {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P8138 forward: {subject}'s located in the statistical territorial entity is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P828 forward: {subject}'s has cause is {object}.,4,4,0.5007,1.0,0.6673
+roberta,full-v1,fixed,0.63,all,relation,P840 inverse: {subject}'s narrative location is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P85 forward: {subject}'s anthem is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P8744 forward: {subject}'s economy of topic is {object}.,1,0,,0.0,
+roberta,full-v1,fixed,0.63,all,relation,P885 forward: {subject}'s origin of the watercourse is {object}.,1,1,0.0,,
+roberta,full-v1,fixed,0.63,all,relation,P910 inverse: {subject}'s topic's main category is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P92 forward: {subject}'s main regulatory text is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P921 inverse: {subject}'s main subject is {object}.,2,1,1.0,1.0,1.0
+roberta,full-v1,fixed,0.63,all,relation,P9241 forward: {subject}'s demographics of topic is {object}.,2,2,0.5,1.0,0.6667
+roberta,full-v1,fixed,0.63,all,relation,P945 inverse: {subject}'s allegiance is {object}.,1,0,,,
+roberta,full-v1,fixed,0.63,all,relation,P9700 inverse: {subject} is delta of {object}.,3,1,1.0,0.3333,0.5
+roberta,full-v1,fixed,0.63,all,relation,P974 forward: {subject}'s tributary is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,evidence,infobox,380,131,0.7204,0.4696,0.5686
+roberta,full-v1,rule,0.8659,all,evidence,prose,649,217,0.8113,0.4831,0.6056
+roberta,full-v1,rule,0.8659,all,mention,link,660,235,0.792,0.4639,0.5851
+roberta,full-v1,rule,0.8659,all,mention,unlinked,369,113,0.7509,0.5254,0.6182
+roberta,full-v1,rule,0.8659,all,predicates,multi,642,207,0.7548,0.4688,0.5784
+roberta,full-v1,rule,0.8659,all,predicates,single,387,141,0.8265,0.4961,0.62
+roberta,full-v1,rule,0.8659,all,naming,relation,1029,348,0.7806,0.4788,0.5936
+roberta,full-v1,rule,0.8659,all,topic,Arts,25,6,0.8187,0.4132,0.5492
+roberta,full-v1,rule,0.8659,all,topic,Everyday life,21,5,1.0,0.4499,0.6206
+roberta,full-v1,rule,0.8659,all,topic,Geography,521,181,0.8147,0.4836,0.6069
+roberta,full-v1,rule,0.8659,all,topic,"Health, medicine and disease",24,9,0.6291,0.7308,0.6761
+roberta,full-v1,rule,0.8659,all,topic,History,115,34,0.5546,0.3832,0.4533
+roberta,full-v1,rule,0.8659,all,topic,Mathematics,10,3,1.0,0.616,0.7624
+roberta,full-v1,rule,0.8659,all,topic,Philosophy and religion,41,16,0.9028,0.492,0.6369
+roberta,full-v1,rule,0.8659,all,topic,Science,105,44,0.7497,0.5266,0.6186
+roberta,full-v1,rule,0.8659,all,topic,Society and social sciences,144,40,0.7843,0.4267,0.5527
+roberta,full-v1,rule,0.8659,all,topic,Technology,23,10,0.8107,0.6263,0.7067
+roberta,full-v1,rule,0.8659,all,infobox,no,190,55,0.8139,0.4139,0.5487
+roberta,full-v1,rule,0.8659,all,infobox,yes,839,293,0.774,0.495,0.6039
+roberta,full-v1,rule,0.8659,all,edges,"1,000-9,999",214,69,0.7739,0.4401,0.5611
+roberta,full-v1,rule,0.8659,all,edges,"10,000-99,999",336,119,0.8213,0.5158,0.6337
+roberta,full-v1,rule,0.8659,all,edges,"< 1,000",238,85,0.7624,0.5145,0.6144
+roberta,full-v1,rule,0.8659,all,edges,">= 100,000",241,75,0.7436,0.4298,0.5448
+roberta,full-v1,rule,0.8659,all,relation,P1001 inverse: {subject}'s applies to jurisdiction is {object}.,21,11,0.9615,0.6265,0.7587
+roberta,full-v1,rule,0.8659,all,relation,P101 inverse: {subject}'s field of work is {object}.,3,2,1.0,0.6655,0.7992
+roberta,full-v1,rule,0.8659,all,relation,P1018 forward: {subject}'s language regulatory body is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P103 inverse: {subject}'s native language is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1049 inverse: {subject} is worshipped by {object}.,2,1,1.0,0.4987,0.6655
+roberta,full-v1,rule,0.8659,all,relation,P105 forward: {subject}'s taxon rank is {object}.,4,3,1.0,0.745,0.8538
+roberta,full-v1,rule,0.8659,all,relation,P1056 forward: {subject}'s product or material produced is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1056 inverse: {subject}'s product or material produced is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P111 inverse: {subject}'s measured physical quantity is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P112 forward: {subject} is founded by {object}.,3,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P112 inverse: {subject} is founded by {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P121 forward: {subject}'s item operated is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P122 forward: {subject}'s basic form of government is {object}.,8,4,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P1269 forward: {subject} is facet of {object}.,6,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1269 inverse: {subject} is facet of {object}.,6,6,0.924,1.0,0.9605
+roberta,full-v1,rule,0.8659,all,relation,P127 inverse: {subject} is owned by {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P131 forward: {subject}'s located in the administrative territorial entity is {object}.,3,1,1.0,0.3614,0.531
+roberta,full-v1,rule,0.8659,all,relation,P131 inverse: {subject}'s located in the administrative territorial entity is {object}.,14,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1313 forward: {subject}'s office held by head of government is {object}.,4,2,0.0,,
+roberta,full-v1,rule,0.8659,all,relation,P1336 forward: {subject} is territory claimed by {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1344 forward: {subject} is participant in {object}.,3,2,0.542,0.5203,0.531
+roberta,full-v1,rule,0.8659,all,relation,P136 inverse: {subject}'s genre is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P1365 forward: {subject}'s replaces is {object}.,6,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1365 inverse: {subject}'s replaces is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1366 forward: {subject} is replaced by {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1366 inverse: {subject} is replaced by {object}.,3,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1376 forward: {subject} is capital of {object}.,9,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1376 inverse: {subject} is capital of {object}.,11,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P138 forward: {subject} is named after {object}.,3,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P138 inverse: {subject} is named after {object}.,7,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P140 forward: {subject}'s religion or worldview is {object}.,3,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P140 inverse: {subject}'s religion or worldview is {object}.,3,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,"P1412 inverse: {subject}'s languages spoken, written or signed is {object}.",1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P144 forward: {subject} is based on {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P144 inverse: {subject} is based on {object}.,2,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1444 inverse: {subject}'s destination point is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P150 forward: {subject}'s contains the administrative territorial entity is {object}.,8,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P150 inverse: {subject}'s contains the administrative territorial entity is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1535 forward: {subject} is used by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P1536 inverse: {subject} is immediate cause of {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1542 forward: {subject}'s has effect is {object}.,3,2,0.0,,
+roberta,full-v1,rule,0.8659,all,relation,P1542 inverse: {subject}'s has effect is {object}.,5,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1546 forward: {subject}'s motto is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P155 forward: {subject}'s follows is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P155 inverse: {subject}'s follows is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P1552 forward: {subject}'s has quality is {object}.,5,2,1.0,0.5,0.6667
+roberta,full-v1,rule,0.8659,all,relation,P156 forward: {subject} is followed by {object}.,3,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P156 inverse: {subject} is followed by {object}.,5,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1582 inverse: {subject}'s natural product of taxon is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1589 forward: {subject}'s lowest point is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1589 inverse: {subject}'s lowest point is {object}.,3,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P159 inverse: {subject}'s headquarters location is {object}.,4,2,0.5,1.0,0.6667
+roberta,full-v1,rule,0.8659,all,relation,P1605 forward: {subject}'s has natural reservoir is {object}.,2,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1622 forward: {subject}'s driving side is {object}.,5,5,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P1672 inverse: {subject} is this taxon is source of {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P17 forward: {subject}'s country is {object}.,24,5,1.0,0.2783,0.4354
+roberta,full-v1,rule,0.8659,all,relation,P17 inverse: {subject}'s country is {object}.,117,47,0.7116,0.4465,0.5487
+roberta,full-v1,rule,0.8659,all,relation,P171 forward: {subject}'s parent taxon is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P171 inverse: {subject}'s parent taxon is {object}.,2,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P172 forward: {subject}'s ethnic group is {object}.,4,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P180 forward: {subject}'s depicts is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P186 forward: {subject}'s made from material is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P186 inverse: {subject}'s made from material is {object}.,3,1,1.0,0.5,0.6667
+roberta,full-v1,rule,0.8659,all,relation,P1889 forward: {subject} is different from {object}.,18,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P1889 inverse: {subject} is different from {object}.,14,1,1.0,0.4782,0.647
+roberta,full-v1,rule,0.8659,all,relation,P1891 inverse: {subject}'s signatory is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P190 forward: {subject}'s twinned administrative body is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P1906 forward: {subject}'s office held by head of state is {object}.,2,2,0.0,,
+roberta,full-v1,rule,0.8659,all,relation,P1924 inverse: {subject} is vaccine for {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P194 forward: {subject}'s legislative body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P200 forward: {subject}'s inflows is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P201 forward: {subject}'s lake outflow is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P205 forward: {subject}'s basin country is {object}.,4,2,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P205 inverse: {subject}'s basin country is {object}.,4,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P206 forward: {subject}'s located in or next to body of water is {object}.,6,3,1.0,0.5152,0.68
+roberta,full-v1,rule,0.8659,all,relation,P206 inverse: {subject}'s located in or next to body of water is {object}.,10,1,0.0,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P208 forward: {subject}'s executive body is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P210 forward: {subject}'s party chief representative is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P2184 forward: {subject}'s history of topic is {object}.,2,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P2238 forward: {subject}'s official symbol is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P2283 forward: {subject}'s uses is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P2283 inverse: {subject}'s uses is {object}.,2,1,1.0,0.5218,0.6858
+roberta,full-v1,rule,0.8659,all,relation,P2341 forward: {subject} is indigenous to {object}.,3,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P2341 inverse: {subject} is indigenous to {object}.,7,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P2348 inverse: {subject}'s time period is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P2578 forward: {subject} is is the study of {object}.,3,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P2579 forward: {subject} is studied by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P2579 inverse: {subject} is studied by {object}.,9,4,1.0,0.5051,0.6712
+roberta,full-v1,rule,0.8659,all,relation,P2596 inverse: {subject}'s culture is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P2633 forward: {subject}'s geography of topic is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P2670 forward: {subject}'s has part(s) of the class is {object}.,4,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P27 inverse: {subject}'s country of citizenship is {object}.,22,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P276 forward: {subject}'s location is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P276 inverse: {subject}'s location is {object}.,14,1,0.0,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P2789 forward: {subject} is connects with {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P279 forward: {subject} is subclass of {object}.,8,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P279 inverse: {subject} is subclass of {object}.,62,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P282 forward: {subject}'s writing system is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P282 inverse: {subject}'s writing system is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P2936 forward: {subject}'s language used is {object}.,13,1,1.0,0.1004,0.1825
+roberta,full-v1,rule,0.8659,all,relation,P2936 inverse: {subject}'s language used is {object}.,17,9,0.8938,0.5478,0.6793
+roberta,full-v1,rule,0.8659,all,relation,P2989 forward: {subject}'s has grammatical case is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P30 forward: {subject}'s continent is {object}.,6,1,1.0,0.1966,0.3286
+roberta,full-v1,rule,0.8659,all,relation,P30 inverse: {subject}'s continent is {object}.,4,3,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P3075 forward: {subject}'s official religion is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P3075 inverse: {subject}'s official religion is {object}.,3,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P3095 forward: {subject} is practiced by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P31 forward: {subject} is instance of {object}.,41,35,0.9052,0.9344,0.9196
+roberta,full-v1,rule,0.8659,all,relation,P31 inverse: {subject} is instance of {object}.,11,2,1.0,0.245,0.3935
+roberta,full-v1,rule,0.8659,all,relation,P35 forward: {subject}'s head of state is {object}.,7,5,0.0,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P36 forward: {subject}'s capital is {object}.,4,1,1.0,0.5,0.6667
+roberta,full-v1,rule,0.8659,all,relation,P36 inverse: {subject}'s capital is {object}.,5,2,1.0,0.5,0.6667
+roberta,full-v1,rule,0.8659,all,relation,P361 forward: {subject} is part of {object}.,12,11,0.7314,1.0,0.8449
+roberta,full-v1,rule,0.8659,all,relation,P361 inverse: {subject} is part of {object}.,37,34,0.7174,1.0,0.8355
+roberta,full-v1,rule,0.8659,all,relation,P366 forward: {subject}'s has use is {object}.,6,1,1.0,0.2655,0.4196
+roberta,full-v1,rule,0.8659,all,relation,P366 inverse: {subject}'s has use is {object}.,6,2,1.0,0.6672,0.8004
+roberta,full-v1,rule,0.8659,all,relation,P37 forward: {subject}'s official language is {object}.,6,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P37 inverse: {subject}'s official language is {object}.,18,3,0.6856,0.7261,0.7052
+roberta,full-v1,rule,0.8659,all,relation,P376 inverse: {subject}'s located on astronomical body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P38 forward: {subject}'s currency is {object}.,6,6,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P3842 inverse: {subject}'s located in the present-day administrative territorial entity is {object}.,3,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P397 forward: {subject}'s parent astronomical body is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P398 forward: {subject}'s child astronomical body is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P398 inverse: {subject}'s child astronomical body is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P403 forward: {subject}'s mouth of the watercourse is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P403 inverse: {subject}'s mouth of the watercourse is {object}.,4,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P407 inverse: {subject}'s language of work or name is {object}.,2,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P421 forward: {subject}'s located in time zone is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P425 inverse: {subject}'s field of this occupation is {object}.,4,1,0.0,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P457 forward: {subject}'s foundational text is {object}.,4,1,1.0,0.3322,0.4987
+roberta,full-v1,rule,0.8659,all,relation,P457 inverse: {subject}'s foundational text is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P460 forward: {subject} is said to be the same as {object}.,4,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P460 inverse: {subject} is said to be the same as {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P461 forward: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P461 inverse: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P462 forward: {subject}'s color is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P463 forward: {subject} is member of {object}.,13,11,0.9134,0.9094,0.9114
+roberta,full-v1,rule,0.8659,all,relation,P463 inverse: {subject} is member of {object}.,12,11,0.834,1.0,0.9095
+roberta,full-v1,rule,0.8659,all,relation,P47 forward: {subject} is shares border with {object}.,19,5,1.0,0.4167,0.5882
+roberta,full-v1,rule,0.8659,all,relation,P47 inverse: {subject} is shares border with {object}.,23,5,1.0,0.3869,0.558
+roberta,full-v1,rule,0.8659,all,relation,P4913 inverse: {subject} is dialect of {object}.,4,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P495 forward: {subject}'s country of origin is {object}.,2,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P495 inverse: {subject}'s country of origin is {object}.,5,1,0.0,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P5004 inverse: {subject} is in opposition to {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P517 forward: {subject}'s interaction is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P527 forward: {subject}'s has part(s) is {object}.,37,18,0.4543,0.5014,0.4767
+roberta,full-v1,rule,0.8659,all,relation,P527 inverse: {subject}'s has part(s) is {object}.,7,5,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P530 forward: {subject}'s diplomatic relation is {object}.,9,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P530 inverse: {subject}'s diplomatic relation is {object}.,20,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P551 inverse: {subject}'s residence is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P5642 forward: {subject}'s risk factor is {object}.,2,2,0.4527,1.0,0.6233
+roberta,full-v1,rule,0.8659,all,relation,P5658 forward: {subject}'s railway traffic side is {object}.,2,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P5869 forward: {subject}'s model item is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P5869 inverse: {subject}'s model item is {object}.,3,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P6 forward: {subject}'s head of government is {object}.,6,4,0.0,,
+roberta,full-v1,rule,0.8659,all,relation,P607 inverse: {subject}'s conflict is {object}.,3,2,0.4718,0.4501,0.4607
+roberta,full-v1,rule,0.8659,all,relation,P61 forward: {subject}'s discoverer or inventor is {object}.,3,1,0.0,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P618 inverse: {subject}'s source of energy is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P6193 inverse: {subject} is ratified by {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P641 inverse: {subject}'s sport is {object}.,2,1,1.0,0.4782,0.647
+roberta,full-v1,rule,0.8659,all,relation,P674 forward: {subject}'s characters is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P706 forward: {subject}'s located in/on physical feature is {object}.,4,3,0.703,1.0,0.8256
+roberta,full-v1,rule,0.8659,all,relation,P710 forward: {subject}'s participant is {object}.,2,2,0.0,,
+roberta,full-v1,rule,0.8659,all,relation,P710 inverse: {subject}'s participant is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P740 forward: {subject}'s location of formation is {object}.,3,1,1.0,0.3322,0.4987
+roberta,full-v1,rule,0.8659,all,relation,P749 inverse: {subject}'s parent organization is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P78 forward: {subject}'s top-level Internet domain is {object}.,3,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P780 forward: {subject}'s symptoms and signs is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P793 forward: {subject}'s significant event is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P793 inverse: {subject}'s significant event is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P7959 forward: {subject}'s historic county is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P800 inverse: {subject}'s notable work is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P807 forward: {subject} is separated from {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P8138 forward: {subject}'s located in the statistical territorial entity is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P828 forward: {subject}'s has cause is {object}.,4,3,0.6584,1.0,0.794
+roberta,full-v1,rule,0.8659,all,relation,P840 inverse: {subject}'s narrative location is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P85 forward: {subject}'s anthem is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v1,rule,0.8659,all,relation,P8744 forward: {subject}'s economy of topic is {object}.,1,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P885 forward: {subject}'s origin of the watercourse is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P910 inverse: {subject}'s topic's main category is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P92 forward: {subject}'s main regulatory text is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P921 inverse: {subject}'s main subject is {object}.,2,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P9241 forward: {subject}'s demographics of topic is {object}.,2,1,0.0,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P945 inverse: {subject}'s allegiance is {object}.,1,0,,,
+roberta,full-v1,rule,0.8659,all,relation,P9700 inverse: {subject} is delta of {object}.,3,0,,0.0,
+roberta,full-v1,rule,0.8659,all,relation,P974 forward: {subject}'s tributary is {object}.,3,1,1.0,0.5,0.6667
+roberta,full-v2,fixed,0.63,all,evidence,infobox,380,213,0.6292,0.6754,0.6515
+roberta,full-v2,fixed,0.63,all,evidence,prose,649,385,0.727,0.7669,0.7464
+roberta,full-v2,fixed,0.63,all,mention,link,660,395,0.7343,0.721,0.7276
+roberta,full-v2,fixed,0.63,all,mention,unlinked,369,203,0.6049,0.7905,0.6853
+roberta,full-v2,fixed,0.63,all,predicates,multi,642,361,0.679,0.734,0.7054
+roberta,full-v2,fixed,0.63,all,predicates,single,387,237,0.7255,0.7444,0.7349
+roberta,full-v2,fixed,0.63,all,naming,relation,1029,598,0.6956,0.7379,0.7161
+roberta,full-v2,fixed,0.63,all,topic,Arts,25,18,0.5349,0.7606,0.6281
+roberta,full-v2,fixed,0.63,all,topic,Everyday life,21,11,0.8165,0.8144,0.8154
+roberta,full-v2,fixed,0.63,all,topic,Geography,521,302,0.7332,0.7324,0.7328
+roberta,full-v2,fixed,0.63,all,topic,"Health, medicine and disease",24,14,0.4676,0.8523,0.6039
+roberta,full-v2,fixed,0.63,all,topic,History,115,52,0.528,0.559,0.543
+roberta,full-v2,fixed,0.63,all,topic,Mathematics,10,5,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,topic,Philosophy and religion,41,29,0.8467,0.8557,0.8512
+roberta,full-v2,fixed,0.63,all,topic,Science,105,73,0.7128,0.8322,0.7679
+roberta,full-v2,fixed,0.63,all,topic,Society and social sciences,144,77,0.614,0.6688,0.6402
+roberta,full-v2,fixed,0.63,all,topic,Technology,23,17,0.7218,0.9241,0.8105
+roberta,full-v2,fixed,0.63,all,infobox,no,190,114,0.7471,0.7813,0.7638
+roberta,full-v2,fixed,0.63,all,infobox,yes,839,484,0.683,0.727,0.7043
+roberta,full-v2,fixed,0.63,all,edges,"1,000-9,999",214,128,0.6931,0.7389,0.7152
+roberta,full-v2,fixed,0.63,all,edges,"10,000-99,999",336,205,0.7209,0.7822,0.7503
+roberta,full-v2,fixed,0.63,all,edges,"< 1,000",238,133,0.6944,0.7437,0.7182
+roberta,full-v2,fixed,0.63,all,edges,">= 100,000",241,132,0.6611,0.6696,0.6653
+roberta,full-v2,fixed,0.63,all,relation,P1001 inverse: {subject}'s applies to jurisdiction is {object}.,21,19,0.8317,0.9406,0.8828
+roberta,full-v2,fixed,0.63,all,relation,P101 inverse: {subject}'s field of work is {object}.,3,2,1.0,0.6655,0.7992
+roberta,full-v2,fixed,0.63,all,relation,P1018 forward: {subject}'s language regulatory body is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P103 inverse: {subject}'s native language is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P1049 inverse: {subject} is worshipped by {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P105 forward: {subject}'s taxon rank is {object}.,4,4,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1056 forward: {subject}'s product or material produced is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1056 inverse: {subject}'s product or material produced is {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P111 inverse: {subject}'s measured physical quantity is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P112 forward: {subject} is founded by {object}.,3,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P112 inverse: {subject} is founded by {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P121 forward: {subject}'s item operated is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P122 forward: {subject}'s basic form of government is {object}.,8,5,0.7901,1.0,0.8828
+roberta,full-v2,fixed,0.63,all,relation,P1269 forward: {subject} is facet of {object}.,6,3,1.0,0.6137,0.7606
+roberta,full-v2,fixed,0.63,all,relation,P1269 inverse: {subject} is facet of {object}.,6,6,0.924,1.0,0.9605
+roberta,full-v2,fixed,0.63,all,relation,P127 inverse: {subject} is owned by {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P131 forward: {subject}'s located in the administrative territorial entity is {object}.,3,2,1.0,0.6946,0.8198
+roberta,full-v2,fixed,0.63,all,relation,P131 inverse: {subject}'s located in the administrative territorial entity is {object}.,14,1,1.0,0.1131,0.2032
+roberta,full-v2,fixed,0.63,all,relation,P1313 forward: {subject}'s office held by head of government is {object}.,4,3,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P1336 forward: {subject} is territory claimed by {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P1344 forward: {subject} is participant in {object}.,3,2,0.542,0.5203,0.531
+roberta,full-v2,fixed,0.63,all,relation,P136 inverse: {subject}'s genre is {object}.,3,3,0.6565,1.0,0.7926
+roberta,full-v2,fixed,0.63,all,relation,P1365 forward: {subject}'s replaces is {object}.,6,2,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P1365 inverse: {subject}'s replaces is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1366 forward: {subject} is replaced by {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P1366 inverse: {subject} is replaced by {object}.,3,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P1376 forward: {subject} is capital of {object}.,9,2,1.0,0.6769,0.8073
+roberta,full-v2,fixed,0.63,all,relation,P1376 inverse: {subject} is capital of {object}.,11,9,0.8466,0.7814,0.8127
+roberta,full-v2,fixed,0.63,all,relation,P138 forward: {subject} is named after {object}.,3,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P138 inverse: {subject} is named after {object}.,7,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P140 forward: {subject}'s religion or worldview is {object}.,3,2,0.5,0.4671,0.483
+roberta,full-v2,fixed,0.63,all,relation,P140 inverse: {subject}'s religion or worldview is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,"P1412 inverse: {subject}'s languages spoken, written or signed is {object}.",1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P144 forward: {subject} is based on {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P144 inverse: {subject} is based on {object}.,2,1,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P1444 inverse: {subject}'s destination point is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P150 forward: {subject}'s contains the administrative territorial entity is {object}.,8,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P150 inverse: {subject}'s contains the administrative territorial entity is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P1535 forward: {subject} is used by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1536 inverse: {subject} is immediate cause of {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P1542 forward: {subject}'s has effect is {object}.,3,3,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P1542 inverse: {subject}'s has effect is {object}.,5,3,0.3662,1.0,0.536
+roberta,full-v2,fixed,0.63,all,relation,P1546 forward: {subject}'s motto is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P155 forward: {subject}'s follows is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P155 inverse: {subject}'s follows is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1552 forward: {subject}'s has quality is {object}.,5,5,0.7926,1.0,0.8843
+roberta,full-v2,fixed,0.63,all,relation,P156 forward: {subject} is followed by {object}.,3,1,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P156 inverse: {subject} is followed by {object}.,5,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P1582 inverse: {subject}'s natural product of taxon is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1589 forward: {subject}'s lowest point is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P1589 inverse: {subject}'s lowest point is {object}.,3,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P159 inverse: {subject}'s headquarters location is {object}.,4,3,0.3515,1.0,0.5202
+roberta,full-v2,fixed,0.63,all,relation,P1605 forward: {subject}'s has natural reservoir is {object}.,2,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P1622 forward: {subject}'s driving side is {object}.,5,5,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1672 inverse: {subject} is this taxon is source of {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P17 forward: {subject}'s country is {object}.,24,10,0.7884,0.4676,0.587
+roberta,full-v2,fixed,0.63,all,relation,P17 inverse: {subject}'s country is {object}.,117,63,0.6934,0.5801,0.6317
+roberta,full-v2,fixed,0.63,all,relation,P171 forward: {subject}'s parent taxon is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P171 inverse: {subject}'s parent taxon is {object}.,2,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P172 forward: {subject}'s ethnic group is {object}.,4,1,1.0,0.4391,0.6103
+roberta,full-v2,fixed,0.63,all,relation,P180 forward: {subject}'s depicts is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P186 forward: {subject}'s made from material is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P186 inverse: {subject}'s made from material is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P1889 forward: {subject} is different from {object}.,18,1,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P1889 inverse: {subject} is different from {object}.,14,2,0.4671,0.4782,0.4726
+roberta,full-v2,fixed,0.63,all,relation,P1891 inverse: {subject}'s signatory is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P190 forward: {subject}'s twinned administrative body is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P1906 forward: {subject}'s office held by head of state is {object}.,2,2,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P1924 inverse: {subject} is vaccine for {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P194 forward: {subject}'s legislative body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P200 forward: {subject}'s inflows is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P201 forward: {subject}'s lake outflow is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P205 forward: {subject}'s basin country is {object}.,4,2,0.4889,0.4889,0.4889
+roberta,full-v2,fixed,0.63,all,relation,P205 inverse: {subject}'s basin country is {object}.,4,3,0.6845,0.6667,0.6755
+roberta,full-v2,fixed,0.63,all,relation,P206 forward: {subject}'s located in or next to body of water is {object}.,6,6,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P206 inverse: {subject}'s located in or next to body of water is {object}.,10,5,0.3785,0.359,0.3685
+roberta,full-v2,fixed,0.63,all,relation,P208 forward: {subject}'s executive body is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P210 forward: {subject}'s party chief representative is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P2184 forward: {subject}'s history of topic is {object}.,2,1,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P2238 forward: {subject}'s official symbol is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P2283 forward: {subject}'s uses is {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P2283 inverse: {subject}'s uses is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P2341 forward: {subject} is indigenous to {object}.,3,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P2341 inverse: {subject} is indigenous to {object}.,7,2,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P2348 inverse: {subject}'s time period is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P2578 forward: {subject} is is the study of {object}.,3,3,0.6661,1.0,0.7996
+roberta,full-v2,fixed,0.63,all,relation,P2579 forward: {subject} is studied by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P2579 inverse: {subject} is studied by {object}.,9,8,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P2596 inverse: {subject}'s culture is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P2633 forward: {subject}'s geography of topic is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P2670 forward: {subject}'s has part(s) of the class is {object}.,4,2,0.5,1.0,0.6667
+roberta,full-v2,fixed,0.63,all,relation,P27 inverse: {subject}'s country of citizenship is {object}.,22,9,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P276 forward: {subject}'s location is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P276 inverse: {subject}'s location is {object}.,14,9,0.4448,0.4942,0.4682
+roberta,full-v2,fixed,0.63,all,relation,P2789 forward: {subject} is connects with {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P279 forward: {subject} is subclass of {object}.,8,2,0.5218,1.0,0.6858
+roberta,full-v2,fixed,0.63,all,relation,P279 inverse: {subject} is subclass of {object}.,62,18,0.6198,0.3656,0.4599
+roberta,full-v2,fixed,0.63,all,relation,P282 forward: {subject}'s writing system is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P282 inverse: {subject}'s writing system is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P2936 forward: {subject}'s language used is {object}.,13,12,0.8413,0.9039,0.8715
+roberta,full-v2,fixed,0.63,all,relation,P2936 inverse: {subject}'s language used is {object}.,17,12,0.8581,0.6599,0.746
+roberta,full-v2,fixed,0.63,all,relation,P2989 forward: {subject}'s has grammatical case is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P30 forward: {subject}'s continent is {object}.,6,3,1.0,0.5899,0.742
+roberta,full-v2,fixed,0.63,all,relation,P30 inverse: {subject}'s continent is {object}.,4,3,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P3075 forward: {subject}'s official religion is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P3075 inverse: {subject}'s official religion is {object}.,3,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P3095 forward: {subject} is practiced by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P31 forward: {subject} is instance of {object}.,41,40,0.8371,1.0,0.9113
+roberta,full-v2,fixed,0.63,all,relation,P31 inverse: {subject} is instance of {object}.,11,9,0.7827,0.8826,0.8297
+roberta,full-v2,fixed,0.63,all,relation,P35 forward: {subject}'s head of state is {object}.,7,6,0.1719,1.0,0.2933
+roberta,full-v2,fixed,0.63,all,relation,P36 forward: {subject}'s capital is {object}.,4,1,1.0,0.5,0.6667
+roberta,full-v2,fixed,0.63,all,relation,P36 inverse: {subject}'s capital is {object}.,5,4,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P361 forward: {subject} is part of {object}.,12,12,0.6722,1.0,0.8039
+roberta,full-v2,fixed,0.63,all,relation,P361 inverse: {subject} is part of {object}.,37,35,0.6957,1.0,0.8205
+roberta,full-v2,fixed,0.63,all,relation,P366 forward: {subject}'s has use is {object}.,6,4,0.771,0.7552,0.7631
+roberta,full-v2,fixed,0.63,all,relation,P366 inverse: {subject}'s has use is {object}.,6,5,0.6038,1.0,0.753
+roberta,full-v2,fixed,0.63,all,relation,P37 forward: {subject}'s official language is {object}.,6,4,0.2804,1.0,0.438
+roberta,full-v2,fixed,0.63,all,relation,P37 inverse: {subject}'s official language is {object}.,18,7,0.4201,1.0,0.5916
+roberta,full-v2,fixed,0.63,all,relation,P376 inverse: {subject}'s located on astronomical body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P38 forward: {subject}'s currency is {object}.,6,6,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P3842 inverse: {subject}'s located in the present-day administrative territorial entity is {object}.,3,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P397 forward: {subject}'s parent astronomical body is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P398 forward: {subject}'s child astronomical body is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P398 inverse: {subject}'s child astronomical body is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P403 forward: {subject}'s mouth of the watercourse is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P403 inverse: {subject}'s mouth of the watercourse is {object}.,4,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P407 inverse: {subject}'s language of work or name is {object}.,2,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P421 forward: {subject}'s located in time zone is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P425 inverse: {subject}'s field of this occupation is {object}.,4,3,0.3155,0.5,0.3869
+roberta,full-v2,fixed,0.63,all,relation,P457 forward: {subject}'s foundational text is {object}.,4,3,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P457 inverse: {subject}'s foundational text is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P460 forward: {subject} is said to be the same as {object}.,4,1,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P460 inverse: {subject} is said to be the same as {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P461 forward: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P461 inverse: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P462 forward: {subject}'s color is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P463 forward: {subject} is member of {object}.,13,11,0.9134,0.9094,0.9114
+roberta,full-v2,fixed,0.63,all,relation,P463 inverse: {subject} is member of {object}.,12,12,0.7233,1.0,0.8394
+roberta,full-v2,fixed,0.63,all,relation,P47 forward: {subject} is shares border with {object}.,19,12,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P47 inverse: {subject} is shares border with {object}.,23,15,0.8042,0.9287,0.8619
+roberta,full-v2,fixed,0.63,all,relation,P4913 inverse: {subject} is dialect of {object}.,4,2,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P495 forward: {subject}'s country of origin is {object}.,2,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P495 inverse: {subject}'s country of origin is {object}.,5,2,0.0,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P5004 inverse: {subject} is in opposition to {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P517 forward: {subject}'s interaction is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P527 forward: {subject}'s has part(s) is {object}.,37,35,0.4634,1.0,0.6334
+roberta,full-v2,fixed,0.63,all,relation,P527 inverse: {subject}'s has part(s) is {object}.,7,7,0.729,1.0,0.8433
+roberta,full-v2,fixed,0.63,all,relation,P530 forward: {subject}'s diplomatic relation is {object}.,9,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P530 inverse: {subject}'s diplomatic relation is {object}.,20,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P551 inverse: {subject}'s residence is {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P5642 forward: {subject}'s risk factor is {object}.,2,2,0.4527,1.0,0.6233
+roberta,full-v2,fixed,0.63,all,relation,P5658 forward: {subject}'s railway traffic side is {object}.,2,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P5869 forward: {subject}'s model item is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P5869 inverse: {subject}'s model item is {object}.,3,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P6 forward: {subject}'s head of government is {object}.,6,5,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P607 inverse: {subject}'s conflict is {object}.,3,3,0.6649,1.0,0.7987
+roberta,full-v2,fixed,0.63,all,relation,P61 forward: {subject}'s discoverer or inventor is {object}.,3,2,0.5,1.0,0.6667
+roberta,full-v2,fixed,0.63,all,relation,P618 inverse: {subject}'s source of energy is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P6193 inverse: {subject} is ratified by {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P641 inverse: {subject}'s sport is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P674 forward: {subject}'s characters is {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P706 forward: {subject}'s located in/on physical feature is {object}.,4,3,0.703,1.0,0.8256
+roberta,full-v2,fixed,0.63,all,relation,P710 forward: {subject}'s participant is {object}.,2,2,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P710 inverse: {subject}'s participant is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P740 forward: {subject}'s location of formation is {object}.,3,2,1.0,0.6661,0.7996
+roberta,full-v2,fixed,0.63,all,relation,P749 inverse: {subject}'s parent organization is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P78 forward: {subject}'s top-level Internet domain is {object}.,3,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P780 forward: {subject}'s symptoms and signs is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P793 forward: {subject}'s significant event is {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P793 inverse: {subject}'s significant event is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P7959 forward: {subject}'s historic county is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P800 inverse: {subject}'s notable work is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P807 forward: {subject} is separated from {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P8138 forward: {subject}'s located in the statistical territorial entity is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P828 forward: {subject}'s has cause is {object}.,4,4,0.5007,1.0,0.6673
+roberta,full-v2,fixed,0.63,all,relation,P840 inverse: {subject}'s narrative location is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P85 forward: {subject}'s anthem is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P8744 forward: {subject}'s economy of topic is {object}.,1,0,,0.0,
+roberta,full-v2,fixed,0.63,all,relation,P885 forward: {subject}'s origin of the watercourse is {object}.,1,1,0.0,,
+roberta,full-v2,fixed,0.63,all,relation,P910 inverse: {subject}'s topic's main category is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P92 forward: {subject}'s main regulatory text is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P921 inverse: {subject}'s main subject is {object}.,2,1,1.0,1.0,1.0
+roberta,full-v2,fixed,0.63,all,relation,P9241 forward: {subject}'s demographics of topic is {object}.,2,2,0.5,1.0,0.6667
+roberta,full-v2,fixed,0.63,all,relation,P945 inverse: {subject}'s allegiance is {object}.,1,0,,,
+roberta,full-v2,fixed,0.63,all,relation,P9700 inverse: {subject} is delta of {object}.,3,1,1.0,0.3333,0.5
+roberta,full-v2,fixed,0.63,all,relation,P974 forward: {subject}'s tributary is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,evidence,infobox,380,133,0.7551,0.5095,0.6084
+roberta,full-v2,rule,0.862076,all,evidence,prose,649,240,0.8054,0.5304,0.6396
+roberta,full-v2,rule,0.862076,all,mention,link,660,249,0.8122,0.506,0.6235
+roberta,full-v2,rule,0.862076,all,mention,unlinked,369,124,0.7325,0.579,0.6468
+roberta,full-v2,rule,0.862076,all,predicates,multi,642,230,0.7716,0.5342,0.6313
+roberta,full-v2,rule,0.862076,all,predicates,single,387,143,0.8231,0.5057,0.6265
+roberta,full-v2,rule,0.862076,all,naming,relation,1029,373,0.7892,0.5237,0.6296
+roberta,full-v2,rule,0.862076,all,topic,Arts,25,5,0.7809,0.3261,0.46
+roberta,full-v2,rule,0.862076,all,topic,Everyday life,21,6,1.0,0.5432,0.704
+roberta,full-v2,rule,0.862076,all,topic,Geography,521,190,0.8358,0.5264,0.646
+roberta,full-v2,rule,0.862076,all,topic,"Health, medicine and disease",24,10,0.5581,0.7308,0.6329
+roberta,full-v2,rule,0.862076,all,topic,History,115,36,0.5743,0.4241,0.4879
+roberta,full-v2,rule,0.862076,all,topic,Mathematics,10,5,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,topic,Philosophy and religion,41,14,0.9245,0.4626,0.6167
+roberta,full-v2,rule,0.862076,all,topic,Science,105,51,0.7838,0.6378,0.7033
+roberta,full-v2,rule,0.862076,all,topic,Society and social sciences,144,44,0.7281,0.4401,0.5486
+roberta,full-v2,rule,0.862076,all,topic,Technology,23,12,0.763,0.6962,0.7281
+roberta,full-v2,rule,0.862076,all,infobox,no,190,64,0.794,0.4685,0.5893
+roberta,full-v2,rule,0.862076,all,infobox,yes,839,309,0.7881,0.5375,0.6391
+roberta,full-v2,rule,0.862076,all,edges,"1,000-9,999",214,82,0.7357,0.5024,0.5971
+roberta,full-v2,rule,0.862076,all,edges,"10,000-99,999",336,126,0.8572,0.5783,0.6907
+roberta,full-v2,rule,0.862076,all,edges,"< 1,000",238,89,0.7657,0.5472,0.6383
+roberta,full-v2,rule,0.862076,all,edges,">= 100,000",241,76,0.761,0.4453,0.5618
+roberta,full-v2,rule,0.862076,all,relation,P1001 inverse: {subject}'s applies to jurisdiction is {object}.,21,17,0.8545,0.8809,0.8675
+roberta,full-v2,rule,0.862076,all,relation,P101 inverse: {subject}'s field of work is {object}.,3,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1018 forward: {subject}'s language regulatory body is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P103 inverse: {subject}'s native language is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1049 inverse: {subject} is worshipped by {object}.,2,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P105 forward: {subject}'s taxon rank is {object}.,4,3,1.0,0.745,0.8538
+roberta,full-v2,rule,0.862076,all,relation,P1056 forward: {subject}'s product or material produced is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P1056 inverse: {subject}'s product or material produced is {object}.,1,1,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P111 inverse: {subject}'s measured physical quantity is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P112 forward: {subject} is founded by {object}.,3,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P112 inverse: {subject} is founded by {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P121 forward: {subject}'s item operated is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P122 forward: {subject}'s basic form of government is {object}.,8,5,0.7901,1.0,0.8828
+roberta,full-v2,rule,0.862076,all,relation,P1269 forward: {subject} is facet of {object}.,6,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1269 inverse: {subject} is facet of {object}.,6,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P127 inverse: {subject} is owned by {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P131 forward: {subject}'s located in the administrative territorial entity is {object}.,3,1,1.0,0.3614,0.531
+roberta,full-v2,rule,0.862076,all,relation,P131 inverse: {subject}'s located in the administrative territorial entity is {object}.,14,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1313 forward: {subject}'s office held by head of government is {object}.,4,2,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P1336 forward: {subject} is territory claimed by {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1344 forward: {subject} is participant in {object}.,3,2,0.542,0.5203,0.531
+roberta,full-v2,rule,0.862076,all,relation,P136 inverse: {subject}'s genre is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P1365 forward: {subject}'s replaces is {object}.,6,1,0.0,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1365 inverse: {subject}'s replaces is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1366 forward: {subject} is replaced by {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1366 inverse: {subject} is replaced by {object}.,3,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1376 forward: {subject} is capital of {object}.,9,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1376 inverse: {subject} is capital of {object}.,11,6,1.0,0.668,0.801
+roberta,full-v2,rule,0.862076,all,relation,P138 forward: {subject} is named after {object}.,3,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P138 inverse: {subject} is named after {object}.,7,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P140 forward: {subject}'s religion or worldview is {object}.,3,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P140 inverse: {subject}'s religion or worldview is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,"P1412 inverse: {subject}'s languages spoken, written or signed is {object}.",1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P144 forward: {subject} is based on {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P144 inverse: {subject} is based on {object}.,2,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1444 inverse: {subject}'s destination point is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P150 forward: {subject}'s contains the administrative territorial entity is {object}.,8,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P150 inverse: {subject}'s contains the administrative territorial entity is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1535 forward: {subject} is used by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P1536 inverse: {subject} is immediate cause of {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1542 forward: {subject}'s has effect is {object}.,3,2,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P1542 inverse: {subject}'s has effect is {object}.,5,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1546 forward: {subject}'s motto is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P155 forward: {subject}'s follows is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P155 inverse: {subject}'s follows is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P1552 forward: {subject}'s has quality is {object}.,5,2,1.0,0.5,0.6667
+roberta,full-v2,rule,0.862076,all,relation,P156 forward: {subject} is followed by {object}.,3,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P156 inverse: {subject} is followed by {object}.,5,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1582 inverse: {subject}'s natural product of taxon is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1589 forward: {subject}'s lowest point is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1589 inverse: {subject}'s lowest point is {object}.,3,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P159 inverse: {subject}'s headquarters location is {object}.,4,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P1605 forward: {subject}'s has natural reservoir is {object}.,2,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1622 forward: {subject}'s driving side is {object}.,5,5,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P1672 inverse: {subject} is this taxon is source of {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P17 forward: {subject}'s country is {object}.,24,5,1.0,0.2783,0.4354
+roberta,full-v2,rule,0.862076,all,relation,P17 inverse: {subject}'s country is {object}.,117,25,0.763,0.2589,0.3866
+roberta,full-v2,rule,0.862076,all,relation,P171 forward: {subject}'s parent taxon is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P171 inverse: {subject}'s parent taxon is {object}.,2,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P172 forward: {subject}'s ethnic group is {object}.,4,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P180 forward: {subject}'s depicts is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P186 forward: {subject}'s made from material is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P186 inverse: {subject}'s made from material is {object}.,3,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P1889 forward: {subject} is different from {object}.,18,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P1889 inverse: {subject} is different from {object}.,14,1,1.0,0.4782,0.647
+roberta,full-v2,rule,0.862076,all,relation,P1891 inverse: {subject}'s signatory is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P190 forward: {subject}'s twinned administrative body is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P1906 forward: {subject}'s office held by head of state is {object}.,2,2,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P1924 inverse: {subject} is vaccine for {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P194 forward: {subject}'s legislative body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P200 forward: {subject}'s inflows is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P201 forward: {subject}'s lake outflow is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P205 forward: {subject}'s basin country is {object}.,4,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P205 inverse: {subject}'s basin country is {object}.,4,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P206 forward: {subject}'s located in or next to body of water is {object}.,6,3,1.0,0.5152,0.68
+roberta,full-v2,rule,0.862076,all,relation,P206 inverse: {subject}'s located in or next to body of water is {object}.,10,2,0.0,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P208 forward: {subject}'s executive body is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P210 forward: {subject}'s party chief representative is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P2184 forward: {subject}'s history of topic is {object}.,2,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P2238 forward: {subject}'s official symbol is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P2283 forward: {subject}'s uses is {object}.,1,1,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P2283 inverse: {subject}'s uses is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P2341 forward: {subject} is indigenous to {object}.,3,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P2341 inverse: {subject} is indigenous to {object}.,7,1,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P2348 inverse: {subject}'s time period is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P2578 forward: {subject} is is the study of {object}.,3,3,0.6661,1.0,0.7996
+roberta,full-v2,rule,0.862076,all,relation,P2579 forward: {subject} is studied by {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P2579 inverse: {subject} is studied by {object}.,9,7,1.0,0.8686,0.9297
+roberta,full-v2,rule,0.862076,all,relation,P2596 inverse: {subject}'s culture is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P2633 forward: {subject}'s geography of topic is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P2670 forward: {subject}'s has part(s) of the class is {object}.,4,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P27 inverse: {subject}'s country of citizenship is {object}.,22,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P276 forward: {subject}'s location is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P276 inverse: {subject}'s location is {object}.,14,3,0.6847,0.2414,0.3569
+roberta,full-v2,rule,0.862076,all,relation,P2789 forward: {subject} is connects with {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P279 forward: {subject} is subclass of {object}.,8,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P279 inverse: {subject} is subclass of {object}.,62,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P282 forward: {subject}'s writing system is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P282 inverse: {subject}'s writing system is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P2936 forward: {subject}'s language used is {object}.,13,9,1.0,0.9039,0.9495
+roberta,full-v2,rule,0.862076,all,relation,P2936 inverse: {subject}'s language used is {object}.,17,10,0.9009,0.5919,0.7144
+roberta,full-v2,rule,0.862076,all,relation,P2989 forward: {subject}'s has grammatical case is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P30 forward: {subject}'s continent is {object}.,6,1,1.0,0.1966,0.3286
+roberta,full-v2,rule,0.862076,all,relation,P30 inverse: {subject}'s continent is {object}.,4,3,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P3075 forward: {subject}'s official religion is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P3075 inverse: {subject}'s official religion is {object}.,3,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P3095 forward: {subject} is practiced by {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P31 forward: {subject} is instance of {object}.,41,35,0.9052,0.9344,0.9196
+roberta,full-v2,rule,0.862076,all,relation,P31 inverse: {subject} is instance of {object}.,11,4,1.0,0.5,0.6667
+roberta,full-v2,rule,0.862076,all,relation,P35 forward: {subject}'s head of state is {object}.,7,5,0.0,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P36 forward: {subject}'s capital is {object}.,4,1,1.0,0.5,0.6667
+roberta,full-v2,rule,0.862076,all,relation,P36 inverse: {subject}'s capital is {object}.,5,2,1.0,0.5,0.6667
+roberta,full-v2,rule,0.862076,all,relation,P361 forward: {subject} is part of {object}.,12,11,0.7314,1.0,0.8449
+roberta,full-v2,rule,0.862076,all,relation,P361 inverse: {subject} is part of {object}.,37,34,0.7174,1.0,0.8355
+roberta,full-v2,rule,0.862076,all,relation,P366 forward: {subject}'s has use is {object}.,6,2,1.0,0.531,0.6936
+roberta,full-v2,rule,0.862076,all,relation,P366 inverse: {subject}'s has use is {object}.,6,1,1.0,0.3345,0.5013
+roberta,full-v2,rule,0.862076,all,relation,P37 forward: {subject}'s official language is {object}.,6,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P37 inverse: {subject}'s official language is {object}.,18,4,0.5209,0.7261,0.6066
+roberta,full-v2,rule,0.862076,all,relation,P376 inverse: {subject}'s located on astronomical body is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P38 forward: {subject}'s currency is {object}.,6,6,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P3842 inverse: {subject}'s located in the present-day administrative territorial entity is {object}.,3,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P397 forward: {subject}'s parent astronomical body is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P398 forward: {subject}'s child astronomical body is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P398 inverse: {subject}'s child astronomical body is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P403 forward: {subject}'s mouth of the watercourse is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P403 inverse: {subject}'s mouth of the watercourse is {object}.,4,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P407 inverse: {subject}'s language of work or name is {object}.,2,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P421 forward: {subject}'s located in time zone is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P425 inverse: {subject}'s field of this occupation is {object}.,4,1,0.0,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P457 forward: {subject}'s foundational text is {object}.,4,1,1.0,0.3339,0.5006
+roberta,full-v2,rule,0.862076,all,relation,P457 inverse: {subject}'s foundational text is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P460 forward: {subject} is said to be the same as {object}.,4,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P460 inverse: {subject} is said to be the same as {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P461 forward: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P461 inverse: {subject} is opposite of {object}.,2,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P462 forward: {subject}'s color is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P463 forward: {subject} is member of {object}.,13,11,0.9134,0.9094,0.9114
+roberta,full-v2,rule,0.862076,all,relation,P463 inverse: {subject} is member of {object}.,12,11,0.834,1.0,0.9095
+roberta,full-v2,rule,0.862076,all,relation,P47 forward: {subject} is shares border with {object}.,19,7,1.0,0.5833,0.7368
+roberta,full-v2,rule,0.862076,all,relation,P47 inverse: {subject} is shares border with {object}.,23,7,0.8571,0.4643,0.6024
+roberta,full-v2,rule,0.862076,all,relation,P4913 inverse: {subject} is dialect of {object}.,4,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P495 forward: {subject}'s country of origin is {object}.,2,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P495 inverse: {subject}'s country of origin is {object}.,5,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P5004 inverse: {subject} is in opposition to {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P517 forward: {subject}'s interaction is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P527 forward: {subject}'s has part(s) is {object}.,37,31,0.523,1.0,0.6868
+roberta,full-v2,rule,0.862076,all,relation,P527 inverse: {subject}'s has part(s) is {object}.,7,5,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P530 forward: {subject}'s diplomatic relation is {object}.,9,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P530 inverse: {subject}'s diplomatic relation is {object}.,20,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P551 inverse: {subject}'s residence is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P5642 forward: {subject}'s risk factor is {object}.,2,2,0.4527,1.0,0.6233
+roberta,full-v2,rule,0.862076,all,relation,P5658 forward: {subject}'s railway traffic side is {object}.,2,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P5869 forward: {subject}'s model item is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P5869 inverse: {subject}'s model item is {object}.,3,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P6 forward: {subject}'s head of government is {object}.,6,3,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P607 inverse: {subject}'s conflict is {object}.,3,3,0.6649,1.0,0.7987
+roberta,full-v2,rule,0.862076,all,relation,P61 forward: {subject}'s discoverer or inventor is {object}.,3,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P618 inverse: {subject}'s source of energy is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P6193 inverse: {subject} is ratified by {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P641 inverse: {subject}'s sport is {object}.,2,2,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P674 forward: {subject}'s characters is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P706 forward: {subject}'s located in/on physical feature is {object}.,4,3,0.703,1.0,0.8256
+roberta,full-v2,rule,0.862076,all,relation,P710 forward: {subject}'s participant is {object}.,2,2,0.0,,
+roberta,full-v2,rule,0.862076,all,relation,P710 inverse: {subject}'s participant is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P740 forward: {subject}'s location of formation is {object}.,3,1,1.0,0.3322,0.4987
+roberta,full-v2,rule,0.862076,all,relation,P749 inverse: {subject}'s parent organization is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P78 forward: {subject}'s top-level Internet domain is {object}.,3,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P780 forward: {subject}'s symptoms and signs is {object}.,3,3,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P793 forward: {subject}'s significant event is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P793 inverse: {subject}'s significant event is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P7959 forward: {subject}'s historic county is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P800 inverse: {subject}'s notable work is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P807 forward: {subject} is separated from {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P8138 forward: {subject}'s located in the statistical territorial entity is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P828 forward: {subject}'s has cause is {object}.,4,3,0.6584,1.0,0.794
+roberta,full-v2,rule,0.862076,all,relation,P840 inverse: {subject}'s narrative location is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P85 forward: {subject}'s anthem is {object}.,1,1,1.0,1.0,1.0
+roberta,full-v2,rule,0.862076,all,relation,P8744 forward: {subject}'s economy of topic is {object}.,1,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P885 forward: {subject}'s origin of the watercourse is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P910 inverse: {subject}'s topic's main category is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P92 forward: {subject}'s main regulatory text is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P921 inverse: {subject}'s main subject is {object}.,2,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P9241 forward: {subject}'s demographics of topic is {object}.,2,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P945 inverse: {subject}'s allegiance is {object}.,1,0,,,
+roberta,full-v2,rule,0.862076,all,relation,P9700 inverse: {subject} is delta of {object}.,3,0,,0.0,
+roberta,full-v2,rule,0.862076,all,relation,P974 forward: {subject}'s tributary is {object}.,3,1,1.0,0.5,0.6667

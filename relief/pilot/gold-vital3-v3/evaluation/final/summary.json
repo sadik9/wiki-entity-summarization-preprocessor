@@ -1,0 +1,551 @@
+{
+  "command": "compare",
+  "final": true,
+  "used": 1029,
+  "unsure_left_out": 0,
+  "not_labelled_yet": 0,
+  "systems": [
+    {
+      "name": "A",
+      "scores": "../../phase7-data/vital3-v3/scores/roberta_full-v1/pairs.jsonl",
+      "tau": 0.63,
+      "setting": "reviewed/mean/none"
+    },
+    {
+      "name": "B",
+      "scores": "../../phase7-data/vital3-v3/scores/roberta_full-v2/pairs.jsonl",
+      "tau": 0.63,
+      "setting": "reviewed/mean/none"
+    },
+    {
+      "name": "C",
+      "scores": "../../phase7-data/vital3-v3-c32/scores/deberta_full-v2/pairs.jsonl",
+      "tau": 0.99215,
+      "setting": "reviewed_present/mean/none"
+    }
+  ],
+  "without_instance": [],
+  "figures": [
+    {
+      "part": "dev",
+      "system": "A",
+      "tau": 0.63,
+      "items": 617,
+      "yes": 333,
+      "accepted": 360,
+      "precision": 0.700205,
+      "precision_ci95": [
+        0.6555,
+        0.748
+      ],
+      "recall": 0.745703,
+      "recall_ci95": [
+        0.6999,
+        0.7927
+      ],
+      "f1": 0.722238,
+      "wrong_instances": 3608,
+      "missed_instances": 2874,
+      "true_accepted": 0.745703,
+      "wrong_accepted": 0.3891,
+      "run_accepted": 11572,
+      "run_instances": 20572,
+      "run_within_0.01": 328,
+      "run_within_0.001": 29,
+      "auc": 0.7421,
+      "auc_same_relation": 0.5614,
+      "missed_though_one_template_reaches_tau": 37,
+      "precision_ci95_articles": [
+        0.652,
+        0.7485
+      ],
+      "recall_ci95_articles": [
+        0.6931,
+        0.7953
+      ]
+    },
+    {
+      "part": "dev",
+      "system": "B",
+      "tau": 0.63,
+      "items": 617,
+      "yes": 333,
+      "accepted": 366,
+      "precision": 0.693689,
+      "precision_ci95": [
+        0.6466,
+        0.7399
+      ],
+      "recall": 0.74848,
+      "recall_ci95": [
+        0.7015,
+        0.7962
+      ],
+      "f1": 0.720044,
+      "wrong_instances": 3735,
+      "missed_instances": 2842,
+      "true_accepted": 0.74848,
+      "wrong_accepted": 0.4028,
+      "run_accepted": 11893,
+      "run_instances": 20572,
+      "run_within_0.01": 377,
+      "run_within_0.001": 31,
+      "auc": 0.7501,
+      "auc_same_relation": 0.6201,
+      "missed_though_one_template_reaches_tau": 53,
+      "precision_ci95_articles": [
+        0.6456,
+        0.7429
+      ],
+      "recall_ci95_articles": [
+        0.6944,
+        0.8004
+      ]
+    },
+    {
+      "part": "dev",
+      "system": "C",
+      "tau": 0.99215,
+      "items": 617,
+      "yes": 333,
+      "accepted": 209,
+      "precision": 0.832034,
+      "precision_ci95": [
+        0.7813,
+        0.8822
+      ],
+      "recall": 0.524401,
+      "recall_ci95": [
+        0.4729,
+        0.5785
+      ],
+      "f1": 0.643333,
+      "wrong_instances": 1196,
+      "missed_instances": 5374,
+      "true_accepted": 0.524401,
+      "wrong_accepted": 0.129,
+      "run_accepted": 6817,
+      "run_instances": 20572,
+      "run_within_0.01": 8075,
+      "run_within_0.001": 450,
+      "auc": 0.7886,
+      "auc_same_relation": 0.6322,
+      "missed_though_one_template_reaches_tau": 66,
+      "precision_ci95_articles": [
+        0.782,
+        0.8786
+      ],
+      "recall_ci95_articles": [
+        0.4695,
+        0.5832
+      ]
+    },
+    {
+      "part": "dev",
+      "system": "original",
+      "tau": null,
+      "items": 617,
+      "yes": 333,
+      "accepted": 292,
+      "precision": 0.562887,
+      "precision_ci95": [
+        0.5021,
+        0.619
+      ],
+      "recall": 0.481322,
+      "recall_ci95": [
+        0.4313,
+        0.5307
+      ],
+      "f1": 0.518919,
+      "wrong_instances": 4224,
+      "missed_instances": 5861,
+      "true_accepted": 0.481322,
+      "wrong_accepted": 0.4556,
+      "run_accepted": 9853,
+      "run_instances": 20572,
+      "precision_ci95_articles": [
+        0.4994,
+        0.6236
+      ],
+      "recall_ci95_articles": [
+        0.4215,
+        0.5386
+      ]
+    },
+    {
+      "part": "test",
+      "system": "A",
+      "tau": 0.63,
+      "items": 412,
+      "yes": 222,
+      "accepted": 218,
+      "precision": 0.696872,
+      "precision_ci95": [
+        0.6359,
+        0.7522
+      ],
+      "recall": 0.676806,
+      "recall_ci95": [
+        0.6104,
+        0.7375
+      ],
+      "f1": 0.686692,
+      "wrong_instances": 3339,
+      "missed_instances": 3665,
+      "true_accepted": 0.676806,
+      "wrong_accepted": 0.3616,
+      "run_accepted": 11572,
+      "run_instances": 20572,
+      "run_within_0.01": 328,
+      "run_within_0.001": 29,
+      "auc": 0.7254,
+      "auc_same_relation": 0.6167,
+      "missed_though_one_template_reaches_tau": 28,
+      "precision_ci95_articles": [
+        0.6346,
+        0.7568
+      ],
+      "recall_ci95_articles": [
+        0.6119,
+        0.7376
+      ]
+    },
+    {
+      "part": "test",
+      "system": "B",
+      "tau": 0.63,
+      "items": 412,
+      "yes": 222,
+      "accepted": 232,
+      "precision": 0.698675,
+      "precision_ci95": [
+        0.6395,
+        0.7555
+      ],
+      "recall": 0.722203,
+      "recall_ci95": [
+        0.6626,
+        0.7817
+      ],
+      "f1": 0.710244,
+      "wrong_instances": 3532,
+      "missed_instances": 3150,
+      "true_accepted": 0.722203,
+      "wrong_accepted": 0.3826,
+      "run_accepted": 11893,
+      "run_instances": 20572,
+      "run_within_0.01": 377,
+      "run_within_0.001": 31,
+      "auc": 0.7498,
+      "auc_same_relation": 0.6664,
+      "missed_though_one_template_reaches_tau": 31,
+      "precision_ci95_articles": [
+        0.6405,
+        0.7572
+      ],
+      "recall_ci95_articles": [
+        0.6604,
+        0.7804
+      ]
+    },
+    {
+      "part": "test",
+      "system": "C",
+      "tau": 0.99215,
+      "items": 412,
+      "yes": 222,
+      "accepted": 131,
+      "precision": 0.827137,
+      "precision_ci95": [
+        0.7582,
+        0.8838
+      ],
+      "recall": 0.491227,
+      "recall_ci95": [
+        0.4292,
+        0.5552
+      ],
+      "f1": 0.616388,
+      "wrong_instances": 1164,
+      "missed_instances": 5770,
+      "true_accepted": 0.491227,
+      "wrong_accepted": 0.1261,
+      "run_accepted": 6817,
+      "run_instances": 20572,
+      "run_within_0.01": 8075,
+      "run_within_0.001": 450,
+      "auc": 0.7712,
+      "auc_same_relation": 0.6406,
+      "missed_though_one_template_reaches_tau": 56,
+      "precision_ci95_articles": [
+        0.7568,
+        0.8899
+      ],
+      "recall_ci95_articles": [
+        0.4169,
+        0.5654
+      ]
+    },
+    {
+      "part": "test",
+      "system": "original",
+      "tau": null,
+      "items": 412,
+      "yes": 222,
+      "accepted": 210,
+      "precision": 0.601486,
+      "precision_ci95": [
+        0.5347,
+        0.6635
+      ],
+      "recall": 0.552685,
+      "recall_ci95": [
+        0.4886,
+        0.6135
+      ],
+      "f1": 0.576054,
+      "wrong_instances": 4153,
+      "missed_instances": 5073,
+      "true_accepted": 0.552685,
+      "wrong_accepted": 0.4498,
+      "run_accepted": 9853,
+      "run_instances": 20572,
+      "precision_ci95_articles": [
+        0.5387,
+        0.6659
+      ],
+      "recall_ci95_articles": [
+        0.4907,
+        0.6165
+      ]
+    },
+    {
+      "part": "all",
+      "system": "A",
+      "tau": 0.63,
+      "items": 1029,
+      "yes": 555,
+      "accepted": 578,
+      "precision": 0.698856,
+      "precision_ci95": [
+        0.6596,
+        0.7379
+      ],
+      "recall": 0.717916,
+      "recall_ci95": [
+        0.6792,
+        0.7556
+      ],
+      "f1": 0.708258,
+      "wrong_instances": 3501,
+      "missed_instances": 3192,
+      "true_accepted": 0.717916,
+      "wrong_accepted": 0.3782,
+      "run_accepted": 11572,
+      "run_instances": 20572,
+      "run_within_0.01": 328,
+      "run_within_0.001": 29,
+      "auc": 0.7349,
+      "auc_same_relation": 0.5946,
+      "missed_though_one_template_reaches_tau": 65,
+      "precision_ci95_articles": [
+        0.6571,
+        0.7373
+      ],
+      "recall_ci95_articles": [
+        0.6747,
+        0.7606
+      ]
+    },
+    {
+      "part": "all",
+      "system": "B",
+      "tau": 0.63,
+      "items": 1029,
+      "yes": 555,
+      "accepted": 598,
+      "precision": 0.695574,
+      "precision_ci95": [
+        0.6576,
+        0.7327
+      ],
+      "recall": 0.737855,
+      "recall_ci95": [
+        0.7029,
+        0.7773
+      ],
+      "f1": 0.716091,
+      "wrong_instances": 3654,
+      "missed_instances": 2967,
+      "true_accepted": 0.737855,
+      "wrong_accepted": 0.3948,
+      "run_accepted": 11893,
+      "run_instances": 20572,
+      "run_within_0.01": 377,
+      "run_within_0.001": 31,
+      "auc": 0.7501,
+      "auc_same_relation": 0.6478,
+      "missed_though_one_template_reaches_tau": 84,
+      "precision_ci95_articles": [
+        0.6552,
+        0.7303
+      ],
+      "recall_ci95_articles": [
+        0.695,
+        0.7779
+      ]
+    },
+    {
+      "part": "all",
+      "system": "C",
+      "tau": 0.99215,
+      "items": 1029,
+      "yes": 555,
+      "accepted": 340,
+      "precision": 0.830107,
+      "precision_ci95": [
+        0.7924,
+        0.869
+      ],
+      "recall": 0.511046,
+      "recall_ci95": [
+        0.4711,
+        0.5538
+      ],
+      "f1": 0.632624,
+      "wrong_instances": 1184,
+      "missed_instances": 5533,
+      "true_accepted": 0.511046,
+      "wrong_accepted": 0.1279,
+      "run_accepted": 6817,
+      "run_instances": 20572,
+      "run_within_0.01": 8075,
+      "run_within_0.001": 450,
+      "auc": 0.7816,
+      "auc_same_relation": 0.6393,
+      "missed_though_one_template_reaches_tau": 122,
+      "precision_ci95_articles": [
+        0.7846,
+        0.8707
+      ],
+      "recall_ci95_articles": [
+        0.4616,
+        0.5593
+      ]
+    },
+    {
+      "part": "all",
+      "system": "original",
+      "tau": null,
+      "items": 1029,
+      "yes": 555,
+      "accepted": 502,
+      "precision": 0.579107,
+      "precision_ci95": [
+        0.5376,
+        0.6208
+      ],
+      "recall": 0.50995,
+      "recall_ci95": [
+        0.4721,
+        0.5483
+      ],
+      "f1": 0.542333,
+      "wrong_instances": 4194,
+      "missed_instances": 5546,
+      "true_accepted": 0.50995,
+      "wrong_accepted": 0.4532,
+      "run_accepted": 9853,
+      "run_instances": 20572,
+      "precision_ci95_articles": [
+        0.5285,
+        0.6268
+      ],
+      "recall_ci95_articles": [
+        0.4622,
+        0.5576
+      ]
+    }
+  ],
+  "wrong_by_reason": {
+    "dev/A": {
+      "not_stated": 43,
+      "wrong_relation": 35,
+      "wrong_entity": 27,
+      "not_about_root": 5,
+      "wrong_direction": 1
+    },
+    "dev/B": {
+      "not_stated": 46,
+      "wrong_relation": 42,
+      "wrong_entity": 23,
+      "not_about_root": 4,
+      "wrong_direction": 1
+    },
+    "dev/C": {
+      "not_stated": 22,
+      "not_about_root": 5,
+      "wrong_entity": 5,
+      "wrong_relation": 2,
+      "wrong_direction": 1
+    },
+    "dev/original": {
+      "wrong_relation": 65,
+      "not_stated": 48,
+      "wrong_entity": 16,
+      "not_about_root": 1
+    },
+    "test/A": {
+      "wrong_relation": 27,
+      "wrong_entity": 17,
+      "not_stated": 17,
+      "not_about_root": 5
+    },
+    "test/B": {
+      "wrong_relation": 30,
+      "wrong_entity": 18,
+      "not_stated": 17,
+      "not_about_root": 5
+    },
+    "test/C": {
+      "wrong_entity": 8,
+      "wrong_relation": 6,
+      "not_stated": 5,
+      "not_about_root": 3
+    },
+    "test/original": {
+      "wrong_relation": 47,
+      "not_stated": 25,
+      "wrong_entity": 13,
+      "not_about_root": 1
+    },
+    "all/A": {
+      "wrong_relation": 62,
+      "not_stated": 60,
+      "wrong_entity": 44,
+      "not_about_root": 10,
+      "wrong_direction": 1
+    },
+    "all/B": {
+      "wrong_relation": 72,
+      "not_stated": 63,
+      "wrong_entity": 41,
+      "not_about_root": 9,
+      "wrong_direction": 1
+    },
+    "all/C": {
+      "not_stated": 27,
+      "wrong_entity": 13,
+      "wrong_relation": 8,
+      "not_about_root": 8,
+      "wrong_direction": 1
+    },
+    "all/original": {
+      "wrong_relation": 112,
+      "not_stated": 73,
+      "wrong_entity": 29,
+      "not_about_root": 2
+    }
+  }
+}

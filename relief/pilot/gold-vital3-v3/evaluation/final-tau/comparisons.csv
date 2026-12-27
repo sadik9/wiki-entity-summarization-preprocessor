@@ -1,0 +1,3 @@
+comparison,bank,a,b,precision,precision_ci95,recall,recall_ci95,f1,f1_ci95
+max vs mean,full-v1,roberta/reviewed/max,roberta/reviewed/mean,0.014,"[-0.0406, 0.0677]",0.0992,"[0.0458, 0.1531]",0.0808,"[0.0309, 0.1311]"
+max vs mean,full-v2,roberta/reviewed/max,roberta/reviewed/mean,-0.0302,"[-0.0816, 0.0232]",0.0372,"[-0.012, 0.0922]",0.0172,"[-0.0244, 0.0669]"

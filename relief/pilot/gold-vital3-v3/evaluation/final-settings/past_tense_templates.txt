@@ -1,0 +1,118 @@
+{object} caused {subject}.
+{object} claimed {subject} as territory.
+{object} designated {subject} as a terrorist organization.
+{object} employed {subject}.
+{object} followed {subject}.
+{object} had diplomatic relations with {subject}.
+{object} had {subject} as a member.
+{object} had {subject} as a part.
+{object} had {subject} as its capital.
+{object} inspired the name of {subject}.
+{object} occupied {subject}.
+{object} owned {subject}.
+{object} participated in {subject}.
+{object} preceded {subject}.
+{object} replaced {subject}.
+{object} shared a border with {subject}.
+{object} succeeded {subject}.
+{object} was a conflict in which {subject} took part.
+{object} was a language used by {subject}.
+{object} was a language used in {subject}.
+{object} was a significant event for {subject}.
+{object} was a sport associated with {subject}.
+{object} was a writing system used by {subject}.
+{object} was an area of interest for {subject}.
+{object} was an event in which {subject} took part.
+{object} was an influence on {subject}.
+{object} was an official language of {subject}.
+{object} was based at {subject}.
+{object} was caused by {subject}.
+{object} was headed by {subject}.
+{object} was part of {subject}.
+{object} was replaced by {subject}.
+{object} was represented by {subject} in sports.
+{object} was spoken by {subject}.
+{object} was the capital of {subject}.
+{object} was the country of citizenship of {subject}.
+{object} was the country of {subject}.
+{object} was the culture to which {subject} belonged.
+{object} was the destination of {subject}.
+{object} was the field of work of {subject}.
+{object} was the headquarters location of {subject}.
+{object} was the industry of {subject}.
+{object} was the jurisdiction of {subject}.
+{object} was the location of {subject}.
+{object} was the native language of {subject}.
+{object} was the official religion of {subject}.
+{object} was the owner of {subject}.
+{object} was the parent organization of {subject}.
+{object} was the power that {subject} served.
+{object} was the religion of {subject}.
+{object} was the winner of {subject}.
+{object} was the work location of {subject}.
+{object} was twinned with {subject}.
+{object} was what {subject} split from.
+{object} worshipped {subject}.
+{subject} belonged to {object}.
+{subject} caused {object}.
+{subject} followed {object}.
+{subject} had diplomatic relations with {object}.
+{subject} had its headquarters in {object}.
+{subject} had the motto {object}.
+{subject} had the political ideology of {object}.
+{subject} had {object} as a part.
+{subject} had {object} as a participant.
+{subject} had {object} as a subsidiary.
+{subject} had {object} as an administrative division.
+{subject} had {object} as an official language.
+{subject} had {object} as its anthem.
+{subject} had {object} as its capital.
+{subject} had {object} as its executive body.
+{subject} had {object} as its head of government.
+{subject} had {object} as its head of state.
+{subject} had {object} as its highest judicial authority.
+{subject} had {object} as its legislative body.
+{subject} had {object} as its main regulatory text.
+{subject} had {object} as its official religion.
+{subject} had {object} as its party chief representative.
+{subject} included {object} as a participant.
+{subject} owned {object}.
+{subject} participated in {object}.
+{subject} replaced {object}.
+{subject} shared a border with {object}.
+{subject} used {object} as a language.
+{subject} used {object} as its currency.
+{subject} was a member of {object}.
+{subject} was a {object}.
+{subject} was associated with the significant event {object}.
+{subject} was associated with the sport of {object}.
+{subject} was caused by {object}.
+{subject} was claimed by {object}.
+{subject} was discovered or invented by {object}.
+{subject} was discovered, invented or developed by {object}.
+{subject} was followed by {object}.
+{subject} was formed in {object}.
+{subject} was governed by {object}.
+{subject} was headed by the {object}.
+{subject} was headquartered in {object}.
+{subject} was located in the present-day administrative territorial entity {object}.
+{subject} was located in the territory of present-day {object}.
+{subject} was located in what is now {object}.
+{subject} was located in {object}.
+{subject} was located on the continent of {object}.
+{subject} was named after {object}.
+{subject} was organized by {object}.
+{subject} was part of {object}.
+{subject} was regulated by {object}.
+{subject} was replaced by {object}.
+{subject} was succeeded by {object}.
+{subject} was superseded by {object}.
+{subject} was the capital of {object}.
+{subject} was the owner of {object}.
+{subject} was twinned with {object}.
+{subject} was used for {object}.
+{subject} was written in the {object} script.
+{subject}'s head of government was {object}.
+{subject}'s head of state was {object}.
+{subject}'s party chief was {object}.
+{subject}'s religion or worldview was {object}.

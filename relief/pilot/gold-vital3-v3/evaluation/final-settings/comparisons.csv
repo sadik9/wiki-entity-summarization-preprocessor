@@ -1,0 +1,9 @@
+comparison,bank,a,b,precision,precision_ci95,recall,recall_ci95,f1,f1_ci95
+past tense,full-v2,deberta/reviewed/max,deberta/reviewed_present/max,0.0326,"[-0.0, 0.0701]",-0.1049,"[-0.1521, -0.0635]",-0.0573,"[-0.096, -0.0229]"
+past tense,full-v2,roberta/reviewed/mean,roberta/reviewed_present/mean,-0.0114,"[-0.0349, 0.0098]",-0.016,"[-0.0411, 0.0049]",-0.0154,"[-0.0386, 0.0035]"
+review,full-v2,deberta/reviewed/max,deberta/generated/max,0.0539,"[-0.0056, 0.1128]",-0.0471,"[-0.0996, 0.0062]",-0.0132,"[-0.057, 0.0335]"
+review,full-v2,roberta/reviewed/mean,roberta/generated/mean,-0.0108,"[-0.0552, 0.0311]",0.0695,"[0.0115, 0.1256]",0.0528,"[0.0022, 0.1035]"
+generated vs generic,full-v2,roberta/generated/mean,roberta/generic/max,0.0661,"[0.015, 0.1242]",-0.0623,"[-0.125, -0.0002]",-0.0305,"[-0.0886, 0.0267]"
+max vs mean,full-v2,deberta/reviewed/max,deberta/reviewed/mean,-0.0036,"[-0.0597, 0.0566]",0.0674,"[0.0147, 0.1291]",0.0502,"[-0.0001, 0.1047]"
+max vs mean,full-v2,roberta/reviewed/max,roberta/reviewed/mean,-0.0302,"[-0.0816, 0.0232]",0.0372,"[-0.012, 0.0922]",0.0172,"[-0.0244, 0.0669]"
+model,full-v2,deberta/reviewed/max,roberta/reviewed/mean,0.0235,"[-0.0454, 0.1031]",0.0449,"[-0.0273, 0.1161]",0.0404,"[-0.0224, 0.1059]"

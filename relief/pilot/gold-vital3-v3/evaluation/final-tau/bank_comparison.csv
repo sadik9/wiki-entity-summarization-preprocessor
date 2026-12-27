@@ -1,0 +1,2 @@
+model,tau,bank,minus,precision,precision_ci95,recall,recall_ci95,f1,f1_ci95
+roberta,0.63,full-v2,full-v1,-0.0033,"[-0.0191, 0.0131]",0.0199,"[-0.0046, 0.0447]",0.0078,"[-0.0094, 0.0254]"
