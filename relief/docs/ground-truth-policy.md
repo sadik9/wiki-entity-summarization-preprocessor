@@ -22,7 +22,7 @@ The graph (Neo4j), page↔QID mapping, article text and labels (Postgres) all co
 
 ## 4. "Expressed"
 A relation is expressed when a careful reader, given **only** the evidence, would accept the triple as stated or directly implied:
-- **Counts:** explicit statements ("born in Tupelo"); paraphrases ("his hometown, Tupelo"); infobox fields ("Instruments: guitar"); demonyms for nationality ("American singer" → country of citizenship: United States); standard compositional meaning ("his twin brother" → sibling).
+- **Counts:** explicit statements ("born in Tupelo"); paraphrases ("his hometown, Tupelo"); infobox fields ("Instruments: guitar"); demonyms for nationality ("American singer" → country of citizenship: United States), which for a person also state the language and the ethnic group ("a French actress" → languages spoken: French, ethnic group: French; decision of 2027-01-01, no gold label or published fact changes); standard compositional meaning ("his twin brother" → sibling).
 - **Doesn't count:**
   - mere co-occurrence ("the Memphis press covered the trial" isn't "resided in Memphis");
   - facts that need outside knowledge;
